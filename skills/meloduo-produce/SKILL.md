@@ -61,7 +61,7 @@ Practice, not a hard rule: one clip per phrase, so the playlist shows the form (
 | 6 | Form | `stage-form` | the layer table and the 4/8/16 change grid; with a reference, compare with its part map | `craft-section-contrast`, `tool-patterns-clips` | the song renders with no "holds several parts" and no "Flat sections" |
 | 7 | Variations and transitions | `stage-variations-transitions` | a repeated section is not a copy; big transitions combine several techniques | `craft-transitions`, `craft-pattern-variation` | every section boundary is felt; the second drop differs |
 | 8 | FX and movement | `stage-fx-movement` | FX chains by role, genre signatures | `tool-buses-sends`, `craft-space-depth` | shared space, a genre signature, movement at big transitions |
-| 9 | Balance | `stage-balance` | starting levels by role, more level through the chain, not the fader | `craft-gain-staging-balance`, `craft-mix-diagnosis` | `clipped` 0, no `clash`, the hook leads |
+| 9 | Balance | `stage-balance` | gain staging, LU against the mix with the lead as anchor, bass rhythm, tonal slope and masking, level through the chain | `craft-gain-staging-balance`, `craft-mix-diagnosis` | `clipped` 0, no `clash`, lead at −3…−5 LU, slope in range |
 | 10 | Master and delivery | `stage-master` | −14 LUFS by default, the delivery check | `tool-master-loudness`, `craft-loudness-lufs` | true peak ≤ −1 dBTP, loudness target or the reason why not |
 
 Sound design is a separate skill, `meloduo-sound-design`. Call it at stages 3, 5 and 8 for the hook carrier, the signature sound, the bass or 808, the guitars and the transitions. The hook carrier always goes through it: compare two or three candidates by their stems, never take the first preset.

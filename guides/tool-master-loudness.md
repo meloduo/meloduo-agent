@@ -17,7 +17,7 @@ description: The master chain and match_loudness: chain order, windows on long s
 - The master fader stays at 0 dB or below. `set_master` and `set_mix` refuse a higher value.
 - Channel and bus faders may sit slightly above 0 dB, but 0 dB or below is better. A trim up stops at 0 dB (or where the fader already is), and `match_loudness` never lifts them.
 - Balance by pulling the other channels down (`set_mix` `allTrimDb`). For more level on one part, raise it in its chain: comp makeup, limit `gain`, or the instrument `gain`.
-- Loudness comes last, from the master limiter. Keep its `gain` at 6 dB or less.
+- Loudness comes last, from the master limiter. Keep its `gain` at 6 dB or less. With the mix peak at about −6 dBFS before the master and the ceiling at −1, about 5 dB of gain costs almost no reduction.
 
 ## match_loudness
 
@@ -32,7 +32,8 @@ Final step: `render_preview` of the whole song (`stems: false`). If the loudness
 ## Peaks and the limiter
 
 - `truePeakDb` ≤ −1 dBTP is a hard gate. For a master louder than −14 LUFS the target is −2 dBTP: between −2 and −1, lower the limiter `ceiling` by the difference once. The limiter holds the ceiling on true peak: the output goes above `ceiling` only if another plugin sits after the limiter.
-- Master limiter reduction: average (`meanDb`) 1–3 dB (up to 4 dB for a loud master), peak (`maxDb`) up to 8 dB above the limiter `gain`. With `gain` 6, `maxDb` up to 14 is normal.
+- Master limiter reduction: average (`meanDb`) 1–3 dB (up to 4 dB for a loud master). Peak (`maxDb`): aim for about 6 dB or less over all master stages (comp and limiter together; orientation from mastering practice). The `limiter` warning fires only when `maxDb` is more than 8 dB above the limiter `gain`; between, shave the peaky part anyway.
+- PLR (`truePeakDb` − `lufs`) of 7–8 dB or more; under 7 the master is usually over-limited.
 - If the average is higher, lower the loudness target.
 - If the peak is higher with a normal average, those are the peaks of one part: the warning names the stem with the highest peak. Cut them on that stem: `add_effect limit` with `gain` 0 and `ceiling` 4 dB below its `fxPeakDb`, but no higher than 0 dB. If `fxPeakDb` is above +4 dB, make the source quieter first (`set_drum` gain, `scale_velocity`).
 - A channel limiter's `ceiling` is measured before the fader: compare it with `fxPeakDb` (`render_preview` with `channelIds`, or the warning text), not with `peakDb`. A channel limiter cuts 2–4 dB; if it cuts more, raise `ceiling`.
