@@ -44,7 +44,7 @@ Apply the track character to every synth: analog warmth, digital clarity, lo-fi 
 
 Take 2–3 candidates and choose by mood words: dark → Ladder or Diode, lower cutoff, Dark pad; bright → open filter, Glass, FM; vintage → Chorus pad, Ladder, tape; modern → wavetable, Fold, Growl. The full list: `get_synth` (presets), `get_drum`.
 
-Check preset names with `get_synth`: the list grows, and a misspelled name returns an error with the valid ones.
+Check preset names with `get_synth` (without `channelId` it returns only the names; `get_effect` without arguments lists the plugin presets): the list grows, and a misspelled name returns an error with the valid ones.
 
 ## Related
 

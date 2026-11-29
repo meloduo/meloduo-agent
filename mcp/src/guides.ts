@@ -12,8 +12,9 @@ const VERSION: string = (() => {
   }
 })();
 
-const MAX_TOPICS = 4;
-const MAX_BYTES = 24_000;
+// All ten stage guides fit one call (about 28 KB).
+const MAX_TOPICS = 10;
+const MAX_BYTES = 32_000;
 // Words agents use for a topic that is not the start of a guide id.
 export const ALIASES: Record<string, string> = {
   'gated-reverb': 'tool-reverb', 'gated-snare': 'role-snare-clap', sidechain: 'tool-sidechain-duck', ducking: 'tool-sidechain-duck',
@@ -108,7 +109,7 @@ export function getGuide(args: unknown): { result?: unknown; error?: string } {
 export const GUIDE_TOOL = {
   name: 'get_guide',
   description:
-    'Producer guides for working in Meloduo: stages of a track, sound roles, genres, studio tools and craft. Read-only. Without arguments: the index (id, description). With topics (1–4 ids, or words such as "gated reverb"): the guide texts and related ids; an unknown id comes back in missing with suggestions. section returns one heading only ("Check"); detail "summary" returns the description and headings. Load the genre guide once per track and at most 4 guides per step.',
+    'Producer guides for working in Meloduo: stages of a track, sound roles, genres, studio tools and craft. Read-only. Without arguments: the index (id, description). With topics (1–10 ids, or words such as "gated reverb"): the guide texts and related ids; an unknown id comes back in missing with suggestions. section returns one heading only ("Check"); detail "summary" returns the description and headings. The ten stage guides fit one call; load the genre guide once per track and at most 4 other guides per step.',
   inputSchema: {
     type: 'object',
     properties: {

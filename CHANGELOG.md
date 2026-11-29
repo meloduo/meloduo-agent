@@ -2,6 +2,14 @@
 
 Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list comes from the open Meloduo tab, so new studio features need no bridge update; their guides do.
 
+## Unreleased
+
+- `get_guide` takes up to 10 topics, so the ten stage guides fit one call.
+- Guides for batch calls (`add_channel` `channels`, `add_effect` `effects`, `set_automation` `lanes`, `check_melody` `checks`), `place_patterns` `sections` and the shorter `render_preview` channel rows.
+- Shorter `stage-form` and `stage-fx-movement`; the router asks for `craft-engine-limits` only when needed.
+- `compare_sounds` (a studio tool) gets the long render timeout; the sound design skill and guides use it.
+- Guides for the new `render_preview` fields (`activePct`, `channelIds`), batch `humanize_notes`, volume lanes under `trimDb`, limiter gain at the master stage and palm mutes by section.
+
 ## 0.3.1 (2026-11-28)
 
 - Guides and server instructions for time signatures, the tempo map, the key of a pattern, audio warp and the sample slicer.

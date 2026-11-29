@@ -10,7 +10,13 @@ description: Read render_preview: stems, bands, spectrum, what numbers show and 
 `render_preview` with stems gives for each channel:
 - `bands`: energy shares: sub 20–60 Hz, bass 60–250, lowMid 250–500, mid 500–2000, highMid 2–6 kHz, high 6 kHz+;
 - `lufs`, `peakDb`, `crestDb` (the gap between peak and average: large for a percussive sound, small for a squashed or sustained one);
-- `spectrum: true`: 29 third-octave bands, to see a bump or a hole.
+- `spectrum: true`: 29 third-octave bands, to see a bump or a hole;
+- `activePct`: the share of the stem render where the part sounds, the tails of its sends included;
+- `stereo`, unless the part is mono.
+
+`channelIds` returns only those channels (and their spectrum) and adds `fxPeakDb`: the peak after the plugins, before the fader. Above 0 is not clipping; it matters only for a channel limiter `ceiling`. To compare presets or params of one channel, call `compare_sounds`: it renders each candidate alone without changing the project. It keeps the plugins and does not match levels.
+
+A channel `lufs` counts only the time the part sounds. A long song measures the stems in its loudest 40 s (`stemsWindow`), so compare parts from one render or one `fromBar`–`toBar` range, never across ranges.
 
 What these numbers show:
 - "just a sub": almost all energy in sub, nothing in mid and above; on a phone the sound is gone;
@@ -29,7 +35,7 @@ What the numbers do not show: the attack character, movement over time, "beauty"
 | `clipped` | 0 | any number |
 | final `lufs` | −15…−13; a genre target only on request | louder than −13 without a request |
 | `truePeakDb` | ≤ −1; −2 when louder than −14 LUFS | above −1 |
-| Master limiter, `meanDb` | 1–3 dB (`gain` 0–2); loud master up to 4 dB (`gain` 3–8) | from 5 dB |
+| Master limiter, `meanDb` | 1–3 dB; loud master up to 4 dB (a high `gain` alone is not a fault) | from 5 dB |
 | Master limiter, `maxDb` minus `gain` | up to 8 dB | above 8: cut the peaks of the part with the highest peak |
 | Channel limiter, `maxDb` | 2–4 dB | above 6: raise `ceiling` |
 | Compressor, average reduction | 2–6 dB | from 8 dB |

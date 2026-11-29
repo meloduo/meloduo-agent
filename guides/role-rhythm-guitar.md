@@ -19,7 +19,7 @@ Variants to compare: 4x12 with high `gain` and raised `mid`; 2x12 with less `gai
 
 ## Strumming and tuning
 
-1. Pop-punk: `strumDir` Down, `strum` 4–8 ms, `mute` 0.2–0.3 in the verse and 0 in the chorus. `strum` is the spread of a chord in ms (0–80); `↓` `↑` in a `line` set the direction per chord.
+1. Pop-punk: `strumDir` Down, `strum` 4–8 ms, `mute` 0.2–0.3 in the verse and 0 in the chorus. `mute` belongs to the channel and cannot be automated, so the chug is a second channel (same preset, then `set_guitar` `mute`) that plays the verse patterns. `strum` is the spread of a chord in ms (0–80); `↓` `↑` in a `line` set the direction per chord.
 2. Drop tuning below E2: `set_main_pitch` −2 for Drop C (more for lower), write the notes 2 semitones higher. The sampler and drums do not move: tell the user that the project key and the sounding key differ.
 
 ## Related

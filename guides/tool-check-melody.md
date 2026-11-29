@@ -5,6 +5,8 @@ description: Check a melody against its harmony with check_melody and read the r
 
 # check_melody
 
+`checks` takes several lines in one call, for example the hook patterns of every section against one `against`.
+
 ## Guidelines after `check_melody`
 
 `check_melody` catches errors: chord tones, rests, range, motif, ending, register. The guidelines below are for a "voice-like" melody (lead, topline). A stab, riff, arp or bass follows its own rules: many repeats or none is normal there.

@@ -28,7 +28,7 @@ Final step: `render_preview` of the whole song (`stems: false`). If the loudness
 - Master limiter reduction: average (`meanDb`) 1–3 dB (up to 4 dB for a loud master), peak (`maxDb`) up to 8 dB above the limiter `gain`. With `gain` 6, `maxDb` up to 14 is normal.
 - If the average is higher, lower the loudness target.
 - If the peak is higher with a normal average, those are the peaks of one part: the warning names the stem with the highest peak. Cut them on that stem: `add_effect limit` with `gain` 0 and `ceiling` 4 dB below its `fxPeakDb`, but no higher than 0 dB. If `fxPeakDb` is above +4 dB, make the source quieter first (`set_drum` gain, `scale_velocity`).
-- A channel limiter's `ceiling` is measured before the fader: compare it with `fxPeakDb`, not with `peakDb`. A channel limiter cuts 2–4 dB; if it cuts more, raise `ceiling`.
+- A channel limiter's `ceiling` is measured before the fader: compare it with `fxPeakDb` (`render_preview` with `channelIds`, or the warning text), not with `peakDb`. A channel limiter cuts 2–4 dB; if it cuts more, raise `ceiling`.
 - A compressor on the hats does not help: it squashes the whole part and the peaks remain.
 
 ## Related

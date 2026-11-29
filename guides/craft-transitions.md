@@ -55,7 +55,7 @@ The harmonic arc "bridge → build → chorus":
 
 **Verse and chorus:** at least one FX parameter differs (reverb level, width, drive, delay on or off).
 
-**Outro:** close the High cut or raise the reverb, then fade out. A short fade (2–4 bars): the music bus and the drum bus. A long fade-out (8–16 bars, pop and Euro-disco endings): a master `volume` lane, because buses cannot feed other buses and a bus fade leaves reverb and delay returns ringing. A volume lane overrides the fader, `trimDb` and `match_loudness`, so add the master lane as the very last edit, after the master stage, with its first point at the master's current level. Never fade with channel lanes.
+**Outro:** close the High cut or raise the reverb, then fade out. A short fade (2–4 bars): the music bus and the drum bus. A long fade-out (8–16 bars, pop and Euro-disco endings): a master `volume` lane, because buses cannot feed other buses and a bus fade leaves reverb and delay returns ringing. A volume lane overrides the fader (`set_mix` `trimDb` and `match_loudness` move the whole lane), so add the master lane as the very last edit, after the master stage, with its first point at the master's current level. Never fade with channel lanes.
 
 **Pumping by section:** you cannot automate `duck` depth. Use comp Pumping with the kick as `source` and drive its `threshold`: a lower threshold pumps deeper.
 

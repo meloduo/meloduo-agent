@@ -73,7 +73,9 @@ assert.deepEqual(fin.guides.map((g: { id: string }) => g.id), ['stage-master', '
 assert.match(index.stages, /stage-master/, 'the index names the stage order');
 const check = await json(client, 'get_guide', { topics: ['tool-reverb'], section: 'Recipes' });
 assert.match(check.guides[0].text, /^## Recipes/);
-assert.equal((await client.callTool({ name: 'get_guide', arguments: { topics: ['a', 'b', 'c', 'd', 'e'] } })).isError, true);
+assert.equal((await client.callTool({ name: 'get_guide', arguments: { topics: 'abcdefghijk'.split('') } })).isError, true);
+const stages = await json(client, 'get_guide', { topics: index.stages.match(/stage-[a-z-]+/g) });
+assert.deepEqual([stages.guides.length, stages.truncated], [10, undefined], 'the ten stage guides fit one call');
 
 const a: Fake = { bpm: 120 };
 let ws = await openTab(a, { id: 'pa', name: 'Song A' });

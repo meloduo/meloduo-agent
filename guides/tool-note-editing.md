@@ -14,7 +14,7 @@ description: Edit existing notes: transpose, copy, thin out, scale velocity, hum
 | `copy_notes` | copies notes, `semitones`, `patternIds` | an octave double (+12) in every section at once |
 | `remove_notes` | removes by pattern, channel, step and pitch range | hats out under a break, thinning a verse |
 | `scale_velocity` | multiplies velocity, `factor` 0.1–3 | softer verse, harder chorus |
-| `humanize_notes` | random timing (`timingMs` 0–50) and velocity (`velocityPct` 0–50), `seed` | live feel on keys and guitars |
+| `humanize_notes` | random timing (`timingMs` 0–50) and velocity (`velocityPct` 0–50), `seed`; `patternIds` covers every section in one call | live feel on keys and guitars |
 | `set_steps` | toggles steps of a drum pattern | quick drum edits |
 
 ## Recipes

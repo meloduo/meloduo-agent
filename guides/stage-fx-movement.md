@@ -17,7 +17,7 @@ Effects give parts character and space. Recipes: tool-buses-sends and the chains
 
 Check yourself: does the track sound dry or static? Do the transitions move? Is the mix drowning in reverb?
 
-An effect gives a part character; it does more than fix problems. Plugin parameters, presets and notes come from `get_effect` with `type`: read it before the first plugin of that type.
+Read `get_effect` with `type` before the first plugin of that type. `add_effect` with `effects` adds a whole chain in one call.
 
 ## Chains by role
 
@@ -40,17 +40,6 @@ No more than four inserts per channel. Correction numbers (EQ, comp): craft-gain
 
 One or two per track.
 The signature for each genre is in its genre guide.
-
-## Questions: is there enough FX?
-
-1. Is there a shared space, and do the melodic parts send to it?
-2. Is there a tempo-synced echo anywhere in the track?
-3. Do the main parts have their own character (saturation, delay, width)?
-4. Can you hear the genre signature?
-5. Does something move at the big transitions?
-6. Does the space differ between verse and chorus?
-7. Are the card's FX moments in their places?
-8. Is the mix drowning: do reverb tails cover the hits and the hook?
 
 ## Related
 

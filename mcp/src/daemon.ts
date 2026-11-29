@@ -11,7 +11,8 @@ const log = (...a: unknown[]) => console.error('[bridge]', ...a);
 const PORT = Number(process.env.MELODUO_PORT ?? 8787);
 const CALL_TIMEOUT_MS = 120_000;
 const RENDER_TIMEOUT_MS = 600_000;
-const timeoutOf = (tool: string) => (tool === 'render_preview' || tool === 'match_loudness' || tool === 'match_eq' ? RENDER_TIMEOUT_MS : CALL_TIMEOUT_MS);
+const RENDER_TOOLS = ['render_preview', 'compare_sounds', 'match_loudness', 'match_eq'];
+const timeoutOf = (tool: string) => (RENDER_TOOLS.includes(tool) ? RENDER_TIMEOUT_MS : CALL_TIMEOUT_MS);
 const IDLE_MS = Number(process.env.MELODUO_IDLE_MS ?? 15 * 60_000);
 
 // Proxies (Node) send no Origin and a page always does, so /agent must come without one. Tabs: the published app and MELODUO_ORIGINS (comma-separated, for a dev server).

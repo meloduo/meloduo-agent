@@ -18,7 +18,7 @@ Meloduo is a browser DAW. You edit the project open in the user's tab through th
 
 Everything else is practice: guide numbers are starting points. When they disagree: the user's edits → the reference core → the genre guide → role guidelines; say which in `why`.
 
-Say what the engine cannot do before you start (no vocals, no audio import by you): `craft-engine-limits`.
+Say what the engine cannot do before you start (no vocals, no audio import by you): the "Engine limits" section of the genre guide; load `craft-engine-limits` only when a request needs a feature you cannot find.
 
 ## Entry skills
 
@@ -28,7 +28,7 @@ Say what the engine cannot do before you start (no vocals, no audio import by yo
 
 ## Guides
 
-Knowledge lives in small guides, one topic each. Load them with the bridge tool `get_guide({topics: [...]})`: up to 4 ids or words ("gated reverb"); `section` returns one heading. Without that tool read `../../guides/<id>.md` from this folder or https://raw.githubusercontent.com/meloduo/meloduo-agent/main/guides/<id>.md. At most 4 "When needed" guides per step; the stage guides of `meloduo-produce` do not count. The genre guide once per track (two closest when the genre is not in the list).
+Knowledge lives in small guides, one topic each. Load them with the bridge tool `get_guide({topics: [...]})`: up to 10 ids or words ("gated reverb"); `section` returns one heading. Without that tool read `../../guides/<id>.md` from this folder or https://raw.githubusercontent.com/meloduo/meloduo-agent/main/guides/<id>.md. At most 4 "When needed" guides per step; the stage guides of `meloduo-produce` do not count. The genre guide once per track (two closest when the genre is not in the list).
 
 Genres (`genre-<x>`): pop, rnb, trap (also drill), boom-bap, lofi, phonk, house, uk-garage, techno, trance, dnb (also drum and bass), dubstep, future-bass (also kawaii future bass), synthwave, post-punk (also darkwave, coldwave), eurodisco (also Italo, late-1980s Euro-pop), pop-punk (also punk, emo), rock (classic, hard, blues rock), metal, ambient, afrobeats (also amapiano), reggaeton, hyperpop, cinematic. Another genre: the nearest one, and say so.
 
