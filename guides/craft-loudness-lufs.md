@@ -25,6 +25,8 @@ Use a loud target only when the user asks in words for a loud or club master. A 
 
 Never louder than −7 without the user naming that number.
 
+Reaching a loud target: loudness comes from a low crest before the master. Pre-master PLR = mix `peakDb` − `mix.stemSumLufs`; about 9–11 dB (proposal) keeps the master limiter at 6 dB or less of peak reduction (≈ PLR + target − ceiling). A mix peak of −6…−3 dBFS is fine. If `match_loudness` hits its cap, lower the crest of the peakiest stem (fast comp, `sat` `shape` Hard, tamed transients: craft-gain-staging-balance, point 5), not the headroom.
+
 ## When targets conflict
 
 Give way from the bottom up (higher items matter more):

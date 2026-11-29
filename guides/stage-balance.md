@@ -15,7 +15,7 @@ Fix the rhythm and the tone before you move levels by LU: a level set on a part 
 
 | Step | Guide | Read | Stop when |
 |---|---|---|---|
-| 1. Gain staging | craft-gain-staging-balance | mix `peakDb`, faders | master 0 dB, channels 0 dB or below, mix peak −6…−3 dBFS |
+| 1. Gain staging | craft-gain-staging-balance | mix `peakDb`, faders | master 0 dB, channels 0 dB or below, mix peak −6…−3 dBFS; for a loud genre PLR (mix `peakDb` − `mix.stemSumLufs`) 9–11 dB (proposal) |
 | 2. Bass rhythm | craft-gain-staging-balance | 808 or bass note starts on kick steps (`get_notation`), `duck` `maxDb` | fewer than half of the kicks have a bass note start (proposal); `duck` 2–4 dB, above 4 pumps |
 | 3. Tone and masking | craft-mix-diagnosis | mix and stem `spectrum`, `bands`, `clash` | slope inside the range; guitars and keys high-passed and with presence; no `clash` |
 | 4. Static balance | craft-gain-staging-balance | stem `lu` (its loudness against the stem sum, before the master chain) | lead −3…−5 LU for a vocal, −4…−6 for an instrumental lead; others in their LU range |
@@ -28,7 +28,7 @@ After a tone, compression or space change, read `lu` again: an EQ cut lowers the
 
 Presets do not arrive balanced: guitars and plucks can land 6–10 LU under the drums. After steps 2 and 3, read the stems once and set rough levels in one `set_mix` call by the measured gap, not by a fixed dB. A stem's LU depends on its preset, velocity and notes per bar, so the same fader gives different results.
 
-Raise a quiet part in its own chain (instrument Level or `gain`, comp makeup), as in craft-gain-staging-balance; the fader stays at 0 dB or below. When there is no room, lower the others with `allTrimDb`. The master loudness comes back at the master stage.
+Raise a quiet part in its own chain (instrument Level or `gain`, comp makeup), as in craft-gain-staging-balance; the fader stays at 0 dB or below. When there is no room, lower the others with `allTrimDb`. The master loudness comes back at the master stage, and it depends on the crest set here: a peaky stem costs limiter gain later (craft-gain-staging-balance, point 5).
 
 Silence a deliberate genre exception with `skipWarnings` and name it in `why`.
 

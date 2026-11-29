@@ -9,7 +9,7 @@ description: Read render numbers as symptoms and fix the cause: tonal slope, mas
 
 At stages 3–5 notes resolve a conflict. Here a cut does.
 
-Each `clash` warning has a `clashes` row with a ready `cut`: the `channelId` of the channel with the smaller share in the band, `freq`, `gainDb` −3, `q` 1.4 and the `effectId` of its EQ if it has one.
+One `clash` warning lists every pair (pair, band, shares, time together, the cut in dB and Hz) with one shared explanation. Each pair has a `clashes` row with a ready `cut`: the `channelId` of the channel with the smaller share in the band, `freq`, `gainDb` −3, `q` 1.4 and the `effectId` of its EQ if it has one.
 - With `effectId`: `set_effect` with `bands: [{type:"Bell", freq, gain: gainDb, q}]`.
 - Without `effectId`: `add_effect` eq on `channelId`.
 - On an EQ where you ran `match_eq`, put the cut in a new EQ: the next `match_eq` erases the bands.

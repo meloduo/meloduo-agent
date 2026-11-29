@@ -13,6 +13,7 @@ description: Drum channels and kits: kits, Acoustic and Electronic engines, deep
 
 - Drum parameters cannot be automated.
 
+- A kit voice you do not play (a Clap with no notes) stays in the project: `render_preview` notes it as `unused`. Write notes for it or `delete_channel`.
 - After `add_kit`, change a couple of voices so the kit is your own: kick `decay` and `tune` (Acoustic) or `pitch` (Electronic), a snare from another folder, kick `click`, snare `wires` and `tension`.
 
 - Signs: kick has a bass share and a click in highMid; snare mid and highMid; hats almost no low end.

@@ -16,7 +16,9 @@ Order: gain staging, then bass rhythm and tone (craft-mix-diagnosis), then level
 3. To make room, lower everything with `set_mix` `allTrimDb`. A channel `trimDb` in the same call adds to it: "everything −7, bass +5" is one call.
 4. Headroom before the master: mix `peakDb` about −6 dBFS (−6…−3), `mix.clippedSamples` 0. Single stems peak at about −8 dBFS or lower (proposal).
 
-Stop: master fader 0 dB, no channel above 0 dB, mix peak −6…−3 dBFS.
+5. Headroom is fine: a mix peak of −6…−3 dBFS is not a quiet mix. Loudness comes from a low crest before the master, not from a higher peak. Pre-master PLR = mix `peakDb` − `mix.stemSumLufs`, read with the master limiter `gain` at 0 (mix `peakDb` is after the master chain, so a driven limiter puts it at the ceiling). For a loud genre (craft-loudness-lufs) aim for about 9–11 dB (proposal): the master limiter then pulls about PLR + target − ceiling dB at the peaks (−8 LUFS, ceiling −1: PLR 11 gives 4 dB), at most 6. To lower the PLR, compress the peaky parts and tame their transients (below, tool-compressor); a quieter fader does not change it.
+
+Stop: master fader 0 dB, no channel above 0 dB, mix peak −6…−3 dBFS; for a loud genre also PLR 9–11 dB.
 
 ## 2. Bass rhythm
 
@@ -69,6 +71,7 @@ Stop: the lead inside its range; every other part inside its range or a named re
 | Hats, shakers | 200–400 Hz | none | ±0.15–0.3 |
 | Percussion | 150–300 Hz | none | ±0.3–0.6 |
 | Guitars over a bass or 808 | 100–150 Hz; acoustic or nylon rhythm 150–250 Hz | 2–4:1, 2–4 dB | rhythm ±0.3–1 |
+| Plucked or nylon lead (crest over 20 dB) | 150–250 Hz | attack 1–3 ms (or `lookahead` 1–5 ms) and/or `sat` `shape` Hard, then limit 3–4 dB at most (tool-guitar) | 0 |
 | Pads, chords | 150–200 Hz, a 2–4 dB cut at 200–500 Hz | none or 2:1, 1–3 dB | 0, width 110–140 % (needs unison) |
 | Lead, arp | 150–250 Hz | 2–3:1, attack 5–20 ms, 2–5 dB | 0; double ±0.6–1 |
 | Reverb and delay returns | `lowcut` 200–500 Hz | — | — |

@@ -17,7 +17,7 @@ description: Read render_preview: stems, bands, spectrum, what numbers show and 
 
 `channelIds` returns only those channels (and their spectrum) and adds `fxPeakDb`: the peak after the plugins, before the fader. Above 0 is not clipping; it matters only for a channel limiter `ceiling`. To compare presets or params of one channel, call `compare_sounds`: it renders each candidate alone without changing the project. It keeps the plugins and does not match levels.
 
-Stems render without the master chain but with the master fader, and the mix `lufs` is after the master chain: read `lu` on each stem (craft-gain-staging-balance), never a stem against the mix `lufs`. A long song measures the stems in its loudest 40 s (`stemsWindow`), so compare parts from one render or one `fromBar`–`toBar` range, never across ranges.
+Stems render without the master chain but with the master fader, and the mix `lufs` is after the master chain: read `lu` on each stem (craft-gain-staging-balance), never a stem against the mix `lufs`. A long song measures the stems in about 40 s (`stemsWindow`): it starts at a section marker (or at a multiple of 4 bars without markers), so a small level change does not move it, but a new marker can. Compare parts from one render or one `fromBar`–`toBar` range, never across ranges.
 
 What these numbers show:
 - "just a sub": almost all energy in sub, nothing in mid and above; on a phone the sound is gone;
@@ -42,7 +42,8 @@ What the numbers do not show: the attack character, movement over time, "beauty"
 | `truePeakDb` | ≤ −1; −2 when louder than −14 LUFS | above −1 |
 | Master limiter, `gain` | up to about 6 dB | above 6: lower the peaky parts instead |
 | Master limiter, `meanDb` | 1–3 dB; loud master up to 4 dB (a high `gain` alone is not a fault) | above 4 dB |
-| Master limiter, `maxDb` minus `gain` | up to 8 dB; aim for about 6 dB of peak reduction over all master stages | 8 or more: cut the peaks of the part with the highest peak (details in tool-master-loudness) |
+| Master limiter, `maxDb` | under 8 dB (proposal) with a low `meanDb`; aim for about 6 dB of peak reduction over all master stages | 8 or more: lower `gain`, or cut the crest of the part with the highest peak (details in tool-master-loudness) |
+| Pre-master PLR (mix `peakDb` − `mix.stemSumLufs`, master limiter `gain` 0) | about 9–11 dB for a loud genre (proposal) | above 13: the limiter must pull more than 6 dB (craft-gain-staging-balance, point 5) |
 | PLR (`truePeakDb` − `lufs`, final master) | 7 dB or more | under 7 |
 | Lead `lu` | −3…−5 vocal, −4…−6 instrumental lead | under −6 (`leadQuiet`; it takes the loudest tonal part as the lead, so check the hook's `lu` yourself) |
 | Mix slope, mean 100–160 Hz to mean 3150–5000 Hz | about −10 dB (−6…−14, proposal) | below −15 dark, above −5 harsh (craft-mix-diagnosis) |
@@ -52,6 +53,8 @@ What the numbers do not show: the attack character, movement over time, "beauty"
 | `monoLossDb` | absolute value under 3 dB | from 4 dB |
 | `lowSidePct` | 0–5 % | from 10 % |
 | `loudnessBySection` | rising toward the drops, breakdown 2+ LU quieter than the drop before it | flat ("Flat sections") |
+
+`unused` (skippable): channels that play no notes in any placed pattern and have no audio clips, for example a Clap left by `add_kit`. Delete them with `delete_channel`, or write notes for them. `clash` is one warning for all pairs; `clashes` keeps one row per pair.
 
 The numbers catch breakage, not music. The user's ears decide whether the track is good.
 

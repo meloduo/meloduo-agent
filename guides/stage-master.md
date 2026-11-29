@@ -11,7 +11,7 @@ Follow tool-master-loudness and craft-loudness-lufs. The target is −14 LUFS; g
 
 ## Before the master
 
-The mix is balanced (stage-balance) and peaks at about −6 dBFS before the master chain (the stem sum, `mix.stemSumLufs`, is that mix). If the mix needs more than about 6 dB of limiter gain to reach the target, the problem is in the mix: fix it there.
+The mix is balanced (stage-balance) and peaks at about −6 dBFS before the master chain (the stem sum, `mix.stemSumLufs`, is that mix). Headroom is fine; loudness comes from a low crest. Pre-master PLR = mix `peakDb` − `mix.stemSumLufs`; for a loud target aim for about 9–11 dB (proposal), so that at most 6 dB of limiting reaches it (limiting at the peaks ≈ PLR + target − ceiling). If the mix needs more than 6 dB, fix it before the master: compress the peaky parts, tame transients, or clip them (`sat` `shape` Hard); do not raise the peak or the limiter `gain` (craft-gain-staging-balance, point 5).
 
 ## Order and stops
 
@@ -25,7 +25,7 @@ The mix is balanced (stage-balance) and peaks at about −6 dBFS before the mast
 | `lufs` | −15…−13; a loud target only on request | streaming normalizes to −14 |
 | Limiter `gain` | about 6 dB at most | orientation |
 | Limiter `meanDb` | 1–3 dB, a loud master up to 4; act above 4 | about 2 dB per stage (iZotope guidance); the tool and `match_loudness` stop above 4 |
-| Peak reduction, all master stages | about 6 dB in the loudest section | orientation; the tool warns from `maxDb` − `gain` above 8 |
+| Peak reduction, all master stages | about 6 dB in the loudest section | orientation; the tool warns from `maxDb` of 8 dB with a low `meanDb` (a part's peaks, whatever the `gain`) |
 | PLR = `truePeakDb` − `lufs` | 7 or more; under 7 is over-limited | released masters: about 8–9 |
 | `loudnessBySection` | breakdown 2+ LU under the drop | craft-loudness-lufs |
 

@@ -49,6 +49,14 @@ A note can carry `art`: `golpe` (a hand knock on the body; pitch and length do n
 
 The user can see a guitar channel as chords and hand strokes (Guitar view). You get the same text: `get_notation` with `patternId` and `channelId` returns `{chords, rhythm, exact}` (`exact` false means off-grid, mixed or single-note strikes the text cannot repeat). Rewrite only some bars with `add_notes` `replace` true, `replaceFromBar`, `replaceToBar` (notes that start in bars [from, to)) and a `chords` and `rhythm` line with the same `fromBar`; the other bars keep their notes.
 
+## Peaky plucked lead
+
+Crest 20–25 dB alone, 25–30 in the mix: a channel limiter cuts 8 dB or more (`limiter` warning). Take the crest down first:
+1. Comp `attack` 1–3 ms (or `lookahead` 1–5 ms), 3–6 dB.
+2. Or a clip stage: `sat` `shape` Hard, low `drive`, `out` trims back (the limiter has none).
+3. Then `limit` 3–4 dB at most (proposal).
+4. `skipWarnings` `["limiter"]` only when the cut is musical; say so in `why`.
+
 ## More knobs
 
 `pluck` (Finger, Pick, Thumb), `hardness`, `pickPos`, `pickup` (Neck, Middle, Bridge), `stiffness`, `course` (12-string detune, 0–20 ct), `mute`, `body`, `bodySize`, `noise`, `strum` (0–80 ms), `strumDir` (Down, Up, Alternate), `position` (0–12), `humanize`, `feel`. Guitar parameters cannot be automated; `set_main_pitch` moves the guitar.
