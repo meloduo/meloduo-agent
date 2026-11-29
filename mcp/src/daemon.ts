@@ -59,6 +59,7 @@ const tabView = (pick?: string) => {
   return {
     tabs: openTabs().map((t) => ({ tab: t.name, projectId: t.project?.id ?? null, project: t.project?.name ?? null, readOnly: !!t.readOnly, latest: t === latest, yours: t === used })),
     using: pick ? { projectId: pick, tab: used?.name ?? null } : 'latest',
+    ...(openTabs().length ? {} : { hint: 'No Meloduo tab is connected to the bridge. Ask the user to open Meloduo in the browser (or reload the open tab: a tab opened before the bridge started reconnects on reload), then call list_tabs again.' }),
   };
 };
 const BRIDGE_TOOLS = [

@@ -24,6 +24,31 @@ description: The guitar instrument: presets, parts and how to write them, chords
 - Amp: `gain` crunch 20, lead 30, above 34 aliasing. A 4x12 cabinet gives more low end, 1x12 is brighter, 8x10 is for bass. A bass without an amp is a clean DI; for dirt use amp Bass grit. Amp models, gate, drive and rig presets: `tool-guitar-rig`.
 - Ranges: guitar 40–84, bass 28–64, banjo 50–89, ukulele 60–84, mandolin 55–96.
 
+## Articulations
+
+A note can carry `art`: `golpe` (a hand knock on the body; pitch and length do not matter, no string is used), `chuck` (a muted slap of the step's chord), `rasgueado` (the step's chord as a fan of 4 fast finger strokes), `scrape` (a nail dragged along the strings; length is the scrape length), `roll` (a tremolo rasgueado: one accented stroke, then light strokes about 14 a second over the top strings for the note length, `Am@roll:4`), `rasg3` (a triplet stroke, down, down, up, spread over the note length, `{E2m@rasg3}x4`). A rasgueado or roll starts up to 30 ms before the note so its last stroke lands on the beat. Notes of one step with different arts play each their own way: a note without `art` stays plain beside a chuck chord. Only a guitar channel plays them; `add_notes` warns on another channel.
+
+- In `lines` write the suffix `@golpe`, `@chuck`, `@rasgueado`, `@scrape`, `@roll` or `@rasg3` after the pitch: `E2m@chuck . E2m@chuck .`, `x@golpe`. `get_project_state` with notation writes them back the same way.
+- In `notes` pass `art`; `edit_notes` sets it, `art: "none"` clears it.
+- Flamenco and rumba: a `golpe` on the off-beats or the beat that the palmas would hit, a `rasgueado` chord on the downbeat of the phrase, plain notes or arpeggios between. Keep a golpe at velocity 60–90 so it stays a knock, not a drum. On Nylon for rumba keep the preset's `hardness` (≤ 0.4) and `noise` (≤ 0.2): at hardness 0.65 and noise 0.35 the strums turn harsh (three times the energy above 2.5 kHz). `L` (roll) is a tremolo for a short burst or a held climax chord, not for every held chord: a chord that should just ring is `D...` or `R...`.
+- Funk and folk: a `chuck` on the backbeat (steps 4 and 12 of 16) with open chords on the others. A `scrape` on a bar's last step leads into the next chord.
+- Notes of one step are grouped by `art`: a plain note plays plainly beside a chuck chord. A chuck or scrape note alone on its step plays all open strings; beside other notes it plays just its own. A scrape lasts the note length, clamped to 40–400 ms.
+- Use them sparingly: one or two per bar. A part of only articulations sounds like percussion.
+
+## Chord shapes and strum rhythm
+
+- In a `line` on a guitar channel, a chord name without an octave is a guitar voicing (`B7` and other X7 are shapes there, a note of octave 7 elsewhere): `Em`, `B7`, `C`, `F#m`, `Bm7`, `Gsus4` (open shapes for E A D G C, barre shapes for the other roots; types maj m 7 m7 maj7 sus2 sus4). With an octave (`E2m`) it stays a close-position chord; other types (dim, 9) need the octave. `get_project_state` notation writes exact shapes back by name. On a bass channel a shape plays its root only, an octave down.
+- `=` repeats the previous chord or note: `{"line":"Em↓ =↑ B7↓:2 =↑","unit":"1/8"}`.
+- A strum rhythm line writes chords and a pattern apart: `{"channelId","chords","rhythm","unit"}`. `chords` is one bar per `|`; two chords in a bar split it. `rhythm` fills one bar and repeats for every bar (to change it per bar, split bars with `|` like `chords`: `D... .... .... .... | D.UC GUDC D.UC GURU`; fewer segments than bars cycle): `D` down, `U` up, `C` chuck, `G` golpe (the root, no string), `R` rasgueado, `L` roll, `T` triplet stroke (`rasg3`), `S` scrape, `.` no stroke, `M` the hand stops the strings, `-` hold the last stroke (extends C, G, L, T, S), `!` after a symbol accents it. D, U and R ring like a held chord: until the next stroke on the strings, an `M` or a chord change (a golpe does not stop them), so `D...` rings 4 units and `D.M.` is a stab of 2; a reggae skank is `..UM`. Strokes get natural dynamics from the line `velocity` (default 100): a down on a beat as is, an offbeat down and a chuck 8 lower, an up 20 lower, `!` 127. `L` is a repeating fan for short bursts; a ringing chord is just `D` or `R` with dots after it. Chords written as notes or in a `line` keep the lengths you give: write `Am↓:4` for a chord that rings, a short note is a muted stab.
+- Rumba: `{"channelId":"c7","chords":"Em D | C B7","rhythm":"D.UC GUDC D.UC GURU","unit":"1/16"}` (use `phrygian_dominant` in `set_scale` for flamenco and Spanish keys: E phrygian_dominant is E F G# A B C D). For rumba rhythm guitar set `strum` (0–80 ms, default 14) to 12–22 ms: a tight rasgueado. Above 30 ms the strum drags behind the beat. A ballad can go to 25–35 ms; fingerpicking uses 0.
+- Pop strum: `{"channelId":"c7","chords":"C G | Am F","rhythm":"D... D.U. .U.U D.U.","unit":"1/16"}`.
+- Vary a section for one instrument with `clone_pattern` and `channelIds` (copy only the guitar's notes), then edit the copy.
+- `~` (slide) does nothing on a guitar yet: no slides or hammer-ons.
+
+## Guitar view
+
+The user can see a guitar channel as chords and hand strokes (Guitar view). You get the same text: `get_notation` with `patternId` and `channelId` returns `{chords, rhythm, exact}` (`exact` false means off-grid, mixed or single-note strikes the text cannot repeat). Rewrite only some bars with `add_notes` `replace` true, `replaceFromBar`, `replaceToBar` (notes that start in bars [from, to)) and a `chords` and `rhythm` line with the same `fromBar`; the other bars keep their notes.
+
 ## More knobs
 
 `pluck` (Finger, Pick, Thumb), `hardness`, `pickPos`, `pickup` (Neck, Middle, Bridge), `stiffness`, `course` (12-string detune, 0–20 ct), `mute`, `body`, `bodySize`, `noise`, `strum` (0–80 ms), `strumDir` (Down, Up, Alternate), `position` (0–12), `humanize`, `feel`. Guitar parameters cannot be automated; `set_main_pitch` moves the guitar.
