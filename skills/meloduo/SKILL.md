@@ -13,7 +13,7 @@ Meloduo is a browser DAW. You edit the project open in the user's tab through th
 2. The user's edits win: keep what `changedSinceYourLastCall` shows.
 3. Read before you edit: `get_project_state` first; take ids from results.
 4. One part, one pattern.
-5. `clipped` 0 and true peak ≤ −1 dBTP on the master.
+5. `mix.clippedSamples` 0 and true peak ≤ −1 dBTP on the master.
 6. Clear every solo and mute you set for a check.
 
 Everything else is practice: guide numbers are starting points. When they disagree: the user's edits → the reference core → the genre guide → role guidelines; say which in `why`.

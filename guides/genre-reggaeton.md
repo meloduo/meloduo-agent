@@ -57,7 +57,7 @@ Use it for reggaeton, Latin urban pop and Dominican dembow. Reggaeton is polishe
 - Polished and clean in reggaeton: a short Plate on the snare, a Hall on pads, delay 1/8D on the lead.
 - The 808 does not double every kick. It plays the root on beat 1 and the dembow syncopations (the off-beat steps near the snare), or one long note per chord. Rests leave room for the kick.
 - A light `duck` from the kick (2–4 dB) keeps them apart.
-- Keep the kick and the 808 below the lead and vocal space: read `stems` and keep the kick under −7 LU and the 808 under −5 LU against the mix, and the lead above −6 LU (warning `leadQuiet`). The same holds for pop-rap and Latin pop over a dembow: guitar, vocal or topline on top, the low end behind.
+- Keep the kick and the 808 below the lead and vocal space: read `lu` on the stems: the 808 at −8…−10 and the kick at −9…−12 (proposal), both under the lead, and the lead above −6 (warning `leadQuiet`). The same holds for pop-rap and Latin pop over a dembow: guitar, vocal or topline on top, the low end behind.
 - Dembow: louder drums, a dirtier bass (808 `drive` up, Distorted preset), very little reverb.
 
 ## Reference core

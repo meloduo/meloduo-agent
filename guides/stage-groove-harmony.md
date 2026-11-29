@@ -13,7 +13,7 @@ Every part gets its own pattern. One `add_pattern` call with `patterns` can crea
 4. Sound: `add_channel` with `preset` as a draft (`channels` adds all the parts in one call). Finish the bass or 808, the guitars and everything that carries the track with the `meloduo-sound-design` skill: variants, stems, comparison with the role recipe.
 5. `place_patterns`, then render the first 8 bars.
 
-Check yourself: does the groove move without a melody? Are there `clash` or `clipped` warnings? Fix a kick and bass conflict with notes, not with EQ.
+Check yourself: does the groove move without a melody? Are there `clash` or `Clipping` warnings? Fix a kick and bass conflict with notes, not with EQ.
 
 ## Related
 

@@ -20,9 +20,9 @@ Stage guidelines: no `clash`, `bassHeavy`, `subHeavy` or `thinMids`; average com
 
 ## Tonal slope
 
-Raw band shares mislead: 5–8 % of energy above 2 kHz can be normal. Read the slope instead. `render_preview` with `spectrum: true` gives the mix `spectrum` in dB per third-octave band (`spectrumHz`, 0 dB = the loudest band).
+Raw band shares mislead, so read the slope instead. `render_preview` with `spectrum: true` gives the mix `spectrum` in dB per third-octave band (`spectrumHz`, 0 dB = the loudest band).
 1. Take the mean of 100, 125, 160 Hz and the mean of 3150, 4000, 5000 Hz.
-2. Published commercial mixes fall about 2 dB per octave on third-octave bands from 100 Hz to 4 kHz (about 5 dB per octave on an FFT). Over these 5 octaves that is about −10 dB.
+2. Published commercial mixes fall about 2 dB per octave on third-octave bands from 100 Hz to 4 kHz (about 5 dB per octave on an FFT; Pestana, Ma and Reiss, AES 135). Over these 5 octaves that is about −10 dB.
 3. Orientation (proposal, check on a reference): −6…−14 dB is in range. Below −15 the mix is dark or dull. Above −5 it is bright or harsh.
 4. Above 4 kHz the spectrum falls faster. Below 30–60 Hz it falls off: a 25–31.5 Hz band at the level of 63 Hz is rumble, not bass.
 5. Mud: 250–500 Hz bands 3 dB or more over a straight line from 125 Hz to 1 kHz.
@@ -32,18 +32,18 @@ Fix the part, not the master: find the stems that make the bump or the hole (ste
 ## Masking
 
 `clash` catches two parts that share a band and play together. For a finer check:
-1. Band level of a stem ≈ its window LUFS + 10·log10(band share/100). Window LUFS: `lufs` + 10·log10(`activePct`/100). Both are rough (LUFS is weighted, bands are not).
+1. Band level of a stem ≈ its `lu` + 10·log10(band share/100). It is rough: `lu` is K-weighted, the band shares are not.
 2. In each band, find the loudest stem. Another stem within about 6 dB of it, playing at the same time, masks or is masked.
 3. Stem `spectrum` (0 dB = that stem's loudest band) shows where the bump sits inside the band: put the cut there.
 4. The part that does not own the band gets the cut or the high-pass (mix table in craft-gain-staging-balance).
 
 ## Dark, muddy guitars over a bass or 808
 
-A guitar can sit at a normal LU and still not cut. Then the bass seems to take all the attention. Signs: guitar stems with more than about 25 % of energy in bass and lowMid (proposal), little highMid, a mix slope below −15 dB.
+A guitar can sit at a normal LU and still not cut. Then the bass seems to take all the attention. Sign: a guitar or keys stem with more than about 25 % of its energy in bass and lowMid (proposal) is enough on its own. The mix slope need not be dark, and `clash` does not catch it (the part does not share a band with a louder one). Little highMid in the stem supports it.
 1. High-pass the guitars at 100–150 Hz; an acoustic or nylon rhythm part at 150–250 Hz.
 2. Cut 2–4 dB at 200–400 Hz.
 3. Presence: a wide Bell +2…4 dB at 2–5 kHz, or a high shelf, on the lead guitar first.
-4. Render, read the slope and the LU again: a cut lowers the LU, so bring it back in the chain.
+4. Render, read the slope and `lu` again: a cut lowers `lu`, so bring it back in the chain.
 
 ## Drum peaks and `chainPeak`
 

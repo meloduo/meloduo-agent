@@ -7,18 +7,19 @@ description: Fix a mix or master in Meloduo through its MCP tools - muddy, harsh
 
 You cannot hear the mix. Read it from `render_preview`: loudness, peaks, band shares, spectrum, stems, `dynamics`, `space`, `stereo` and the warnings. Numbers are guidelines; a deliberate genre choice beats them (name it in `why`, silence its warning with `skipWarnings`).
 
-**Always**: `why` on every edit, keep the user's edits, clear the solo and mute you set, `clipped` 0, master fader never above 0 dB, true peak ≤ −1 dBTP on the final master.
+**Always**: `why` on every edit, keep the user's edits, clear the solo and mute you set, `mix.clippedSamples` 0, master fader never above 0 dB, true peak ≤ −1 dBTP on the final master.
 
 ## Method
 
 You cannot bring the faders up by ear, so you measure. Render the hook (`fromBar`/`toBar`, at most 40 s) with stems and `spectrum: true`. Read the warnings first: each names a cause and often a ready fix. One edit, one render; `change` shows what moved. Fix the source before the EQ: notes, sound, level, then EQ and compression.
 
-1. **Gain staging** (`craft-gain-staging-balance`). Bypass the master chain. Read the faders and mix `peakDb`. Stop: master fader 0 dB, channels at 0 dB or below, mix peak −6…−3 dBFS. Level comes from the chain (instrument Level, comp makeup, limit `gain`); make room with `allTrimDb`.
-2. **Static balance by LU** (`craft-gain-staging-balance`). Per stem: `lufs` + 10·log10(`activePct`/100) − mix `lufs`. Set the lead first: −3…−5 LU, the loudest melodic part. Then kick and bass, drums, harmony, the rest, each into its LU range. Stop: all parts in range, or a named genre reason.
-3. **Bass rhythm** (`craft-gain-staging-balance`, `role-808`). Read the bass `activePct`, its notes and the `duck` row in `dynamics`. Stop: the bass does not double every kick; duck `maxDb` 2–4 dB unless the brief wants a pump.
-4. **Tone and masking** (`craft-mix-diagnosis`). Read the mix slope from `spectrum` (100–160 Hz against 3150–5000 Hz), stem `bands` and `clash`. Stop: slope about −10 dB (−6…−14); guitars and keys high-passed with presence; no `clash`. Then check step 2 again.
-5. **Space** (`craft-space-depth`). Read `space` `wetLu` and `dry`. Stop: main atmosphere −23…−17 LU, or dry on purpose.
-6. **Bus and master** (`stage-master`). Stop: true peak ≤ −1 dBTP, limiter `gain` about 6 dB at most, limiter `meanDb` 1–3, PLR 7–8 dB or more, the target LUFS or the reason why not.
+1. **Gain staging** (`craft-gain-staging-balance`). Read the faders and mix `peakDb`. Stop: master fader 0 dB, channels at 0 dB or below, mix peak −6…−3 dBFS. Level comes from the chain (instrument Level, comp makeup, limit `gain`); make room with `allTrimDb`.
+2. **Bass rhythm** (`craft-gain-staging-balance`, `role-808`). Count the 808 or bass note starts on kick steps (`get_notation`) and read the `duck` row in `dynamics`. Stop: fewer than half of the kicks have a bass note start (proposal); duck `maxDb` 2–4 dB (above 4 pumps) unless the brief wants a pump.
+3. **Tone and masking** (`craft-mix-diagnosis`). Read the mix slope from `spectrum` (100–160 Hz against 3150–5000 Hz), stem `bands` and `clash`. Stop: slope about −10 dB (−6…−14); guitars and keys high-passed with presence; no `clash`.
+4. **Static balance by LU** (`craft-gain-staging-balance`). Read `lu` on each stem: its loudness against the mix before the master chain. Set the lead first: −3…−5 LU for a vocal, −4…−6 for an instrumental lead. `leadQuiet` takes the loudest tonal part as the lead, so check the hook's `lu` yourself. Then kick and bass, drums, harmony, the rest, each into its LU range. Stop: all parts in range, or a named genre reason. After a tone change, read `lu` again.
+5. **Compression and stereo** (`tool-compressor`, `craft-stereo-width`). Stop: comp average reduction under 8 dB; stereo correlation above +0.3.
+6. **Space** (`craft-space-depth`). Read `space` `wetLu` and `dry`. Stop: main atmosphere −23…−17 LU, or dry on purpose.
+7. **Bus and master** (`stage-master`). Stop: true peak ≤ −1 dBTP, limiter `gain` about 6 dB at most, limiter `meanDb` 1–3 (act above 4), PLR under 7 is over-limited, the target LUFS or the reason why not.
 
 A part can sit in its LU range and still take the attention: then look at its spectrum and rhythm, not its fader. Numbers marked as proposals in the guides are orientation: check them on a reference when the user gives one.
 

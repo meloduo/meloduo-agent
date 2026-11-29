@@ -7,11 +7,11 @@ description: Stage 10 of a track: master chain, loudness target, true peak, limi
 
 Follow tool-master-loudness and craft-loudness-lufs. The target is −14 LUFS; go louder only when the user asks in words. A loud genre or reference is not such a request.
 
-**Always**: `truePeakDb` ≤ −1 dBTP and `clipped` 0. The master fader never goes above 0 dB.
+**Always**: `truePeakDb` ≤ −1 dBTP and `mix.clippedSamples` 0. The master fader never goes above 0 dB.
 
 ## Before the master
 
-The mix is balanced (stage-balance) and peaks at about −6 dBFS with the master chain bypassed. If the mix needs more than about 6 dB of limiter gain to reach the target, the problem is in the mix: fix it there.
+The mix is balanced (stage-balance) and peaks at about −6 dBFS before the master chain (the stem sum, `mix.stemSumLufs`, is that mix). If the mix needs more than about 6 dB of limiter gain to reach the target, the problem is in the mix: fix it there.
 
 ## Order and stops
 
@@ -21,12 +21,12 @@ The mix is balanced (stage-balance) and peaks at about −6 dBFS with the master
 
 | What | Stop | Source |
 |---|---|---|
-| `truePeakDb` | ≤ −1 dBTP; ≤ −2 when louder than −14 LUFS | hard limit (encoders) |
+| `truePeakDb` | ≤ −1 dBTP; ≤ −2 when louder than −14 LUFS | −1 dBTP is a hard limit for encoders; −2 dBTP is Spotify's recommendation for louder masters |
 | `lufs` | −15…−13; a loud target only on request | streaming normalizes to −14 |
 | Limiter `gain` | about 6 dB at most | orientation |
-| Limiter `meanDb` | 1–3 dB, a loud master up to 4 | published practice: about 2 dB per stage |
+| Limiter `meanDb` | 1–3 dB, a loud master up to 4; act above 4 | about 2 dB per stage (iZotope guidance); the tool and `match_loudness` stop above 4 |
 | Peak reduction, all master stages | about 6 dB in the loudest section | orientation; the tool warns from `maxDb` − `gain` above 8 |
-| PLR = `truePeakDb` − `lufs` | 7–8 dB or more | released masters: about 8–9 |
+| PLR = `truePeakDb` − `lufs` | 7 or more; under 7 is over-limited | released masters: about 8–9 |
 | `loudnessBySection` | breakdown 2+ LU under the drop | craft-loudness-lufs |
 
 If a stop fails, lower the target, not the stop. The shape of the track matters more than the last LU of loudness. Tell the user what was missing and why.

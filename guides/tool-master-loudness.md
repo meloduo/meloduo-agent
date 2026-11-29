@@ -22,18 +22,19 @@ description: The master chain and match_loudness: chain order, windows on long s
 ## match_loudness
 
 `match_loudness`:
-1. It moves the master fader, never above 0 dB. With a limiter on the master the limiter `gain` goes up (`limiterGainDb`, to 6 dB). A master `volume` lane moves as a whole (`masterDb` is its loudest point). `moved` says what it changed, from → to, for example "master fader -2 → 0 dB, limiter gain 0 → 2.5 dB"; `masterDb` and `limiterGainDb` are the values after. Below the target, it removes `gain` first, then lowers the fader.
+1. It moves the master fader, never above 0 dB. With a limiter on the master the limiter `gain` goes up (`limiterGainDb`, to 6 dB). A master `volume` lane moves as a whole (`masterDb` is its loudest point). `moved` says what it changed, from → to, for example "master fader -2 → 0 dB, limiter gain 0 → 2.5 dB"; `masterDb` and `limiterGainDb` are the values after. To go quieter it takes the limiter `gain` out first, then lowers the fader.
 2. Run it on the whole song if the last full render without stems (`stems: false`) took under 100 seconds. Otherwise use a window of the last drop with a correction: window target = target + (window LUFS − song LUFS), both numbers from one full render with the finished master chain.
 3. If the target is out of reach (the fader is at 0 dB and the limiter gain is at its cap, or the master has no limiter), it changes nothing more and gives `missingDb`. With no limiter, add one first (`add_effect` `limit` on master). Lower the peaky parts (the warning names the stem with the highest peak) or accept a quieter master. Do not raise the faders.
-4. It stops by itself when the limiter stops adding loudness or flattens the sections (`stoppedBecause`). The result gives `loudnessBySection`, `limiterPull` and `changed`: check the shape without an extra render.
+4. It stops by itself (`stoppedBecause`) when 1 dB more gain gives under 0.3 LU, when the limiter pulls more than 4 dB on average (`meanDb`), or when the sections flatten. The result gives `loudnessBySection`, `limiterPull` and `changed`: check the shape without an extra render.
 
 Final step: `render_preview` of the whole song (`stems: false`). If the loudness is outside the range, move the master by the difference with `set_master` and check again.
 
 ## Peaks and the limiter
 
-- `truePeakDb` ≤ −1 dBTP is a hard gate. For a master louder than −14 LUFS the target is −2 dBTP: between −2 and −1, lower the limiter `ceiling` by the difference once. The limiter holds the ceiling on true peak: the output goes above `ceiling` only if another plugin sits after the limiter.
-- Master limiter reduction: average (`meanDb`) 1–3 dB (up to 4 dB for a loud master). Peak (`maxDb`): aim for about 6 dB or less over all master stages (comp and limiter together; orientation from mastering practice). The `limiter` warning fires only when `maxDb` is more than 8 dB above the limiter `gain`; between, shave the peaky part anyway.
-- PLR (`truePeakDb` − `lufs`) of 7–8 dB or more; under 7 the master is usually over-limited.
+- `truePeakDb` ≤ −1 dBTP is a hard gate. For a master louder than −14 LUFS the target is −2 dBTP (Spotify's recommendation): between −2 and −1, lower the limiter `ceiling` by the difference once. The limiter holds the ceiling on true peak: the output goes above `ceiling` only if another plugin sits after the limiter.
+- Master limiter reduction: average (`meanDb`) 1–3 dB (up to 4 dB for a loud master); act above 4 dB. Peak (`maxDb`): aim for about 6 dB or less over all master stages (comp and limiter together; orientation from mastering practice).
+- The master `limiter` warning needs `maxDb` of 6 dB or more. It stays silent when `maxDb` minus `gain` is under 8 dB and either `meanDb` is under 3 dB, or `gain` is above 0.5 dB and `meanDb` is 4 dB or less. Otherwise it warns, so it can come from 3 dB average when the limiter has no gain of its own. Under that line, shave the peaky part anyway.
+- PLR (`truePeakDb` − `lufs`) of 7 dB or more; under 7 the master is usually over-limited.
 - If the average is higher, lower the loudness target.
 - If the peak is higher with a normal average, those are the peaks of one part: the warning names the stem with the highest peak. Cut them on that stem: `add_effect limit` with `gain` 0 and `ceiling` 4 dB below its `fxPeakDb`, but no higher than 0 dB. If `fxPeakDb` is above +4 dB, make the source quieter first (`set_drum` gain, `scale_velocity`).
 - A channel limiter's `ceiling` is measured before the fader: compare it with `fxPeakDb` (`render_preview` with `channelIds`, or the warning text), not with `peakDb`. A channel limiter cuts 2–4 dB; if it cuts more, raise `ceiling`.

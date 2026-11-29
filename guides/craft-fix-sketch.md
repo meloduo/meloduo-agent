@@ -24,7 +24,7 @@ The project already has the user's material and the request is open: "make it be
    - hook: `check_melody` with the chords as `against` (tool-check-melody); does the motif develop?
    - groove: drum velocities all equal, `swing` 0 in a swung genre (craft-groove-swing);
    - arrangement: one pattern holds several parts ("holds several parts"), sections all as loud ("Flat sections"), a main section that is only "drums, bass, chords, lead" (stage-full-drop, craft-section-contrast);
-   - mix: `clash`, `bassHeavy`, `thinMids`, `dry`, `clipped` (craft-mix-diagnosis).
+   - mix: `clash`, `bassHeavy`, `thinMids`, `dry`, `Clipping` (craft-mix-diagnosis).
 4. **Propose** in the user's language: what you found in one line each, then two or three changes ranked by effect, then one question ("Which of these should I do?" or "Build on your hook or next to it?").
 5. **Edit small.** Do the chosen change on new patterns or clones (`clone_pattern`), not over the user's notes; keep the user's parts unless they agreed. If the user said "do what you think", start with the change that has the biggest effect and stop after it to report.
 6. **Render again** and report the change in numbers.
