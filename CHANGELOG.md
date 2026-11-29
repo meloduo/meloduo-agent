@@ -4,6 +4,12 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 
 ## Unreleased
 
+- The bridge waits up to 5 s for the tab of a pinned project after a reload. The tab-closed error says the call may or may not have applied.
+- Guides for guitar articulations, rhythm lines per bar, the Guitar view and rumba strum numbers.
+- A mix and master method: gain staging (faders at or below 0 dB, the master strictly), the limiter last with a peak reduction of about 6 dB, loudness from a lower crest, rhythm and tone before levels, and loudness per stem in `lu`.
+- Guides for the new `render_preview` warnings (`unused`, one `clash` per pair, master limiter peaks, `severalParts`, `leadQuiet`), the stable stem window and the `riff` role of `check_melody`.
+- Guides for the Nylon rumba preset and the Latin kit with a rim.
+- The mix skill, the produce skill and the router follow the new method.
 - `get_guide` takes up to 10 topics, so the ten stage guides fit one call.
 - Guides for batch calls (`add_channel` `channels`, `add_effect` `effects`, `set_automation` `lanes`, `check_melody` `checks`), `place_patterns` `sections` and the shorter `render_preview` channel rows.
 - Shorter `stage-form` and `stage-fx-movement`; the router asks for `craft-engine-limits` only when needed.
