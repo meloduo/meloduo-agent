@@ -45,7 +45,7 @@ Use it for reggaeton, Latin urban pop and Dominican dembow. Reggaeton is polishe
 
 | Role | Preset candidates | Key numbers | Role guide |
 |---|---|---|---|
-| 808, bass | 808 Classic, Punchy, Sub | short notes on the kick, `decay` short enough that the next kick is clean | role-808 |
+| 808, bass | 808 Classic, Punchy, Sub | root on beat 1 plus dembow syncopations, not every kick; `decay` short enough that the next kick is clean | role-808 |
 | hook lead | Lead/Latin Reggaeton lead; Pluck Classic pluck | plays the vocal topline, 3–6 notes per bar | role-lead |
 | chords | Keys Soft keys, Electric piano; Pad Warm pad | syncopated chord stabs or a soft pad | role-keys |
 | guitar | guitar with `pluck` Finger | a short melodic loop | role-lead-guitar |
@@ -55,20 +55,23 @@ Use it for reggaeton, Latin urban pop and Dominican dembow. Reggaeton is polishe
 ## FX and mix signature
 
 - Polished and clean in reggaeton: a short Plate on the snare, a Hall on pads, delay 1/8D on the lead.
-- The 808 follows the kick; a light `duck` from the kick (2–4 dB) keeps them apart.
+- The 808 does not double every kick. It plays the root on beat 1 and the dembow syncopations (the off-beat steps near the snare), or one long note per chord. Rests leave room for the kick.
+- A light `duck` from the kick (2–4 dB) keeps them apart.
+- Keep the kick and the 808 below the lead and vocal space: read `stems` and keep the kick under −7 LU and the 808 under −5 LU against the mix, and the lead above −6 LU (warning `leadQuiet`). The same holds for pop-rap and Latin pop over a dembow: guitar, vocal or topline on top, the low end behind.
 - Dembow: louder drums, a dirtier bass (808 `drive` up, Distorted preset), very little reverb.
 
 ## Reference core
 
 1. The dembow: kick on every beat, snare on 3, 6, 11, 14.
 2. A tempo near 90–100 (or 115–130 for dembow).
-3. A tuned 808 or bass that follows the kick.
+3. A tuned 808 or bass that locks to the kick on beat 1 and leaves space on the other beats.
 4. A short melodic loop or topline hook over a minor four-chord loop.
 
 ## Beginner mistakes
 
 - Snare quantized to straight eighths: the 3 + 3 + 2 disappears.
 - A long 808 that covers the kick.
+- An 808 that plays on every kick: the bass becomes a second kick and takes the attention.
 - Busy hats that blur the dembow.
 - A tempo too fast for reggaeton.
 

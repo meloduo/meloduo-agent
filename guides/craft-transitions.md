@@ -38,7 +38,7 @@ The harmonic arc "bridge → build → chorus":
 
 **Build** (usually two or three moves together, all reset on beat one of the drop):
 - Low cut on the music bus 30 → 300–600 Hz over 4–8 bars (on the master no higher than 200–400 Hz);
-- Hall bus volume from −6…−3 dB up to +6 dB (the fader limit) toward the end of the build;
+- Hall send level up by 6…9 dB toward the end of the build (`set_send`), or the reverb mix; keep the bus fader at 0 dB or below;
 - Echo feedback 0.3 → 0.6–0.7 over the last 2 bars;
 - master or music bus volume −2…−4 dB;
 - sat `drive` +6…+10 dB on the lead or a bus;
@@ -51,7 +51,7 @@ The harmonic arc "bridge → build → chorus":
 
 **Breakdown:**
 - High cut on the music bus 20 kHz → 800–2000 Hz over 1–2 bars, opening over the last 4–8 bars;
-- Hall +3…+6 dB.
+- Hall send +3…+6 dB (the bus fader stays at 0 dB or below).
 
 **Verse and chorus:** at least one FX parameter differs (reverb level, width, drive, delay on or off).
 

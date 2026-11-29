@@ -9,15 +9,22 @@ description: The master chain and match_loudness: chain order, windows on long s
 
 1. EQ when needed. To trim the edges, use the presets `Master / Clean ends 20 Hz–20 kHz`, `Master / Clean ends 30 Hz–18 kHz`, `Master / Clean ends 40 Hz–16 kHz`.
 2. comp "Mastering / Gentle 1.5:1", aiming at 1–2 dB of reduction. The "Gentle glue" preset on the master reduced 3–4 dB in tests and flattened the difference between sections; if you use it, raise the threshold.
-3. limit "Master -1 dB". The preset has `gain` 3: set it to 0–2 and raise loudness with `match_loudness`.
+3. limit "Master -1 dB". The preset has `gain` 3: set it to 0–2 and raise loudness with `match_loudness`. The limiter comes last.
 4. Optionally `character: "Gentle"` or `"Warm"` on the master EQ for light saturation. Keep Clean for a clean master. Use Warm for the "analog warmth" character from the card.
+
+## Faders and gain
+
+- The master fader stays at 0 dB or below. `set_master` and `set_mix` refuse a higher value.
+- Channel and bus faders may sit slightly above 0 dB, but 0 dB or below is better. A trim up stops at 0 dB (or where the fader already is), and `match_loudness` never lifts them.
+- Balance by pulling the other channels down (`set_mix` `allTrimDb`). For more level on one part, raise it in its chain: comp makeup, limit `gain`, or the instrument `gain`.
+- Loudness comes last, from the master limiter. Keep its `gain` at 6 dB or less.
 
 ## match_loudness
 
 `match_loudness`:
-1. It moves the master fader. With a limiter on the master the fader stops at 0 dB and the limiter `gain` goes up (`limiterGainDb`, to 12 dB), then the fader goes on to +6 dB. A master `volume` lane moves as a whole (`masterDb` is its loudest point). `moved` says what it changed, from → to, for example "master fader 0 → 3.2 dB, limiter gain 0 → 2.5 dB"; `masterDb` and `limiterGainDb` are the values after. Below the target, it removes `gain` first, then lowers the fader.
+1. It moves the master fader, never above 0 dB. With a limiter on the master the limiter `gain` goes up (`limiterGainDb`, to 6 dB). A master `volume` lane moves as a whole (`masterDb` is its loudest point). `moved` says what it changed, from → to, for example "master fader -2 → 0 dB, limiter gain 0 → 2.5 dB"; `masterDb` and `limiterGainDb` are the values after. Below the target, it removes `gain` first, then lowers the fader.
 2. Run it on the whole song if the last full render without stems (`stems: false`) took under 100 seconds. Otherwise use a window of the last drop with a correction: window target = target + (window LUFS − song LUFS), both numbers from one full render with the finished master chain.
-3. If it returns `reached: false` and the fader and limiter are at their limit, raise the channels as a group (`set_mix` `trimDb`) and run it again.
+3. If the target is out of reach (the fader is at 0 dB and the limiter gain is at its cap, or the master has no limiter), it changes nothing more and gives `missingDb`. With no limiter, add one first (`add_effect` `limit` on master). Lower the peaky parts (the warning names the stem with the highest peak) or accept a quieter master. Do not raise the faders.
 4. It stops by itself when the limiter stops adding loudness or flattens the sections (`stoppedBecause`). The result gives `loudnessBySection`, `limiterPull` and `changed`: check the shape without an extra render.
 
 Final step: `render_preview` of the whole song (`stems: false`). If the loudness is outside the range, move the master by the difference with `set_master` and check again.

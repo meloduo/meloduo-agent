@@ -33,8 +33,11 @@ What the numbers do not show: the attack character, movement over time, "beauty"
 |---|---|---|
 | mix `peakDb` before the master | −6…−3 dBFS | above −1 or below −10 |
 | `clipped` | 0 | any number |
+| Master fader | 0 dB or below | above 0 dB: set it to 0 and raise the limiter `gain` last |
+| Channel and bus faders | 0 dB or below | above 0 dB: lower the others with `set_mix` `allTrimDb` (a soft note) |
 | final `lufs` | −15…−13; a genre target only on request | louder than −13 without a request |
 | `truePeakDb` | ≤ −1; −2 when louder than −14 LUFS | above −1 |
+| Master limiter, `gain` | up to about 6 dB | above 6: lower the peaky parts instead |
 | Master limiter, `meanDb` | 1–3 dB; loud master up to 4 dB (a high `gain` alone is not a fault) | from 5 dB |
 | Master limiter, `maxDb` minus `gain` | up to 8 dB | above 8: cut the peaks of the part with the highest peak |
 | Channel limiter, `maxDb` | 2–4 dB | above 6: raise `ceiling` |

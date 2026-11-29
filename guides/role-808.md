@@ -11,6 +11,8 @@ Knobs and presets: tool-808.
 
 The 808 rhythm follows the genre. In an atmospheric, slow beat each hit stands apart: rests between notes, a slide as an accent rather than on every note. Notes butted together or overlapping merge into one long drone. In dense trap the 808 plays more often, but still with its own pattern rather than as a pedal.
 
+With a four-on-the-floor or dembow kick (reggaeton, Latin pop-rap, house) the 808 does not double every kick. It plays the root on beat 1 and the genre's syncopations, or one long note per chord, and rests on the other beats. A bass on every beat sounds like a second kick and takes all the attention. Keep the kick and 808 levels below the lead or vocal; `render_preview` warns with `leadQuiet` when the lead sits below −6 LU against the mix, or the kick is above −7 LU or the 808 above −5 LU.
+
 Simpler is often better: one oscillator with soft saturation hits harder than a stack of layers, filter envelopes and drive.
 
 808 clacks and clicks, check in this order:
