@@ -23,7 +23,7 @@ The mix is balanced (stage-balance) and peaks at about −6 dBFS before the mast
 |---|---|---|
 | `truePeakDb` | ≤ −1 dBTP; ≤ −2 when louder than −14 LUFS | −1 dBTP is a hard limit for encoders; −2 dBTP is Spotify's recommendation for louder masters |
 | `lufs` | −15…−13; a loud target only on request | streaming normalizes to −14 |
-| Limiter `gain` | about 6 dB at most | orientation |
+| Limiter peak reduction (`maxDb`) | about 6 dB at most; the `gain` may be higher on a quiet mix | orientation |
 | Limiter `meanDb` | 1–3 dB, a loud master up to 4; act above 4 | about 2 dB per stage (iZotope guidance); the tool and `match_loudness` stop above 4 |
 | Peak reduction, all master stages | about 6 dB in the loudest section | orientation; the tool warns from `maxDb` of 8 dB with a low `meanDb` (a part's peaks, whatever the `gain`) |
 | PLR = `truePeakDb` − `lufs` | 7 or more; under 7 is over-limited | released masters: about 8–9 |

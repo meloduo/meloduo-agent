@@ -19,7 +19,7 @@ You cannot bring the faders up by ear, so you measure. Render the hook (`fromBar
 4. **Static balance by LU** (`craft-gain-staging-balance`). Read `lu` on each stem: its loudness against the mix before the master chain. Set the lead first: −3…−5 LU for a vocal, −4…−6 for an instrumental lead. `leadQuiet` takes the loudest tonal part as the lead, so check the hook's `lu` yourself. Then kick and bass, drums, harmony, the rest, each into its LU range. Stop: all parts in range, or a named genre reason. After a tone change, read `lu` again.
 5. **Compression and stereo** (`tool-compressor`, `craft-stereo-width`). Stop: comp average reduction under 8 dB; stereo correlation above +0.3.
 6. **Space** (`craft-space-depth`). Read `space` `wetLu` and `dry`. Stop: main atmosphere −23…−17 LU, or dry on purpose.
-7. **Bus and master** (`stage-master`). Stop: true peak ≤ −1 dBTP, limiter `gain` about 6 dB at most, limiter `meanDb` 1–3 (act above 4), PLR under 7 is over-limited, the target LUFS or the reason why not.
+7. **Bus and master** (`stage-master`). Stop: true peak ≤ −1 dBTP, limiter peak reduction (`maxDb`) about 6 dB at most, limiter `meanDb` 1–3 (act above 4), PLR under 7 is over-limited, the target LUFS or the reason why not.
 
 A part can sit in its LU range and still take the attention: then look at its spectrum and rhythm, not its fader. Numbers marked as proposals in the guides are orientation: check them on a reference when the user gives one.
 

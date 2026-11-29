@@ -40,7 +40,7 @@ What the numbers do not show: the attack character, movement over time, "beauty"
 | Channel and bus faders | 0 dB or below | above 0 dB: lower the others with `set_mix` `allTrimDb` (a soft note) |
 | final `lufs` | −15…−13; a genre target only on request | louder than −13 without a request |
 | `truePeakDb` | ≤ −1; −2 when louder than −14 LUFS | above −1 |
-| Master limiter, `gain` | up to about 6 dB | above 6: lower the peaky parts instead |
+| Master limiter, peak reduction `maxDb` | up to about 6 dB (the `gain` may be higher on a quiet mix) | above 6: lower the crest of the peaky parts instead |
 | Master limiter, `meanDb` | 1–3 dB; loud master up to 4 dB (a high `gain` alone is not a fault) | above 4 dB |
 | Master limiter, `maxDb` | under 8 dB (proposal) with a low `meanDb`; aim for about 6 dB of peak reduction over all master stages | 8 or more: lower `gain`, or cut the crest of the part with the highest peak (details in tool-master-loudness) |
 | Pre-master PLR (mix `peakDb` − `mix.stemSumLufs`, master limiter `gain` 0) | about 9–11 dB for a loud genre (proposal) | above 13: the limiter must pull more than 6 dB (craft-gain-staging-balance, point 5) |
