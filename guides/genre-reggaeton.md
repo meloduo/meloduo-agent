@@ -49,7 +49,7 @@ Use it for reggaeton, Latin urban pop and Dominican dembow. Reggaeton is polishe
 | hook lead | Lead/Latin Reggaeton lead; Pluck Classic pluck | plays the vocal topline, 3–6 notes per bar | role-lead |
 | chords | Keys Soft keys, Electric piano; Pad Warm pad | syncopated chord stabs or a soft pad | role-keys |
 | guitar | guitar with `pluck` Finger | a short melodic loop | role-lead-guitar |
-| drums | 808 or Trap kit; Latin kit for congas, bongo, shaker | snare and rim layered on the dembow steps | role-snare-clap |
+| drums | 808 or Trap kit; Latin kit for congas, bongo, shaker and its `Rim` (a cross-stick: put it on the snare steps) | snare and rim layered on the dembow steps | role-snare-clap |
 | percussion | Latin kit | fills every 4 bars | role-percussion |
 
 ## FX and mix signature

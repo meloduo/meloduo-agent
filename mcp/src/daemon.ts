@@ -84,10 +84,17 @@ let running = 0;
 let nextSession = 1;
 const BOOT = Date.now().toString(36);
 
-function callTab(tool: string, args: unknown, session: number, signal: AbortSignal, { pick, sid, client }: Agent): Promise<unknown> {
+// A reload closes the tab and the new one reports its project a moment later: a pinned project waits for it.
+const PIN_WAIT_MS = Number(process.env.MELODUO_PIN_WAIT_MS ?? 5000);
+async function waitForPin(pick: string, signal: AbortSignal) {
+  for (let left = PIN_WAIT_MS; left > 0 && !tabFor(pick) && !signal.aborted; left -= 200) await new Promise((r) => setTimeout(r, 200));
+}
+
+async function callTab(tool: string, args: unknown, session: number, signal: AbortSignal, { pick, sid, client }: Agent): Promise<unknown> {
+  if (pick) await waitForPin(pick, signal);
   const ws = tabFor(pick)?.ws;
-  if (!ws && pick) return Promise.reject(new Error(`No open tab has the project you picked (${pick}). Ask the user to open it, or call list_tabs and use_tab (use_tab with no projectId follows the latest tab).`));
-  if (!ws) return Promise.reject(new Error('No Meloduo tab is open. Ask the user to open Meloduo in the browser, then retry.'));
+  if (!ws && pick) throw new Error(`No open tab has the project you picked (${pick}), even after a short wait. The tab may be reloading: retry in a few seconds, or call list_tabs and use_tab (use_tab with no projectId follows the latest tab).`);
+  if (!ws) throw new Error('No Meloduo tab is open. Ask the user to open Meloduo in the browser, then retry.');
   const id = nextCall++;
   return new Promise((resolve, reject) => {
     running++;
@@ -104,7 +111,7 @@ function callTab(tool: string, args: unknown, session: number, signal: AbortSign
       if (msg.id !== id) return;
       done(() => (msg.error ? reject(new Error(msg.error)) : resolve(msg.result)));
     };
-    const onClose = () => done(() => reject(new Error('The DAW tab closed during the call. Open the tab and call get_project_state before retrying.')));
+    const onClose = () => done(() => reject(new Error('The DAW tab closed during the call (a reload?), so the call may or may not have applied. Call get_project_state to see what changed before you retry.')));
     const onAbort = () => done(() => (ws.send(JSON.stringify({ type: 'cancel', id })), reject(new Error('Cancelled by the client.'))));
     const done = (finish: () => void) => {
       running--;

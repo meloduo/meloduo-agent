@@ -12,7 +12,7 @@ Order: gain staging, then bass rhythm and tone (craft-mix-diagnosis), then level
 ## 1. Gain staging
 
 1. The master fader stays at 0 dB and never goes above it. The master chain can stay on: `lu` is measured before it.
-2. Channel and bus faders sit at 0 dB or below (preferred). A part that needs more level gets it in its chain: instrument Level or `gain`, comp makeup, limit `gain`. A trim up stops at 0 dB.
+2. Channel and bus faders sit at 0 dB or below (preferred). A part that needs more level gets it in its chain: instrument Level or `gain`, comp makeup, limit `gain`. A trim up stops at 0 dB. An instrument `gain` and the fader move the stem peak the same dB; `gain` sits before the chain (comps and limiters react to it), the fader after it.
 3. To make room, lower everything with `set_mix` `allTrimDb`. A channel `trimDb` in the same call adds to it: "everything −7, bass +5" is one call.
 4. Headroom before the master: mix `peakDb` about −6 dBFS (−6…−3), `mix.clippedSamples` 0. Single stems peak at about −8 dBFS or lower (proposal).
 

@@ -7,7 +7,7 @@ description: Check a melody against its harmony with check_melody and read the r
 
 `checks` takes several lines in one call, for example the hook patterns of every section against one `against`.
 
-`role` is `lead` (default), `second` (a counter-line: only semitone rubs count, no rests, range or motif checks) or `riff` (an instrumental hook, for example a guitar riff: it skips only the singable range check of 12 semitones; chord tones, rests, leaps, motif and cadence stay).
+`role` is `lead` (default), `second` (a counter-line: only semitone rubs count, no rests, range or motif checks) or `riff` (an instrumental hook, for example a guitar riff: it skips the singable range check of 12 semitones and the rest/breath check; chord tones, leaps, motif and cadence stay).
 
 ## Guidelines after `check_melody`
 

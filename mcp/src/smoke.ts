@@ -141,6 +141,13 @@ const tabB2 = await openTab(b, { id: 'pb', name: 'Song B' }, (c) => void (seenB 
 await new Promise((r) => setTimeout(r, 200));
 await json(client, 'set_tempo', { bpm: 133, why: 'smoke' });
 assert.equal(a.bpm, 133, 'the pick survives the bridge restart');
+// Reload of the pinned tab: the call waits for the project to come back.
+ws.close();
+const during = json(client, 'set_tempo', { bpm: 144, why: 'smoke' });
+await new Promise((r) => setTimeout(r, 800));
+ws = await openTab(a, { id: 'pa', name: 'Song A' });
+await during;
+assert.equal(a.bpm, 144, 'a pinned call waits for the reloaded tab');
 const firstSid = seenCalls.find((c) => c.client.name === 'smoke')!.sid;
 assert.equal(seenCalls.at(-1)!.sid, firstSid, 'the session id survives the bridge restart');
 assert.equal(seenCalls.at(-1)!.client.name, 'smoke');
