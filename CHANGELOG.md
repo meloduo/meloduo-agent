@@ -2,7 +2,7 @@
 
 Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list comes from the open Meloduo tab, so new studio features need no bridge update; their guides do.
 
-## Unreleased
+## 0.3.2 (2026-11-30)
 
 - The bridge waits up to 5 s for the tab of a pinned project after a reload. The tab-closed error says the call may or may not have applied.
 - Guides for guitar articulations, rhythm lines per bar, the Guitar view and rumba strum numbers.
