@@ -40,7 +40,7 @@ Use it for Euro-disco, Italo-disco and late-1980s Euro-pop (the Bohlen-produced 
 | Instrumental riff | the chorus melody or a bell/brass line in its pauses | 6–10 | 8–12 | 72–91 | A A' |
 
 - The signature is call and answer: a low male lead sings a line, a high falsetto choir answers or doubles it an octave up. Without vocals: a warm lead in the low octave and a bright lead or a vowel pad an octave up answering it.
-- The instrumental hook between choruses is the chorus melody played by a bell, synth brass or a sharp lead. With a named reference, write your own line in its rhythm and register (craft-reference-analysis, "Two modes").
+- The instrumental hook between choruses is the chorus melody played by a bell, synth brass or a sharp lead. With a named reference, write your own line in its rhythm and register, unless the user wants a study copy (craft-reference-analysis, "Three modes").
 
 ## Form
 

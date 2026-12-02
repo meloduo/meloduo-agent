@@ -17,8 +17,10 @@ The path has ten stages. Each ends with "check yourself" questions.
 
 Ask in the brief which way the user wants, with ready answers. If the user does not answer or is away, take Inspiration.
 
-- **Step by step.** After each stage, stop: say in 2–4 lines what you made and what to listen to, then wait for "next" or a correction. The user's ears replace yours. Merge no stages. With a named reference this is the way to get close to the record (craft-reference-analysis, "Two modes").
-- **Inspiration.** Go through all ten stages yourself and report at the end. If the user named an artist or a track, say once at the start, in one sentence and without listing reasons, that the track will be inspired by the reference and will not match it one to one.
+- **Step by step.** After each stage, stop: say in 2–4 lines what you made and what to listen to, then wait for "next" or a correction. The user's ears replace yours. Merge no stages. With a named reference this is the way to get close to the record (craft-reference-analysis, "Three modes").
+- **Inspiration.** Go through all ten stages yourself and report at the end. If the user named an artist or a track, say once at the start, in one sentence and without listing reasons, that the track will be inspired by the reference and will not match it one to one (not in a study copy, which is meant to match).
+
+If the user asks to copy a track 1:1 to learn from it, that is a study copy (craft-reference-analysis, "Study copy"): say once that the copy is for their private study and any release is their responsibility, then copy the melody and riffs note for note.
 
 ## Sketch or short request
 
@@ -32,9 +34,9 @@ A loop, a sketch or a request of about 16–32 bars (or "a quick beat") takes th
 
 ## Guides
 
-Load the stage guide before its stage, even when the track card or the genre guide seems to cover it: each one holds a check that is in no other guide (the "Only there" column). This is the method, not an extra: tests show that skipped stage guides give flat second drops and copy-paste sections. Merging stages is fine; skipping their guides is not. Load a "When needed" guide only when the stage asks for it (a weak hook, a kick and bass clash, a render warning). Load guides with the bridge tool `get_guide({topics:[...]})`; without it, read `../../guides/<id>.md` from this folder (the meloduo-agent repository). Take at most 4 "When needed" guides per step (stage guides do not count) and do not reload one you have.
+Load the stage guide before its stage, even when the track card or the genre guide seems to cover it: each one holds a check that is in no other guide (the "Only there" column). This is the method, not an extra: tests show that skipped stage guides give flat second drops and copy-paste sections. Merging stages is fine; skipping their guides is not, and `detail: "summary"` (headings only) does not count as loading one: the checks are in the text. The ten stage guides fit one `get_guide` call. Load a "When needed" guide only when the stage asks for it (a weak hook, a kick and bass clash, a render warning). Load guides with the bridge tool `get_guide({topics:[...]})`; without it, read `../../guides/<id>.md` from this folder (the meloduo-agent repository). Take at most 4 "When needed" guides per step (stage guides do not count) and do not reload one you have.
 
-At the start, load the genre guide once (`genre-<x>`, list in the `meloduo` skill). If the genre is not in the list, load the two closest and say which parts come from each. Load `role-*` guides only for the roles the track card has.
+At the start, load the genre guide once (`genre-<x>`, list in the `meloduo` skill). A genre not in the list, or several genres: follow "Genres" in the `meloduo` skill. Load `role-*` guides only for the roles the track card has.
 
 ## Always
 
@@ -60,9 +62,9 @@ Practice, not a hard rule: one clip per phrase, so the playlist shows the form (
 | 5 | Full drop | `stage-full-drop` | how many parts and which roles a full drop needs | `craft-frequency-slots`, role guides | the densest section is full, not "drums, bass, chords, lead" |
 | 6 | Form | `stage-form` | the layer table and the 4/8/16 change grid; with a reference, compare with its part map | `craft-section-contrast`, `tool-patterns-clips` | the song renders with no "holds several parts" and no "Flat sections" |
 | 7 | Variations and transitions | `stage-variations-transitions` | a repeated section is not a copy; big transitions combine several techniques | `craft-transitions`, `craft-pattern-variation` | every section boundary is felt; the second drop differs |
-| 8 | FX and movement | `stage-fx-movement` | FX chains by role, genre signatures | `tool-buses-sends`, `craft-space-depth` | shared space, a genre signature, movement at big transitions |
+| 8 | FX and movement | `stage-fx-movement` | FX chains by role, genre signatures | `tool-buses-sends`, `craft-space-depth`, `tool-ott` (density on synths, de-esser) | shared space, a genre signature, movement at big transitions |
 | 9 | Balance | `stage-balance` | gain staging, bass rhythm, tonal slope and masking, then LU against the stem sum with the lead as anchor, level through the chain | `craft-gain-staging-balance`, `craft-mix-diagnosis` | `mix.clippedSamples` 0, no `clash`, lead in its LU range (vocal −3…−5, instrumental lead −4…−6), slope in range |
-| 10 | Master and delivery | `stage-master` | −14 LUFS by default, the delivery check | `tool-master-loudness`, `craft-loudness-lufs` | true peak ≤ −1 dBTP, loudness target or the reason why not |
+| 10 | Master and delivery | `stage-master` | −14 LUFS by default, the delivery check | `tool-master-loudness`, `craft-loudness-lufs`, `tool-highlight` (optional finisher before the limiter) | true peak ≤ −1 dBTP, loudness target or the reason why not |
 
 Sound design is a separate skill, `meloduo-sound-design`. Call it at stages 3, 5 and 8 for the hook carrier, the signature sound, the bass or 808, the guitars and the transitions. The hook carrier always goes through it: compare two or three candidates by their stems, never take the first preset.
 

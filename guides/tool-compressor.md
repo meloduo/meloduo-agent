@@ -36,4 +36,4 @@ Upward and TTM raise the quiet parts along with the tails: use them only on purp
 
 ## Related
 
-`tool-sidechain-duck`, `craft-mix-diagnosis`, `stage-balance`
+`tool-sidechain-duck`, `craft-mix-diagnosis`, `stage-balance`, `tool-ott`, `tool-highlight`

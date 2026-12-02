@@ -36,4 +36,4 @@ Silence a deliberate genre exception with `skipWarnings` and name it in `why`.
 
 ## Related
 
-`craft-gain-staging-balance`, `craft-mix-diagnosis`, `tool-eq`, `tool-compressor`, `craft-stereo-width`, `craft-space-depth`
+`craft-gain-staging-balance`, `craft-mix-diagnosis`, `tool-eq`, `tool-compressor`, `craft-stereo-width`, `craft-space-depth`, `tool-ott`, `tool-highlight`

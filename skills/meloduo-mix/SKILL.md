@@ -36,6 +36,8 @@ Load guides with the bridge tool `get_guide`, at most 4 at a time (without it: `
 | harsh, dull, dark, `thinMids`, `bassHeavy` | `craft-mix-diagnosis`, `tool-eq` |
 | peaky drums, `chainPeak`, compressor too deep | `craft-mix-diagnosis`, `tool-compressor` |
 | pumping, sidechain | `tool-sidechain-duck`, `tool-compressor` |
+| sibilant vocal, de-esser, dense and close synth, "OTT" | `tool-ott`, `craft-mix-diagnosis` |
+| one-knob polish, "secret sauce", glue and shine on a beat, vocal bus or master | `tool-highlight`, `stage-master` |
 | too wet, too dry, `dry` hint | `craft-space-depth`, `tool-reverb`, `tool-buses-sends` |
 | narrow, wide, falls apart in mono | `craft-stereo-width`, `craft-low-end-mono`, `tool-saturation-amp-width` |
 | sections all as loud ("Flat sections") | `craft-section-contrast`, `craft-loudness-lufs` |

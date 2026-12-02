@@ -72,8 +72,8 @@ Role guides: role-mid-bass, role-pad, role-lead, role-pluck-arp, role-snare-clap
 - Gated snare: a reverb bus with `gate` On, `color` 1980s (craft-engine-limits has the numbers).
 - `duck` on the bass and the pads from the kick, deep: 8–15 dB on the bass gives the pulse.
 - Low cut on hats and claps at about 100 Hz; a small cut near 3.5 kHz on the hats softens them.
-- Saturation on the snare (sat Tube); a light limiter or comp on the drum bus.
-- Tape colour: sat Tube, a High cut at 8–10 kHz on the music bus, a light, fast LFO on synth pitch.
+- Saturation on the snare (`sat` with `shape` Tube, or the preset "Warm tube"); a light limiter or comp on the drum bus.
+- Tape colour: `sat` with `shape` Tube, a High cut at 8–10 kHz on the music bus, a light, fast LFO on synth pitch.
 
 ## Reference core
 
@@ -92,7 +92,7 @@ Role guides: role-mid-bass, role-pad, role-lead, role-pluck-arp, role-snare-clap
 ## Engine limits for this genre
 
 - Chorus on pads and arps: "80s synth pad" or "Ensemble strings" (tool-modulation-fx); a synth with heavy unison gets "Subtle widen" or none.
-- No tape plugin: sat Tube, High cut and a light pitch LFO.
+- No tape plugin: `sat` with `shape` Tube, High cut and a light pitch LFO.
 - No vocals: a lead or a vocoder-like Vowel pad carries the topline (role-vocal-substitute).
 
 The synthwave tempo and drum row is an estimate, not from sources.

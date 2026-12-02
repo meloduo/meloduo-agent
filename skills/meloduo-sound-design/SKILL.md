@@ -26,16 +26,20 @@ Load the role guide and its tool guide with the bridge tool `get_guide` (without
 | riser, impact, transition | `role-riser-impact` | `tool-automation` |
 | texture, drone, ear candy; layering one role from several sounds | `role-texture`, `craft-sound-layering` | `tool-reverb` |
 | chorus, flanger, phaser on a bass, guitar, pad or bus | `tool-modulation-fx` | `role-bass-guitar`, `role-pad` |
+| OTT-style squash or density on a synth, pad or drum loop | `tool-ott` | `role-pad`, `role-lead` |
+| a one-knob polish on a finished sound or beat | `tool-highlight` | `tool-ott` |
 | something Meloduo lacks (tape, bitcrusher) | `craft-engine-limits` | — |
+| a sound not in this table, or a named timbre ("the Reese of Noisia", "a Juno pad", a sound from a film or game) | no guide: research it (Method, step 1) | the closest `tool-` guide |
 
 ## Method
 
-1. **Role.** What the sound does in the track and which register it lives in (the role guide). Who its neighbours in the band are.
+1. **Role.** What the sound does in the track and which register it lives in (the role guide). Who its neighbours in the band are. When no guide covers the sound or the user names a specific timbre, search the web first: how sound designers make it (oscillators, filter, envelopes, modulation, effects, layers), from two or three sources. Write the recipe and the sources in one line of `set_project_info` `notes`, then map it onto Meloduo. A guide is a start, not the whole answer.
 2. **Read the preset.** Look at the filter and envelopes: a low preset `cutoff` cuts the harmonics you add with drive; an arp preset may have `arp` off. `get_project_state` with `channelId` gives the parameters and the chain; `get_synth`, `get_effect` with `type` (amp, sat), `get_drum`, `get_808` give the ranges; a `set_guitar` error names the valid guitar knobs. Compare the preset with the role recipe: what is missing.
 3. **Variants.** Make 2–3 variants that differ by a decision, not a detail: another preset, filter, envelope, saturation or cabinet.
-4. **Render.** Variants of the voice (preset, params, synth macros) of a synth, guitar, 808 or drum: `compare_sounds` on a pattern where the part plays; the project does not change. Variants of the plugins (amp, sat, cabinet): `add_channel` copies or one channel after another, then `render_preview` with `channelIds` and `spectrum: true` over one window (`fromBar`/`toBar`). The six `bands` often cannot tell variants of one synth apart: look at the third-octave bands where they diverge.
+4. **Render.** Variants of the voice (preset, params, synth macros) of a synth, guitar, 808 or drum: `compare_sounds` on a pattern where the part plays; the project does not change. Variants of the plugins (amp, sat, cabinet): `add_channel` copies or one channel after another, then `render_preview` with `channelIds` and `spectrum: true` over one window (`fromBar`/`toBar`). The six `bands` often cannot tell variants of one synth or 808 apart: read `differs` (the three third-octaves where each candidate differs most from the first, in dB) and pick by the role recipe.
 5. **Compare** the variants against the role signs in the role guide and pick one. More mids or drive is not always better: take the variant that has the role signs without excess, and the simpler one when they tie. Apply the winner with the set tool; delete any extra channels (`delete_channel`). Tell the user your pick and the reason in one line.
-6. **Check in the mix.** A sound that is good alone can fight its neighbours: `clash`, masking, excess low end. Fix the sound itself before reaching for EQ.
+6. **Let the user hear the signature sound.** You cannot hear; numbers do not tell whether it sounds right. When the user is in the conversation, ask them to listen to the winner of the hook or signature sound (which pattern, press Space) before you build on it, and use their words for the next sounds.
+7. **Check in the mix.** A sound that is good alone can fight its neighbours: `clash`, masking, excess low end. Fix the sound itself before reaching for EQ.
 
 The comparison method in general: `craft-candidates`.
 

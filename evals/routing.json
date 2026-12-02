@@ -575,5 +575,352 @@
       "genre-future-bass",
       "role-lead"
     ]
+  },
+  {
+    "id": "r44",
+    "request": "Teach me how sidechain works while you build the beat",
+    "skill": "meloduo",
+    "cues": [
+      "teach"
+    ],
+    "guides": [
+      "craft-teach"
+    ]
+  },
+  {
+    "id": "r45",
+    "request": "Find references for a dark phonk track",
+    "skill": "meloduo",
+    "cues": [
+      "find references",
+      "phonk"
+    ],
+    "guides": [
+      "craft-reference-finder",
+      "craft-reference-analysis",
+      "genre-phonk"
+    ]
+  },
+  {
+    "id": "r46",
+    "request": "A trap and flamenco fusion track",
+    "skill": "meloduo-produce",
+    "cues": [
+      "fusion",
+      "trap"
+    ],
+    "guides": [
+      "craft-genre-fusion",
+      "genre-trap"
+    ]
+  },
+  {
+    "id": "r47",
+    "request": "Copy this track 1:1 so I can learn how it is made",
+    "skill": "meloduo",
+    "cues": [
+      "1:1"
+    ],
+    "guides": [
+      "craft-reference-analysis",
+      "craft-artist-core",
+      "craft-teach"
+    ]
+  },
+  {
+    "id": "r48",
+    "request": "Everything sounds generic, like AI made it",
+    "skill": "meloduo",
+    "cues": [
+      "generic"
+    ],
+    "guides": [
+      "craft-avoid-typical",
+      "craft-candidates"
+    ]
+  },
+  {
+    "id": "r49",
+    "request": "New pop track, and a clean mix for Spotify",
+    "skill": "meloduo-produce",
+    "cues": [
+      "spotify",
+      "pop",
+      "track"
+    ],
+    "guides": [
+      "genre-pop"
+    ]
+  },
+  {
+    "id": "r50",
+    "request": "Explain why my chorus is not bigger than the verse",
+    "skill": "meloduo",
+    "cues": [
+      "explain",
+      "chorus"
+    ],
+    "guides": [
+      "craft-teach",
+      "craft-section-contrast"
+    ]
+  },
+  {
+    "id": "r51",
+    "request": "Make a set of UI click sounds for my game menu",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "ui click",
+      "sound"
+    ],
+    "guides": [
+      "role-ui-sfx",
+      "craft-sfx-variations-naming"
+    ]
+  },
+  {
+    "id": "r52",
+    "request": "I need a retro jump and coin sound for my platformer",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "retro jump",
+      "coin"
+    ],
+    "guides": [
+      "role-retro-sfx",
+      "craft-sfx-variations-naming"
+    ]
+  },
+  {
+    "id": "r53",
+    "request": "A sword whoosh sound for a game",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "whoosh"
+    ],
+    "guides": [
+      "role-impact-whoosh",
+      "craft-sfx-variations-naming"
+    ]
+  },
+  {
+    "id": "r54",
+    "request": "Make a monster growl for my game",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "monster",
+      "growl"
+    ],
+    "guides": [
+      "role-creature-sfx",
+      "craft-sfx-variations-naming"
+    ]
+  },
+  {
+    "id": "r55",
+    "request": "A rain ambience loop for a game level",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "rain",
+      "ambience loop"
+    ],
+    "guides": [
+      "role-ambience-bed",
+      "craft-game-loop"
+    ]
+  },
+  {
+    "id": "r56",
+    "request": "Boss battle music with layers that react to the fight",
+    "skill": "meloduo-game-music",
+    "cues": [
+      "boss",
+      "layers"
+    ],
+    "guides": [
+      "craft-adaptive-layers",
+      "craft-game-theme"
+    ]
+  },
+  {
+    "id": "r57",
+    "request": "Write a main theme for my RPG",
+    "skill": "meloduo-game-music",
+    "cues": [
+      "main theme",
+      "rpg"
+    ],
+    "guides": [
+      "craft-game-theme",
+      "craft-melody-motif"
+    ]
+  },
+  {
+    "id": "r58",
+    "request": "A seamless loop for my game menu",
+    "skill": "meloduo-game-music",
+    "cues": [
+      "seamless loop",
+      "menu"
+    ],
+    "guides": [
+      "craft-game-loop",
+      "craft-game-delivery"
+    ]
+  },
+  {
+    "id": "r59",
+    "request": "Chiptune music for a 8-bit platformer level",
+    "skill": "meloduo-game-music",
+    "cues": [
+      "chiptune",
+      "level"
+    ],
+    "guides": [
+      "genre-chiptune"
+    ]
+  },
+  {
+    "id": "r60",
+    "request": "Make a coin sound",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "coin"
+    ],
+    "guides": [
+      "role-ui-sfx",
+      "role-retro-sfx"
+    ]
+  },
+  {
+    "id": "r61",
+    "request": "Make a jump sound",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "jump"
+    ],
+    "guides": [
+      "role-retro-sfx"
+    ]
+  },
+  {
+    "id": "r62",
+    "request": "A monster growl for my project",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "monster"
+    ],
+    "guides": [
+      "role-creature-sfx"
+    ]
+  },
+  {
+    "id": "r63",
+    "request": "Cave atmosphere, drips and wind",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "cave"
+    ],
+    "guides": []
+  },
+  {
+    "id": "r64",
+    "request": "A monster growl and a laser zap",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "growl",
+      "laser"
+    ],
+    "guides": [
+      "role-creature-sfx",
+      "role-magic-scifi-sfx"
+    ]
+  },
+  {
+    "id": "r65",
+    "request": "Rain and cave ambience as a loop",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "rain"
+    ],
+    "guides": [
+      "role-ambience-bed"
+    ]
+  },
+  {
+    "id": "r66",
+    "request": "An explosion sound",
+    "skill": "meloduo-game-sfx",
+    "cues": [
+      "explosion"
+    ],
+    "guides": [
+      "role-impact-whoosh"
+    ]
+  },
+  {
+    "id": "r67",
+    "request": "Make a chiptune track",
+    "skill": "meloduo-produce",
+    "cues": [
+      "chiptune"
+    ],
+    "guides": [
+      "genre-chiptune"
+    ]
+  },
+  {
+    "id": "r68",
+    "request": "Make a pop song about summer",
+    "skill": "meloduo-produce",
+    "cues": [
+      "pop",
+      "song"
+    ],
+    "guides": [
+      "genre-pop"
+    ]
+  },
+  {
+    "id": "r69",
+    "request": "Raise the bass level",
+    "skill": "meloduo-mix",
+    "cues": [
+      "bass level"
+    ],
+    "guides": []
+  },
+  {
+    "id": "r-ott",
+    "request": "Add some OTT to my synth lead, it needs to sound denser",
+    "skill": "meloduo-mix",
+    "cues": [
+      "ott"
+    ],
+    "guides": [
+      "tool-ott"
+    ]
+  },
+  {
+    "id": "r-deess",
+    "request": "The vocal is sibilant, de-ess it",
+    "skill": "meloduo-mix",
+    "cues": [
+      "de-ess"
+    ],
+    "guides": [
+      "tool-ott"
+    ]
+  },
+  {
+    "id": "r-sauce",
+    "request": "Give my beat a one-knob polish, some secret sauce",
+    "skill": "meloduo-mix",
+    "cues": [
+      "secret sauce"
+    ],
+    "guides": [
+      "tool-highlight"
+    ]
   }
 ]

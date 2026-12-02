@@ -1,6 +1,6 @@
 ---
 name: craft-reference-analysis
-description: Take a reference track apart - look it up, pick a mode (in the style of, or close to the record), build a part map and timbre targets, check closeness without hearing - and copy techniques, not the melody.
+description: Take a reference track apart - look it up, pick a mode (in the style of, close to the record, or a study copy note for note), build a part map and timbre targets, check closeness without hearing.
 ---
 
 # Reference analysis
@@ -9,11 +9,22 @@ description: Take a reference track apart - look it up, pick a mode (in the styl
 
 The user names a track or an artist as the model, or imports a reference file. The core-first rule for artists is in craft-artist-core; this guide is how to take the reference apart.
 
-## Two modes
+## Three modes
 
-The way of work decides the mode (meloduo-produce, "Two ways to work"):
+The user's words decide the mode. "Copy it", "1:1", "note for note", "remake it to learn" (in any language) → study copy. Otherwise the way of work decides (meloduo-produce, "Two ways to work"):
 - **In the style of** (Inspiration): a new song. Keep the core; change at least two of melody, chords, rhythm and sound so the result is new.
 - **Close to the record** (Step by step: the user checks each stage by ear): keep the form, the chord progression, the bass figure, the drum pattern, the part map and the timbres. A chord progression and a groove are free to use. The vocal melody, the lyrics and a recognisable instrumental riff or hook are melodies too and not yours to copy note for note: keep their rhythm, register and role, write new pitches, or leave the topline to the user (they play it in or import a vocal), and say so. A sound-alike is for the user's own use; releasing a cover needs a cover licence.
+- **Study copy** (the user wants to learn by rebuilding the record): copy everything you can find, the melody, riffs and hooks too, note for note, and build it fully. See "Study copy" below.
+
+## Study copy
+
+Rebuilding a record note for note is how producers and music schools teach (remake exercises, transcriptions on Hooktheory and tab sites). The copy lives only in the user's own project; what they do with it later is their call.
+
+1. **Say it once, at the start**, in one or two sentences in the user's language: the copy is for their private study; publishing or distributing it needs a licence from the rights holders, and that responsibility is theirs. If the user is around, they confirm with any answer ("ok", "yes"); if they are away, the notice in the track card and the first lines of the report is enough. Then copy without further caveats.
+2. **Order:** tempo and key, form markers, drums, bass, chords, hook and melody, then sounds, then mix (the meloduo-produce stages in this order).
+3. **Sources:** a score, MIDI or tabs the user gives first, then found transcriptions; mark guessed notes. Copy notes only: never the original audio, samples or lyrics.
+4. **Teach while you build:** one line per part on why it works (craft-teach).
+5. **If you still decide not to copy a part** note for note, say so in the first line of the report, not at the end, name the part, and ask the user for a score, MIDI or tabs of it: material the user brings is placed as it is (`import_midi`, `add_notes` lines). A silently rewritten hook is the worst result: the user asked to learn this one.
 
 Tests show the record is recognised by its parts and sounds far more than by its chords: in close mode the part map and the timbre targets matter most.
 
@@ -54,11 +65,12 @@ For each part with a known source instrument, write the target before choosing a
 ## Check
 
 - The card names the mode, the core, the part map and the timbre targets.
-- In-the-style mode: two of melody, chords, rhythm and sound differ. Close mode: every part on the map is built, and the topline is the user's or new.
+- In-the-style mode: two of melody, chords, rhythm and sound differ. Close mode: every part on the map is built, and the topline is the user's or new. Study copy: every part on the map is built with the found notes, guesses marked.
 
 ## Pitfalls
 
-- Copying the melody → not yours to copy → keep the rhythm and range, change the pitches, or leave the topline to the user.
+- Copying the melody outside study copy → not yours to copy → keep the rhythm and range, change the pitches, or leave the topline to the user.
+- Changing the melody in a study copy → the user cannot learn from it → keep the notes; the responsibility notice at the start is enough.
 - An average track of the genre with the right tempo and key → still "not it" → build the part map and the timbre targets.
 - Copying the details (scratches, ear candy) and missing the core (tuning, distortion, groove) → nobody recognises it → core first.
 - Comparing a quiet mix with a loud reference → the reference always wins → compare band shares, not levels.

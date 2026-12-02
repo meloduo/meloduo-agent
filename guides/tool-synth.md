@@ -11,6 +11,7 @@ description: Synth basics: presets and macros, voice modes, glide, unison per os
 2. Macros: `set_synth` `macros` by name. 0 is as designed, 1 is all the way toward the name, −1 the opposite way (Brightness −0.5 is darker than the preset). Set them by mood rather than leaving them at 0.
 3. Parameter edits come after the macros. All parameters and ranges: `get_synth`.
 4. Write a choice parameter by name: `"arpRate":"1/16"`, `"lfoSync":"1/8"`, for delay `"sync":"1/8D"`. A macro can be named in `set_automation` (`"param":"Brightness"`).
+4b. `add_channel` with `copyOf` (a channel id) clones that channel with its voice params, plugins and mixer but no notes, in one undo step; `get_synth` with `preset` returns one preset's params, mods, macros and chain without a channel.
 5. The 808 is its own voice: `add_channel` with `voice` "808" and `preset`, edits with `set_808`, parameters with `get_808`; guides tool-808 and role-808.
 6. The user sets up a web instrument (a channel with `instrument`). You write notes to it as usual.
 

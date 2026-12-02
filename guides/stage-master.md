@@ -29,8 +29,21 @@ The mix is balanced (stage-balance) and peaks at about −6 dBFS before the mast
 | PLR = `truePeakDb` − `lufs` | 7 or more; under 7 is over-limited | released masters: about 8–9 |
 | `loudnessBySection` | breakdown 2+ LU under the drop | craft-loudness-lufs |
 
+A fade-out or any other master volume lane overrides the master fader: `masterDb` alone does nothing audible. Raise the level with `match_loudness` or `set_mix` `masterTrimDb`, which move the lane with the fader, not with the limiter `gain`.
+
 If a stop fails, lower the target, not the stop. The shape of the track matters more than the last LU of loudness. Tell the user what was missing and why.
+
+## Peaky parts (plucked acoustic, nylon, palmas, percussion)
+
+A pre-master PLR far above 11 dB usually comes from one or two parts whose transients are much higher than their body. Fix those parts, not the master, in this order and at most two rounds:
+1. **Find them.** Render with stems; the parts with the highest stem `peakDb` against their loudness are the cause.
+2. **Compress the part first:** a fast comp (attack 1–5 ms, release 50–100 ms, ratio 4:1), `maxDb` 3–6 dB on its `dynamics` row. A transient that is tamed this way keeps the part's tone.
+3. **Then clip what is left:** `sat` `shape` Hard on that part, `maxDb` ≤ 3 dB on its `sat` row of `dynamics` in `render_preview` (the clip depth). A soft-plucked or shaken part takes less than a drum; a `maxDb` near 10 dB flattens it.
+4. **Keep the part's level:** after each step raise its fader so its stem loudness against the kick in LU is back where it was (within 1 LU). A part that gets quieter after clipping lost its role.
+5. **Check:** pre-master PLR down, the part's `crestDb` lower, no new warning.
+
+When `match_loudness` says the limiter cannot reach the target, it means this section, not more limiter `gain`. After two rounds, take the lower loudness and say which part held it back. This order wins over any shorter hint from a tool.
 
 ## Related
 
-`tool-master-loudness`, `craft-loudness-lufs`, `craft-delivery-report`, `stage-balance`
+`tool-master-loudness`, `craft-loudness-lufs`, `craft-delivery-report`, `stage-balance`, `tool-highlight`

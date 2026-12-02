@@ -15,7 +15,9 @@ description: Read render_preview: stems, bands, spectrum, what numbers show and 
 - `activePct`: the share of 50 ms windows within 30 dB of the stem's loudest window, the tails of its sends included. It tells rhythm, not level;
 - `stereo`, unless the part is mono.
 
-`channelIds` returns only those channels (and their spectrum) and adds `fxPeakDb`: the peak after the plugins, before the fader. Above 0 is not clipping; it matters only for a channel limiter `ceiling`. To compare presets or params of one channel, call `compare_sounds`: it renders each candidate alone without changing the project. It keeps the plugins and does not match levels.
+`channelIds` returns only those channels (and their spectrum) and adds `fxPeakDb`: the peak after the plugins, before the fader. Above 0 is not clipping; it matters only for a channel limiter `ceiling`. To compare presets or params of one channel, call `compare_sounds`: it renders each candidate alone without changing the project. It keeps the plugins and does not match levels; `differs` names the three third-octaves where each candidate differs most from the first.
+
+`dynamics` has one row per working comp, limit, duck, gate, dynamic EQ band and `sat`: `maxDb` and `meanDb` are how deep it cuts (for `sat`, how far the peaks go into the clip), `activePct` how often.
 
 Stems render without the master chain but with the master fader, and the mix `lufs` is after the master chain: read `lu` on each stem (craft-gain-staging-balance), never a stem against the mix `lufs`. A long song measures the stems in about 40 s (`stemsWindow`): it starts at a section marker (or at a multiple of 4 bars without markers), so a small level change does not move it, but a new marker can. Compare parts from one render or one `fromBar`–`toBar` range, never across ranges.
 
@@ -27,6 +29,8 @@ What these numbers show:
 - "muddy": more lowMid than the neighbours in the same role.
 
 What the numbers do not show: the attack character, movement over time, "beauty". There, rely on the recipe and on what you changed in the parameters yourself.
+
+`shape: true` adds a `shape` to each stem (null for a silent stem): `onsetMs`, `peakMs`, `peakDb`, `decay20Ms` and `decay40Ms` (time from the peak until the level is 20 or 40 dB down), `lengthMs` (until −60 dBFS) and `pitch` (up to 6 points `{ms, hz}`: up to 3 from the first 150 ms after the onset, 150–2000 Hz in 12 ms windows, so a sweep or a hit that starts at once shows a point within about 20 ms, then up to 3 later ones, 60–2000 Hz; none for noise or chords). `shape: true` marks the render as a sound effect, so the song-mix warnings (`Loud`, `Quiet`, `Dull`, `Bass-heavy`, `Sub-heavy`, `Thin mids`, flat sections, `leadQuiet`, `longPattern`, `severalParts`, `unused`, `dry`, `dynamicStatic`, section markers) are left out; clipping, true peak, mono and silence stay. `loop: true` adds `mix.seam` `{levelJumpDb, stepDb, click, fix}`: the jump from the last sample to the first. It is measured after the Seamless loop fold (the render's tail mixed onto its start), as the exported file plays, so a click it flags is real. A render of a pattern ends where its last note ends, rounded up to a beat, with no tail: make the longest note cover the whole sound.
 
 `change` compares only with the last render of the same target and bar range; a render of another range has nothing to compare with. The `Loud` warning, without `targetLufs`, fires only above −9 LUFS: check −13 yourself (the final `lufs` row below).
 

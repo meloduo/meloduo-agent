@@ -53,4 +53,4 @@ Do not treat a peaky kick or snare with `comp` alone: with `lookahead` 0 (the de
 
 ## Related
 
-`tool-render-preview`, `tool-eq`, `craft-frequency-slots`, `tool-compressor`, `craft-gain-staging-balance`, `tool-match-eq`
+`tool-render-preview`, `tool-eq`, `craft-frequency-slots`, `tool-compressor`, `craft-gain-staging-balance`, `tool-match-eq`, `tool-ott`, `tool-highlight`
