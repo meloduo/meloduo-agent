@@ -39,8 +39,10 @@ Presets: Default, Beat, Vocal, Master.
 ## Numbers to read in render_preview
 
 - LUFS stays within about 1 LU of the version without it. If it moves more, the part is very sparse: trim with `output`.
-- `dynamics` has band rows (`band`, `direction` down or up). The up rows of band 2 and 3 are the detail lift: 1–2 dB mean at `amount` 50 on a full beat, more on sparse drums. The low band has no lift.
-- `monoLossDb` and `lowSidePct` stay as they were: the widening acts only on the side above 150 Hz.
+- The colour shows in the band shares with `change`: Master at 35 on a full trap mix moved `high` from 5 to 7 % (about +1.5 dB); expect the table numbers above only at 50 and over. Small numbers at 15–35 are normal: Master is meant to be subtle there.
+- `dynamics` has band rows (`band`, `direction` down or up). The up rows of band 2 and 3 are the detail lift: on a dense master it is small (0.5–1 dB mean, `activePct` under 20 % at 35); it grows on sparse drums and on single parts. The low band has no lift.
+- On sparse acoustic material (a guitar with percussion, a solo instrument) Highlight Master at 15–25 does almost nothing measurable (detail lift about 0.5 dB, active 5–10 % of the time). That is expected: use Vocal or Beat at 25–35 on the bus of the part you want brighter, or skip Highlight there.
+- Width does not show in the mix `stereo.correlation` when the low end (kick, 808, sub) dominates it: the widening acts only on the side above 150 Hz. Check it on a bus or a channel render (`channelIds`), or read the side change there. `monoLossDb` and `lowSidePct` stay as they were.
 - `peakDb` stays under −0.3 dBFS after it. The soft clip limits sample peaks, not true peaks (they can be a few dB higher), so it does not replace a limiter. On a hot part (peaks near 0 dBFS) the clip starts to work near `amount` 100.
 
 ## Pitfalls
@@ -49,7 +51,7 @@ Presets: Default, Beat, Vocal, Master.
 - Beat on a vocal makes it sizzle. Use the character that matches the part.
 - It makes the top brighter and the lows a little lower at high `amount`. On an already bright mix use Master at 15–25, or fix the EQ first.
 - A solo or a mute changes what it hears. On the master it processes only the channels that play.
-- Two Highlights in a chain, or Highlight after OTT at high depth, over-process. Use one.
+- Two Highlights in a chain over-process: use one. Highlight on the master after OTT on single channels or a drum bus is fine. Avoid it right after OTT in the same chain (the same bus or the master) at `depth` over about 50: both lift detail and the top.
 - It does not make the track louder. For loudness use the limiter and `match_loudness`.
 
 ## Related

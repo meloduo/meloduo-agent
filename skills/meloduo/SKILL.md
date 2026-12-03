@@ -79,6 +79,8 @@ Genres (`genre-<x>`): pop, rnb, trap (also drill), boom-bap, lofi, phonk, house,
 - It is one of two or more (fusion): the listed genre is the host; the missing one is the guest, and its markers come from `craft-genre-fusion` ("A guest with no guide"), not from a nearest guide.
 - No listed genre at all (flamenco with cumbia): the nearest guide for the host's drums only, and say so.
 
+**Style against the engine.** Before you commit to a style, list its signature timbres and check that Meloduo has them (`craft-engine-limits`). It has synths, 808, electronic and acoustic drum kits (Latin, Flamenco), guitars and bass, a one-sample sampler; it has no accordion, brass section, orchestral strings, woodwinds or real choir. A style whose identity is those instruments (classic cumbia, mariachi, big band, orchestral) comes out as a cheap MIDI imitation: owners rejected it. Then pick the variant the engine does well and say why (digital cumbia or nu-cumbia instead of classic cumbia, synthwave strings instead of an orchestra, a synth brass stab instead of a horn section), or ask for recordings for the sampler. Never substitute an organ for an accordion or a whistle preset for a gaita and call it the real thing.
+
 Guides cannot cover everything. When a sound, a genre or a technique has no guide, or the guide is thin for the request, search the web before you build: how producers and sound designers make it, from two or three sources; note the recipe and the sources in the project notes. And since you cannot hear, let the user hear the first result of anything without a guide before you build more on it.
 
 ## Task map

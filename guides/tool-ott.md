@@ -32,7 +32,7 @@ description: The OTT mixer effect: a 3-band upward and downward compressor with 
 | Role | Setting |
 | --- | --- |
 | Drum or mix bus | `depth` 20–40, `time` 60–80 |
-| Synth, pad, lead | `depth` 50–100, "Synth smash" |
+| Synth, pad, lead | "Synth smash", `depth` 50–100; on an already bright part (bell, pluck, supersaw) start at 30–40: the high band can go down 15 dB at 50. Keep the high band down mean under about 8 dB |
 | Drum loop | `depth` 30–50, `time` 70 or more, so the transients live |
 | Vocal | mode De-esser: `deFreq` 6500, `deThreshold` −34, lower until the esses drop 3–6 dB |
 | Dull sample | `depth` 40, `highGain` +2 |
@@ -49,7 +49,7 @@ The curve at `depth` 100: downward above −34/−30/−36 dB band level at abou
 - The first half second of a render can be a few dB low at `depth` 100 while the match settles. Do not judge the level from a 1-bar render.
 - Do not automate `outGain` to level-match an A/B. The makeup does it.
 - Not on a sub-bass or an 808 alone, not on the whole master above 25 % `depth`.
-- Do not stack it with a multiband comp or with Highlight at full amount.
+- Do not stack it with a multiband comp, or with Highlight in the same chain at high amount. OTT on a channel or a drum bus and Highlight on the master is a normal pair.
 
 ## Related
 

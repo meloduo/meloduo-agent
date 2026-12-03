@@ -249,7 +249,15 @@ wss.on('connection', (ws, req) => {
     const ctl = new AbortController();
     running.set(id!, ctl);
     try {
-      reply({ result: await callTab(tool, args, session, ctl.signal, me) });
+      const result = await callTab(tool, args, session, ctl.signal, me);
+      // new_project opens another project in the tab: a pinned session follows it, or its next call would wait for the old one.
+      const opened = (result as { projectId?: unknown } | null)?.projectId;
+      if (tool === 'new_project' && me.pick && typeof opened === 'string') {
+        me.pick = opened;
+        ws.send(JSON.stringify({ type: 'pick', pick: opened }));
+        tellTabs();
+      }
+      reply({ result });
     } catch (e) {
       reply({ error: e instanceof Error ? e.message : String(e) });
     } finally {

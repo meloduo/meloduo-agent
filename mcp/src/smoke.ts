@@ -48,6 +48,7 @@ async function openTab(state: Fake, project: { id: string; name: string }, onCli
     const { id, tool, args } = msg;
     if (log) seenCalls.push(msg);
     ws.send('not json');
+    if (tool === 'new_project') return (project.id = 'pa2'), (project.name = 'Untitled'), ws.send(JSON.stringify({ type: 'tab', project, readOnly: false })), ws.send(JSON.stringify({ id, result: { projectId: project.id } }));
     if (tool === 'get_project_state') return ws.send(JSON.stringify({ id, result: { bpm: state.bpm } }));
     if (tool === 'set_tempo' && typeof args?.bpm === 'number') return (state.bpm = args.bpm), ws.send(JSON.stringify({ id, result: { ok: true } }));
     ws.send(JSON.stringify({ id, error: `Invalid arguments for tool ${tool}` }));
@@ -78,7 +79,8 @@ const stages = await json(client, 'get_guide', { topics: index.stages.match(/sta
 assert.deepEqual([stages.guides.length, stages.truncated], [10, undefined], 'the ten stage guides fit one call');
 
 const a: Fake = { bpm: 120 };
-let ws = await openTab(a, { id: 'pa', name: 'Song A' });
+const projA = { id: 'pa', name: 'Song A' };
+let ws = await openTab(a, projA);
 await until(() => listChanged > 0);
 assert.ok(listChanged > 0, 'the tab brings its tools: list_changed');
 assert.deepEqual(await names(client), ['get_guide', 'get_project_state', 'list_tabs', 'set_tempo', 'use_tab']);
@@ -117,6 +119,17 @@ await json(second, 'set_tempo', { bpm: 122, why: 'smoke' });
 assert.equal(b.bpm, 122, 'another session still goes to the latest tab');
 await until(() => (seenClient as { name?: string } | null)?.name === 'smoke');
 assert.deepEqual(seenClient, { name: 'smoke', version: '0.0.0' }, 'tab A shows the session that uses it');
+// new_project opens another project in the picked tab: the pick follows it, so the next call neither waits nor goes elsewhere.
+await json(client, 'new_project', { why: 'smoke' });
+assert.equal((await json(client, 'list_tabs')).using.projectId, 'pa2', 'the pick follows new_project');
+const t0 = Date.now();
+await json(client, 'set_tempo', { bpm: 150, why: 'smoke' });
+assert.ok(Date.now() - t0 < 2000 && a.bpm === 150, 'after new_project the call reaches the same tab at once');
+Object.assign(projA, { id: 'pa', name: 'Song A' });
+ws.send(JSON.stringify({ type: 'tab', project: projA, readOnly: false }));
+await new Promise((r) => setTimeout(r, 300));
+await json(client, 'use_tab', { projectId: 'pa' });
+a.bpm = 111;
 const missing = await client.callTool({ name: 'use_tab', arguments: { projectId: 'nope' } });
 assert.equal(missing.isError, true);
 assert.match(text(missing), /list_tabs/);

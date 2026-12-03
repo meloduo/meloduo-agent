@@ -15,7 +15,7 @@ The user names two or more genres for one track: "trap with flamenco", "phonk me
 - The listener hears the genre in its drums first. The host is the genre whose drums you keep.
 - One palette for the whole track: the same space, saturation and bus processing over both sides, or it sounds like two songs played at once.
 - Bridge tempos with half or double time: 140 trap and 70 boom-bap share a grid; 87 BPM drum and bass feel is 174 half time; reggaeton at 95 sits under 190 footwork.
-- Some fusions are known: flamenco and reggaeton or trap (palmas, Spanish guitar, Phrygian chords over urban drums), afro house and amapiano (log drum over house drums, 110–125 BPM), jazz chords over drum and bass, phonk cowbell over house or drift beats. Start from a known pairing when there is one, then bend it.
+- Some fusions are known: flamenco and reggaeton or trap (palmas, Spanish guitar, Phrygian chords over urban drums; `add_kit` Flamenco gives the cajón and palmas), afro house and amapiano (log drum over house drums, 110–125 BPM), jazz chords over drum and bass, phonk cowbell over house or drift beats. Start from a known pairing when there is one, then bend it.
 
 ## Meloduo recipe
 
@@ -29,7 +29,7 @@ The user names two or more genres for one track: "trap with flamenco", "phonk me
 
 ## Corner cases
 
-- **A guest with no guide** (flamenco, cumbia, k-pop, folk of a country): do not load a nearest genre guide for it. Write its core yourself from what you know or find: the scale or chord colour (flamenco: Phrygian dominant, the Andalusian cadence Am–G–F–E), the rhythm figure (palmas on the 12-beat compás accents, cumbia's güiro and offbeat), the signature instrument (nylon guitar, accordion), the era. Mark what is unconfirmed. Then pick 1–2 markers from it as usual.
+- **A guest with no guide** (flamenco, cumbia, k-pop, folk of a country): do not load a nearest genre guide for it. Write its core yourself from what you know or find: the scale or chord colour (flamenco: Phrygian dominant, the Andalusian cadence Am–G–F–E), the rhythm figure (palmas on the 12-beat compás accents, the `Flamenco` kit of `add_kit`, cumbia's güiro and offbeat), the signature instrument (nylon guitar, accordion), the era. Mark what is unconfirmed. Then pick 1–2 markers from it as usual.
 - **The host has no guide either:** the nearest guide for the drums only, and say so.
 - **Three or more genres:** one host, at most two guests with one marker each. More than that, take the first two named and say so; ask which two matter most only if no other question is pending.
 - **Equal partners** ("half house, half dnb"): one host still owns the drums; make the other genre own a whole section (a dnb break, a half-time bridge) instead of mixing both in every bar.

@@ -7,7 +7,7 @@ description: What Meloduo cannot do and the honest substitutes: vocals, audio im
 
 Available: eq, comp, duck, limit, sat (Soft, Tube, Hard), gate, drive (Boost, Overdrive, Dist, Fuzz) and amp for guitar (tool-guitar-rig), width, reverb, delay, chorus, flanger, phaser (tool-modulation-fx), the user's web plugins.
 
-Not in Meloduo: bitcrusher, tape. An LFO filter and tremolo exist only inside the synth (lfo → cutoff, lfo → amp); a guitar, sampler or drum channel has no LFO. Substitutes:
+Not in Meloduo: bitcrusher, tape. No acoustic instrument models beyond guitars, bass, drums and 808: no accordion, acoustic piano, brass, saxophone, woodwinds (flute, gaita), orchestral strings, choir or voice. The synth has synth versions (Keys presets for piano and electric piano, synth brass, string pads, a whistle lead): fine as synths in an electronic track, but they read as synths, not as the acoustic instrument; a style built on the real instruments needs the user's recordings in the sampler, or its electronic variant (router: Style against the engine). An LFO filter and tremolo exist only inside the synth (lfo → cutoff, lfo → amp); a guitar, sampler or drum channel has no LFO. Substitutes:
 - trance gate: lfo2 → amp in the synth;
 - gated reverb: the reverb's own `gate` (see the Gate bus below);
 - autopan: a `pan` lane with points on every beat;

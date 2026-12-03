@@ -9,6 +9,8 @@ description: Check a melody against its harmony with check_melody and read the r
 
 `role` is `lead` (default), `second` (a counter-line: only semitone rubs count, no rests, range or motif checks) or `riff` (an instrumental hook, for example a guitar riff: it skips the singable range check of 12 semitones and the rest/breath check; chord tones, leaps, motif and cadence stay).
 
+Chord naming: a diminished triad with the checked bass line a major third below its root (C#-E-G over A) is read as the rootless dominant 7th (A7), and the bass counts as a chord tone. A 4-bar question and answer is a motif: with 8+ bars the rhythm warning for two-bar halves stays only if bars 0–3 and 4–7 differ too. A guitar chord rings through an up-stroke that adds no new pitch class; it stops at the next down-stroke or chord change.
+
 ## Guidelines after `check_melody`
 
 `check_melody` catches errors: chord tones, rests, range, motif, ending, register. The guidelines below are for a "voice-like" melody (lead, topline). A stab, riff, arp or bass follows its own rules: many repeats or none is normal there.

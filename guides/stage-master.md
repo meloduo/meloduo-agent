@@ -38,7 +38,7 @@ If a stop fails, lower the target, not the stop. The shape of the track matters 
 A pre-master PLR far above 11 dB usually comes from one or two parts whose transients are much higher than their body. Fix those parts, not the master, in this order and at most two rounds:
 1. **Find them.** Render with stems; the parts with the highest stem `peakDb` against their loudness are the cause.
 2. **Compress the part first:** a fast comp (attack 1–5 ms, release 50–100 ms, ratio 4:1), `maxDb` 3–6 dB on its `dynamics` row. A transient that is tamed this way keeps the part's tone.
-3. **Then clip what is left:** `sat` `shape` Hard on that part, `maxDb` ≤ 3 dB on its `sat` row of `dynamics` in `render_preview` (the clip depth). A soft-plucked or shaken part takes less than a drum; a `maxDb` near 10 dB flattens it.
+3. **Then clip what is left:** `sat` `shape` Hard on that part, `maxDb` ≤ 3 dB on its `sat` row of `dynamics` in `render_preview` (the clip depth). A soft-plucked or shaken part takes less than a drum; a `maxDb` near 10 dB flattens it. If `maxDb` stays above 3 even at the lowest `drive`, the part is too hot into the clip: lower its level before the `sat` (a `gain`/trim plugin or the source), not the threshold. Acoustic material (nylon and steel guitar, palmas, cajón, strings) often should not be clipped at all: its attack is its tone. Then accept a quieter master, about −16…−15 LUFS for acoustic genres, and say so in the report.
 4. **Keep the part's level:** after each step raise its fader so its stem loudness against the kick in LU is back where it was (within 1 LU). A part that gets quieter after clipping lost its role.
 5. **Check:** pre-master PLR down, the part's `crestDb` lower, no new warning.
 

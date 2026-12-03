@@ -23,27 +23,28 @@ Any cue that repeats: menu, level, town, combat, ambient bed. A one-shot (stinge
 1. The last bar leads back to bar 0: end on a pickup, a turnaround chord (V, or the chord that bar 0 expects) or a held note that bar 0 resumes.
 2. No full stop, no final chord. A ritardando or a tempo lane that differs at the end breaks the loop: keep tempo flat.
 3. Same density at the end as at the start, or the seam is a level step. A fill is fine; a long silence is not.
-4. Reverb, delay and release tails of the last bars must fall onto bar 0. Meloduo folds them there on export (below). Do not stop a tail with a cut or a gate at the end.
-5. A held bass or pad note may run to the end of the range: the fold carries its tail onto bar 0.
+4. Reverb, delay and release tails of the last bars must fall onto bar 0. Meloduo renders a pattern loop as the middle of three passes, so the tail of the end sounds at the start. Do not stop a tail with a cut or a gate at the end.
+5. A held bass or pad note may run to the end of the range: its tail rings onto bar 0.
+6. A hit that starts on step 0 (kick, cajón, bass note) is fine: it is the start of the loop. Do not move it. Pre-strokes of a rasgueado or strum on step 0 sound at the end of the loop, as in the game.
 
 ## Seam check
 
-1. `render_preview` with `loop: true`, `fromBar` and `toBar` set to exactly the loop range (`fromBar` counts from 0 and includes the bar; `toBar` excludes it). It adds `mix.seam`.
+1. `render_preview` with `loop: true`. For a pattern pass `patternId`: the loop is the whole pattern, an empty last bar included. For a song range pass `fromBar` and `toBar` set to exactly the loop range (`fromBar` counts from 0 and includes the bar; `toBar` excludes it). It adds `mix.seam`.
 2. Read `mix.seam`:
    - `levelJumpDb`: the loudness jump across the seam. For a bed or a pad aim under 1 dB (starting point). Rhythmic music jumps 5–6 dB on its own at bar 0, because a downbeat follows the quiet end of a bar: compare it with the jump into another bar of the loop that starts the same way (render that bar range), not with 1 dB.
-   - `stepDb`: the sample step at the seam. Aim for near 0.
-   - `click`: true means an audible discontinuity. Fix it before export. This is the number that decides.
+   - `stepDb`: the sample step at the seam beyond the start onset of the loop. Aim for near 0.
+   - `click`: true means an audible discontinuity that the start onset does not explain. Fix it before export. This is the number that decides.
    - `fix`: the suggested remedy. It is there only when `click` is true; follow it, then render again.
-3. A `click` usually means a note or a sub starts or ends on the seam without a fade: shorten the release, move the note start 1–2 ms later, or let it sustain across the seam.
+3. A `click` means a sound is cut dry at the end of the loop: a note that ends exactly on the wrap, or a tone with no release. Give it a release, or let it sustain across the seam. A hit on step 0 does not click, so do not shift it.
 4. A `levelJumpDb` larger than the jump into a matching bar inside the loop (or over 1 dB in a bed) means the end is quieter or louder than the start: match the density, the last automation point and the master limiter (no limiter with a long release near the seam).
-5. The seam numbers are measured after the Seamless loop fold, as the exported file plays: the tail of the last bars is already added onto bar 0. So a tone that sustains across the wrap does not click, whatever its period; a `click` that stays is real. Check the last and first bars as they will play.
+5. The seam numbers are measured on the loop as the exported file plays: the tail of the last bars is already in bar 0. So a tone that sustains across the wrap does not click, whatever its period; a `click` that stays is real. Check the last and first bars as they will play.
 
 The numbers catch a click and a level jump. They do not show a rhythmic hiccup: check the last and first bars with `get_notation` or the note list.
 
 ## Export (the user does it)
 
 1. File > Export audio, stems or MIDI… (Ctrl+Shift+E), Source: Bars. The dialog counts bars from 1 and both ends are included: First bar = `fromBar` + 1, Last bar = `toBar`.
-2. Loop: Seamless loop (WAV only; MP3 is disabled for it). The tail is folded onto the start, the file is exactly the range length, and the WAV gets an `smpl` loop over the whole file. One-shot stays Off.
+2. Loop: Seamless loop (WAV only; MP3 is disabled for it). The tail of the end sounds at the start, the file is exactly the range length (a pattern: all its bars), and the WAV gets an `smpl` loop over the whole file. One-shot stays Off.
 3. Level: As mixed. Peak −1 dB would set the level of each file alone.
 4. Sample rate 48 kHz, Stereo (Mono for a mobile bed).
 5. Play the file looped once in the engine: Godot and Unity read the loop, Web Audio needs `loopStart` and `loopEnd` in seconds.
