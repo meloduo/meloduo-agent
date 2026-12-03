@@ -27,6 +27,8 @@ Load guides with the bridge tool `get_guide`, at most 4 at a time (without it: `
 
 ## Symptom → guide
 
+A note with a time or a vague word ("at 1:20", "hit harder", "cuts the ear"): place it and check it against numbers first (`craft-feedback`).
+
 | Symptom or request | Guides |
 |---|---|
 | levels all over, hook sinks, start from scratch | `craft-gain-staging-balance`, `stage-balance` |

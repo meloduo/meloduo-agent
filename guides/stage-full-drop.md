@@ -52,6 +52,8 @@ Roles beyond drums, bass, chords and hook:
 
 How parts share space: craft-frequency-slots.
 
+**Verify by tool:** render the drop with stems: every added part has an `lu` and `activePct` above zero (heard, not just present), `loudnessBySection` rises into the drop.
+
 ## Related
 
 `craft-frequency-slots`, `craft-candidates`, `role-pad`, `role-pluck-arp`, `role-percussion`

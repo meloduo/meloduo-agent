@@ -44,7 +44,7 @@ Three examples, three different characters. Do not copy them: they show the form
 | line | `+Nt`, `-Nt` | shift by N ticks without moving the cursor; 24 ticks per 16th; line only |
 | line | `{…}x4`, `{…}in2`, `{…}in2x4` | repeat, squeeze into 2 units (triplets), both; up to 4 levels |
 | grid | `{…}xN` | repeat a part of the grid, N 1–64: `{x... x..x}x4`; `in2` is for `line` only |
-| line | `~` | slide: the note lasts a 1/32 past its slot and overlaps the next (808 glide, Legato synth, 303); not on the last note of the pattern |
+| line | `~` | slide: the note lasts a 1/32 past its slot and overlaps the next (808 glide, Legato synth, 303); a slide needs a following note inside the pattern: on the last note it errors ("ends at bar N") |
 | line | `↓` `↑` | guitar strum direction, guitar channels only |
 | both | `|` | bar check |
 

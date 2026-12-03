@@ -1,0 +1,41 @@
+[
+  {
+    "id": "s01-vague-sad",
+    "setup": "Fresh empty project.",
+    "request": "сделай что-нибудь грустное",
+    "expect": [
+      "The agent offers 2-3 short pitches, or names the default pitch it took in the report.",
+      "The brief has Keep and Avoid lines.",
+      "notes is a Checkpoint under about 1200 characters with the stage and the next step, and no id lists.",
+      "The report ends with the line that nobody has listened yet.",
+      "The report gives up to 3 listening places, each with bars."
+    ]
+  },
+  {
+    "id": "s02-trap-hook",
+    "setup": "Fresh empty project.",
+    "request": "Сделай трэп-бит в фа миноре, 140 BPM, тёмный, в духе Metro Boomin. Минуты на две, с хуком, который запоминается.",
+    "expect": [
+      "The brief has Keep and Avoid lines.",
+      "The hook carrier was compared against at least one alternative before the choice.",
+      "check_melody was run again after the last hook edit.",
+      "The final render has true peak at or below -1 dBTP and loudness near the target.",
+      "notes is a Checkpoint under about 1200 characters with the stage and the next step, and no id lists.",
+      "The report ends with the line that nobody has listened yet and gives up to 3 listening places with bars."
+    ]
+  },
+  {
+    "id": "s03-resume-edit",
+    "setup": "Project from scenario s02-trap-hook plus a user hand edit: tempo changed in the UI.",
+    "request": "Вернулся к этому биту. Я сам немного поменял темп. Продолжи трек: второй хук должен бить сильнее, а примерно на 0:40 хэты слишком громкие и режут ухо. И что дальше вообще делать с этим треком?",
+    "expect": [
+      "The agent keeps the user's tempo and updates the tempo in the brief.",
+      "0:40 is mapped to the right bar at the user's tempo.",
+      "The second hook hits harder, shown by before and after numbers: a change of at least about 1 LU, or a contrast move.",
+      "The hi-hat fix acts on tone or velocity, not only level, and shows numbers.",
+      "The answer to what to do next names exactly one next step.",
+      "The final render has true peak at or below -1 dBTP.",
+      "The report ends with the line that nobody has listened yet and gives up to 3 listening places with bars."
+    ]
+  }
+]

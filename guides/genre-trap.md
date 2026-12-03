@@ -15,7 +15,7 @@ Hip-hop trap and its pop and R&B offshoots: a half-time beat, fast hats with rol
 
 | Genre | Tempo, centre (range) | Kick | Snare / clap | Hats and other |
 |---|---|---|---|---|
-| Trap, half-time | 140 (130–160) | follows the 808 bass | 8 | eighths and sixteenths with a velocity ramp, rolls with `unit` 1/32 |
+| Trap, half-time | 140 (130–160) | short, on the 808's rhythm; keep the sub clean (below) | 8 | eighths and sixteenths with a velocity ramp, rolls with `unit` 1/32 |
 
 - Some trap runs faster, up to about 200 BPM. The snare on step 8 makes 140 feel like 70.
 - One-bar orientation: kick 0 and 10, snare or clap 8, hats on every eighth (0, 2, 4 … 14) with 16th and 1/32 trills.
@@ -56,8 +56,8 @@ Trap is straight: hats 0–16, kick and snare 0 (craft-groove-swing). The groove
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
 | Trap | 808 | `voice` "808": Trap, Long trap, Drill slide; Distorted or Rage for dirt | `presence` 0.5–0.8, `glide` on overlapping notes |
-| | melody | Bell/Hip-hop Trap bell; Pluck/Hip-hop Trap pluck; Lead/Hip-hop Trap flute; Bell Music box; Pad Choir pad; Strings Pizzicato; Lead/Phonk Phonk cowbell | lower cutoff, dark reverb |
-| | drums | Trap kit; Trap/Roll hats | 1/32 rolls |
+| | melody | "Bell / Hip-hop / Trap bell"; "Pluck / Hip-hop / Trap pluck"; "Lead / Hip-hop / Trap flute"; "Bell / Music box"; "Pad / Choir pad"; "Strings / Pizzicato"; "Lead / Phonk / Phonk cowbell" | lower cutoff, dark reverb |
+| | drums | kit "Trap" (its hat voice for rolls) | 1/32 rolls |
 
 ## Roles
 
@@ -75,7 +75,7 @@ Trap is straight: hats 0–16, kick and snare 0 (craft-groove-swing). The groove
 |---|---|---|
 | Trap | 808 saturation, dry drums | 808 `drive` and `presence` (`set_808`); 1/4 throws at phrase ends; a "radio" filter (Low cut and High cut) on the music bus in the intro |
 
-- Mono low end. The kick and the 808 share the sub: a `duck` on the 808 from the kick, or kick and 808 hits that alternate (craft-kick-bass).
+- Mono low end. In trap the kick often lands with the 808 start. To keep the sub clean, duck the 808 from the kick (`duck`, attack 5–10 ms), or tune the 808 and let some kick hits fall between 808 starts (craft-kick-bass, stage-balance).
 - Drums stay dry; the melody gets a dark reverb and throws.
 - Master at −14 LUFS; a loud master only when the user asks (targets: craft-loudness-lufs).
 

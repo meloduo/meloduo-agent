@@ -41,6 +41,8 @@ No more than four inserts per channel. Correction numbers (EQ, comp): craft-gain
 One or two per track.
 The signature for each genre is in its genre guide.
 
+**Verify by tool:** render with stems: `dry` hint gone, no new `clash`, send and bus levels as intended (`lu` of the buses), `stereo.correlation` above +0.3.
+
 ## Related
 
 `tool-buses-sends`, `craft-space-depth`, `craft-transitions`, `tool-automation`, `tool-reverb`

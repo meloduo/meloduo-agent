@@ -922,5 +922,31 @@
     "guides": [
       "tool-highlight"
     ]
+  },
+  {
+    "id": "r73",
+    "request": "I'm back to this beat. What should I do next with it?",
+    "skill": "meloduo",
+    "cues": [
+      "what",
+      "next"
+    ],
+    "guides": [
+      "craft-stage-detect",
+      "craft-checkpoint"
+    ]
+  },
+  {
+    "id": "r74",
+    "request": "The second chorus should hit harder, and at 0:40 the hats cut the ear",
+    "skill": "meloduo",
+    "cues": [
+      "hit harder",
+      "0:40"
+    ],
+    "guides": [
+      "craft-feedback",
+      "craft-section-contrast"
+    ]
   }
 ]

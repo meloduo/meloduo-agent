@@ -2,6 +2,17 @@
 
 Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list comes from the open Meloduo tab, so new studio features need no bridge update; their guides do.
 
+## Unreleased
+
+- A Claude Code plugin with roles: `/meloduo:track`, `/meloduo:next`, `/meloduo:review` and four read-only reviewer subagents (producer, arranger, mix, master) that run on a different model from the one that made the track. Install from this repository as a plugin marketplace.
+- Continuing a track: the project `notes` hold a short Checkpoint (stage, next step, open questions, latest decisions, no id lists; `craft-checkpoint`), the stage is read from the project itself (`craft-stage-detect`), and the router answers "what next".
+- User notes become checked actions (`craft-feedback`): a time is turned into a bar, the words are tested against render numbers (level, tone, velocity, contrast), and the change is proven by a re-render; a change under about 1 LU is called small.
+- Every stage guide ends with how to verify it by a tool, and the balance stage has a render budget.
+- The track card has Keep and Avoid lines and marks where each line came from; a vague request gets two or three pitches; the report gives up to three listening places with bars and ends by saying nobody has listened yet.
+- The produce skill loads the delivery report, candidates, avoid-typical and reference guides when they apply, and compares the hook sound even on the short path.
+- Fixes: trap preset names, the kick and 808 advice in `genre-trap`, a slide on the last note of a pattern.
+- Checks: skill size, trigger sentence and closing section in `check-guides`; a live regression set in `evals/scenarios.json`.
+
 ## 0.3.3 (2026-12-03)
 
 - Two new skills: `meloduo-game-music` (a cue sheet, a main theme, adaptive layers, seamless loops, stingers, export for game engines) and `meloduo-game-sfx` (sound effects: the synth for UI, retro, sci-fi and magic, the user's recordings in the sampler for realistic sounds; one sound heard before the rest).

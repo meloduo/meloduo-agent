@@ -19,3 +19,15 @@ It checks that every skill and guide exists and that every cue is a substring of
 5. Score the guides: recall is expected guides loaded divided by expected guides. Precision is expected guides loaded divided by all guides loaded.
 6. Record misses. Fix the router or skill text, or the guide description, and run the request again.
 7. Compare scores before and after each change to skills or guides. Run a few requests of the same genre more than once, because agents vary.
+
+## Live regression scenarios
+
+`scenarios.json` holds multi-step requests for live tests, run by hand. `pnpm check-evals` only checks the file shape (unique ids, a non-empty `request` and `expect`).
+
+1. Open a fresh agent session with the `meloduo` MCP server and the full skill set installed.
+2. Prepare the `setup` of the scenario: a fresh empty project, or the finished project of the named scenario plus the described hand edit.
+3. Give only the `request` text.
+4. Let the agent finish its report.
+5. Mark each line of `expect` as pass or fail. Use the project state, the tool results and the report as evidence.
+6. Keep a dated log of the results outside this repository.
+7. After a change to a skill or guide, run the scenarios again and compare the logs.

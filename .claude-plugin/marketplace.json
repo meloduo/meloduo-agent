@@ -1,0 +1,16 @@
+{
+  "name": "meloduo",
+  "owner": {
+    "name": "Meloduo"
+  },
+  "metadata": {
+    "description": "Meloduo: skills, commands and reviewer subagents for producing music in the Meloduo browser DAW over MCP."
+  },
+  "plugins": [
+    {
+      "name": "meloduo",
+      "source": "./",
+      "description": "Skills, commands and reviewer subagents for producing tracks in the Meloduo browser DAW over MCP."
+    }
+  ]
+}

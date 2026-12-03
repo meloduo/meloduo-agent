@@ -12,7 +12,7 @@ A strong hook is a short motif and its development, not a stream of notes. The b
 3. Look for one peak in the phrase, a breath and a clear ending.
 4. Write in scale degrees (`add_notes` with `lines`), each candidate separately. Run `check_melody` on each, with the chords and bass as `against`. Empty `warnings` with a non-empty `skipped` is not a pass.
 5. Compare the candidates with the questions below. Tell the user your pick and the reason in one line. A strong runner-up can become a countermelody. It fits a bridge or breakdown only if it is simpler than the hook (craft-call-response). Delete the patterns you do not use.
-6. Hook timbre: Lead presets in Mono glide on every note, so you usually need `"mode":"Legato"` (tool-synth).
+6. Hook timbre: Lead presets in Mono glide on every note, so you usually need `"mode":"Legato"` (tool-synth). Even in Inspiration mode the hook carrier gets at least a quick candidate comparison (`compare_sounds`, or 2–3 variants), not the first preset; sound design: `meloduo-sound-design`.
 
 ## Chord stab or chord wall as the hook (house, future bass)
 
@@ -37,6 +37,8 @@ Compare the candidates with each other, not with an ideal. You can give 0–2 po
 6. **Drive.** The hook rhythm carries the section's energy: in a drop or chorus it is no sparser than the drums and harmony. Sing the hook over the kick at tempo: does it push forward or hang?
 
 Show your pick to the user in one line: "hook B: the rhythm sticks, peak in bar 6; A is flatter, C has no breath".
+
+**Verify by tool:** `check_melody` after every note change, with the chords and bass as `against`: no warnings left, `skipped` empty or explained. Render the hook window with stems: the hook `lu` sits in the lead range (tool-render-preview).
 
 ## Related
 

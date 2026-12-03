@@ -15,6 +15,8 @@ Every part gets its own pattern. One `add_pattern` call with `patterns` can crea
 
 Check yourself: does the groove move without a melody? Are there `clash` or `Clipping` warnings? Fix a kick and bass conflict with notes, not with EQ.
 
+**Verify by tool:** `render_preview` of the first 8 bars with stems: no `clash`, `Clipping` or silent channel; each drum role audible (`lu`, `activePct`).
+
 ## Related
 
 `craft-groove-swing`, `craft-drum-programming`, `craft-kick-bass`, `craft-harmony-voicing`, `tool-notation-lines`

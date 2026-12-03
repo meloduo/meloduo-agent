@@ -51,6 +51,24 @@ Other clients take the same command as a stdio server (untested): setup for Curs
 
 Clone or download the repository and copy the six folders in `skills/` into your client's skills folder. The skills load guides with the bridge tool `get_guide`; without it they read `../../guides/<id>.md` or fetch the guide from GitHub. A client without skills can load `skills/meloduo/SKILL.md` as instructions.
 
+## Claude Code plugin
+
+The plugin adds a "studio with roles" to Claude Code. Add the MCP server as `meloduo` first (Getting started). Then install:
+
+```
+/plugin marketplace add meloduo/meloduo-agent
+/plugin install meloduo@meloduo
+```
+
+In a terminal: `claude plugin marketplace add meloduo/meloduo-agent`, then `claude plugin install meloduo@meloduo`.
+
+- `/meloduo:track <idea>` starts or continues a track (runs the `meloduo` skill).
+- `/meloduo:next` shows where the track stands and the one next step. It edits nothing until you agree.
+- `/meloduo:review [roles]` runs the reviewers for the current stage, merges their notes, and applies only the ones you choose.
+- The reviewers are `producer-review`, `arranger-review`, `mix-review` and `master-review`. They are read-only and measure with `render_preview`. They run on Opus, a different model from the one that made the track, so they do not grade their own work.
+
+The skills and guides work in any MCP client without the plugin.
+
 ## Develop the bridge
 
 In `mcp/`: `pnpm install`, then point your client at the source with `{ "command": "node", "args": ["<path>/mcp/node_modules/tsx/dist/cli.mjs", "<path>/mcp/src/index.ts"] }`. From source the daemon restarts itself when a `.ts` file changes.

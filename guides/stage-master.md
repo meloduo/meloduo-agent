@@ -44,6 +44,8 @@ A pre-master PLR far above 11 dB usually comes from one or two parts whose trans
 
 When `match_loudness` says the limiter cannot reach the target, it means this section, not more limiter `gain`. After two rounds, take the lower loudness and say which part held it back. This order wins over any shorter hint from a tool.
 
+**Verify by tool:** the final render: `lufs` −15…−13 (or the requested target), `truePeakDb` at or below −1 dBTP (`match_loudness` lands exactly at −1.0, and that is fine), limiter `maxDb` under about 6–8 dB, `clippedSamples` 0, PLR 7 or more.
+
 ## Related
 
 `tool-master-loudness`, `craft-loudness-lufs`, `craft-delivery-report`, `stage-balance`, `tool-highlight`

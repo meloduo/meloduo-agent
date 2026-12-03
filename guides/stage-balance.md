@@ -34,6 +34,10 @@ Silence a deliberate genre exception with `skipWarnings` and name it in `why`.
 
 **Always** render after the last level change and report those numbers, never levels "by calculation".
 
+**Verify by tool:** render with stems after the last level change: each role's `lu` in its range, the lead in −3…−5 (vocal) or −4…−6 (instrumental), no silent or unheard channel, no `leadQuiet`.
+
+**Render budget:** while working render a section loop with stems (about 11–22 s). Render the full song with stems (about 65 s) only at the form, balance and master stages. Without stems it takes about 2 s.
+
 ## Related
 
 `craft-gain-staging-balance`, `craft-mix-diagnosis`, `tool-eq`, `tool-compressor`, `craft-stereo-width`, `craft-space-depth`, `tool-ott`, `tool-highlight`

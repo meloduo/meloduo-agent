@@ -60,7 +60,7 @@ Ask one short question, with ready answers, only when the answer changes the mod
 ## Technical rules (always)
 
 1. `why` with every edit: one sentence in the user's language, the reason.
-2. The user's edits win: keep what `changedSinceYourLastCall` shows.
+2. The user's edits win: keep what `changedSinceYourLastCall` shows, re-read brief Keep/Avoid, fix any brief or notes fact the edit made wrong (`craft-checkpoint`).
 3. Read before you edit: `get_project_state` first; take ids from results.
 4. One part, one pattern.
 5. `mix.clippedSamples` 0 and true peak ≤ −1 dBTP on the master.
@@ -88,9 +88,11 @@ Guides cannot cover everything. When a sound, a genre or a technique has no guid
 | Task | Guides |
 |---|---|
 | "make it better", improve the user's sketch, audit | `craft-fix-sketch`, `craft-mix-diagnosis` |
+| a note on a part or a time: "hit harder", "too loud at 0:40", "harsh", "empty" | `craft-feedback`, `craft-section-contrast` |
 | remix into another genre | `craft-remix`, `genre-<x>` |
 | "like artist X", a reference track, a remake, a 1:1 copy to learn from | `craft-artist-core`, `craft-reference-analysis` (mode incl. study copy, part map, timbre targets), `genre-<x>`, `role-vocal-substitute` if the voice is core |
 | find references, songs like this | `craft-reference-finder`, `craft-reference-analysis` |
+| what next, where are we, continue this track, "I'm back" | `craft-stage-detect`, `craft-checkpoint` |
 | teach, explain, a lesson | `craft-teach` |
 | genre fusion, two genres in one track | `craft-genre-fusion`, `genre-<x>` |
 | beat only | `stage-groove-harmony`, `craft-drum-programming`, `genre-<x>` |

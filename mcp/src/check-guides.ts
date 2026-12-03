@@ -5,6 +5,8 @@ import { ALIASES } from './guides.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const MAX_GUIDE = 8192;
+const MAX_SKILL = 16384;
+const WARN_SKILL = 12288;
 const ID = /\b(?:stage|role|genre|tool|craft)-[a-z0-9]+(?:-[a-z0-9]+)*\b/g;
 const PRIVATE = /mini-daw|reports\/|PLAN\.md|C:\\Users|\/Users\/|Acer|IShmelS|MELODUO_BRIEF|docs\/archive|docs\/superpowers|[\u0400-\u04FF]/;
 
@@ -28,7 +30,16 @@ for (const [id, text] of guides) {
   if (Buffer.byteLength(text) > MAX_GUIDE) errors.push(`guides/${id}.md: ${Buffer.byteLength(text)} bytes, split it (max ${MAX_GUIDE})`);
   if (!/\n## Related\n+`/.test(text)) errors.push(`guides/${id}.md: no Related section`);
 }
-for (const [id, text] of skills) check(`skills/${id}/SKILL.md`, id, text);
+for (const [id, text] of skills) {
+  const file = `skills/${id}/SKILL.md`;
+  check(file, id, text);
+  const size = Buffer.byteLength(text);
+  if (size > MAX_SKILL) errors.push(`${file}: ${size} bytes, move detail into a guide (max ${MAX_SKILL})`);
+  else if (size > WARN_SKILL) console.error(`warning: ${file} is ${size} bytes (warn over ${WARN_SKILL}, max ${MAX_SKILL})`);
+  if (!/^description: .*\bUse (?:when|from)\b/m.test(text)) errors.push(`${file}: description needs a "Use when ..." (or "Use from ...") trigger sentence`);
+  // The router only routes; every other skill must end with a report or self-check section.
+  if (id !== 'meloduo' && !/^#+ .*(?:report|check yourself)/im.test(text)) errors.push(`${file}: no heading with "Report", "Before the report" or "Check yourself"; add the closing section`);
+}
 for (const [alias, id] of Object.entries(ALIASES)) if (!guides.has(id)) errors.push(`mcp/src/guides.ts: alias "${alias}" points to missing guide ${id}`);
 for (const f of ['README.md', 'AGENTS.md', 'mcp/README.md']) {
   const bad = PRIVATE.exec(read(root + f));

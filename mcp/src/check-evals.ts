@@ -49,6 +49,10 @@ for (const it of items) {
     else errors.push(`${it.id}: ${g} is in no task row or Genres line matching ${JSON.stringify(it.cues)} (request: ${it.request})`);
   }
 }
+type Scenario = { id: string; setup: string; request: string; expect: string[] };
+const scenarios: Scenario[] = JSON.parse(read('evals/scenarios.json'));
+if (new Set(scenarios.map((s) => s.id)).size !== scenarios.length) errors.push('duplicate ids in evals/scenarios.json');
+for (const s of scenarios) if (!s.id || !s.setup || !s.request?.trim() || !s.expect?.length || s.expect.some((e) => !e.trim())) errors.push(`${s.id}: scenario needs id, setup, request and non-empty expect`);
 console.error(`STATIC routing proxy (text matching, not an LLM run): ${items.length} requests, ${total} expected guides, ${covered} reachable from a row or genre line matching a cue`);
 if (errors.length) {
   console.error(`coverage gaps and errors (${errors.length}):\n${errors.join('\n')}`);

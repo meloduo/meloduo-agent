@@ -13,6 +13,8 @@ description: Stage 7 of a track: vary repeated sections and design a transition 
 
 Check yourself: does the second drop differ from the first? Can you feel every section boundary?
 
+**Verify by tool:** render each transition window (last 2 bars before and first bar after): the change shows in `loudnessBySection` or in the stem `lu` and bands. Re-run `check_melody` on a changed melodic part.
+
 ## Related
 
 `craft-pattern-variation`, `craft-transitions`, `craft-groove-swing`, `role-riser-impact`
