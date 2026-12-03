@@ -73,9 +73,10 @@ Sound design is a separate skill, `meloduo-sound-design`. Call it at stages 3, 5
 
 1. You can say in one sentence how the track differs from the default track (close-to-the-record mode: how close it is to the reference, and what the studio could not match).
 2. The hook was picked from several candidates (close mode: candidates only for a new topline and for the sounds, not for the form and the parts).
-3. The drop or chorus sounds full, and the sections differ.
-4. The transitions have FX movement (a sketch: one transition is enough).
-5. The **always** rules hold.
-6. You loaded all ten stage guides (a sketch: those of the short path). List them in the report; name any you skipped and why.
+3. The drop or chorus sounds full, and the sections differ: the chorus or drop is at least about 1 LU over the section before, or you made the stronger move and say why it stays close.
+4. The hook carrier and the bass or 808 went through variants (2–3 candidates by stems or `compare_sounds`), and the drum kit was compared with one other kit; anything left as a preset is named in the first lines of the report with the reason.
+5. The transitions have FX movement (a sketch: one transition is enough).
+6. The **always** rules hold.
+7. You loaded all ten stage guides (a sketch: those of the short path). List them in the report; name any you skipped and why.
 
 Then write `notes` with `set_project_info` and report to the user: `craft-delivery-report`.

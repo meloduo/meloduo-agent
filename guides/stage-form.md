@@ -51,7 +51,7 @@ The strongest transition goes on the biggest boundary. A long stretch with no ch
 
 A genre without a guide, or a short request ("sketch a track"): intro, verse, chorus or drop, breakdown, last drop, outro in 8-bar sections, about 64 bars. Length: seconds = bars × 240 / BPM in 4/4 (in another signature, bars × stepsPerBar × 15 / BPM).
 
-**Verify by tool:** render the full song with stems once; `loudnessBySection` shows the contrast (breakdown 2+ LU under the drop), no "Flat sections" warning, every marker where you set it.
+**Verify by tool:** render the full song with stems once; `loudnessBySection` shows the contrast (breakdown 2+ LU under the drop), no "Flat sections" warning, every marker where you set it. A chorus or drop less than about 1 LU over the section before is flat: in Inspiration, make the stronger move yourself (thin or drop out the bar before, add a part at the hit: `craft-feedback`) and render again; leave it to the user's ears only when the numbers already show the contrast.
 
 ## Related
 
