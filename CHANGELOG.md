@@ -2,6 +2,14 @@
 
 Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list comes from the open Meloduo tab, so new studio features need no bridge update; their guides do.
 
+## 0.3.3 (2026-12-03)
+
+- Two new skills: `meloduo-game-music` (a cue sheet, a main theme, adaptive layers, seamless loops, stingers, export for game engines) and `meloduo-game-sfx` (sound effects: the synth for UI, retro, sci-fi and magic, the user's recordings in the sampler for realistic sounds; one sound heard before the rest).
+- The router picks a mode (help, produce, teach, find references, copy a track to learn, fuse genres, game), reads the user's level, researches what no guide covers, and checks that the engine has a style's signature instruments before it commits to the style.
+- Guides for teaching, finding references, study copies, genre fusion, game loops, adaptive layers, game themes and delivery, SFX roles, chiptune and horror ambient.
+- Guides for the new OTT and Highlight plugins, `new_project`, the Flamenco kit and the güiro, `check_melody` in compound meters with `accents`, strum lines with several chords per bar, and loop seams measured as the game plays them.
+- The bridge follows a session's pinned tab to the project that `new_project` opens. Server instructions mention Redo turn and `new_project`.
+
 ## 0.3.2 (2026-11-30)
 
 - The bridge waits up to 5 s for the tab of a pinned project after a reload. The tab-closed error says the call may or may not have applied.

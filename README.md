@@ -3,7 +3,7 @@
 Connect any AI agent to Meloduo, a browser DAW. The agent edits the project open in your tab; you see every edit, and one button undoes the agent's whole turn.
 
 - `mcp/`: the MCP bridge. Works with any MCP client. Tested with Claude Code and Cline; setup for Cursor, VS Code and Codex is in `mcp/README.md`.
-- `skills/`: four agent skills in the `SKILL.md` format: `meloduo` (where to start, routes a request), `meloduo-produce` (an idea to a mastered track in ten stages), `meloduo-sound-design` (design the sounds instead of trusting presets) and `meloduo-mix` (mix and master).
+- `skills/`: six agent skills in the `SKILL.md` format: `meloduo` (where to start, routes a request), `meloduo-produce` (an idea to a mastered track in ten stages), `meloduo-sound-design` (design the sounds instead of trusting presets), `meloduo-mix` (mix and master), `meloduo-game-music` (themes, adaptive layers and seamless loops for games) and `meloduo-game-sfx` (game sound effects: synth for stylised sounds, your recordings for realistic ones).
 - `guides/`: more than 100 short producer guides the skills load one topic at a time: stages, sound roles, genres, studio tools and craft.
 
 ## Getting started
@@ -49,7 +49,7 @@ Other clients take the same command as a stdio server (untested): setup for Curs
 
 ## Skills
 
-Clone or download the repository and copy the four folders in `skills/` into your client's skills folder. The skills load guides with the bridge tool `get_guide`; without it they read `../../guides/<id>.md` or fetch the guide from GitHub. A client without skills can load `skills/meloduo/SKILL.md` as instructions.
+Clone or download the repository and copy the six folders in `skills/` into your client's skills folder. The skills load guides with the bridge tool `get_guide`; without it they read `../../guides/<id>.md` or fetch the guide from GitHub. A client without skills can load `skills/meloduo/SKILL.md` as instructions.
 
 ## Develop the bridge
 
