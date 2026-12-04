@@ -81,7 +81,7 @@ Role guides: role-rhythm-guitar, role-lead-guitar, role-bass-guitar, role-kick, 
 ## Levels
 
 Proposal, against the stem sum (`lu`); set the drums first, then the rest around them.
-- Drum group (kick, snare, hats, cymbals summed by power) about −5…−7 LU; the snare the loudest drum, at or over the kick.
+- Drum group (`mix.drumsLu`: kick, snare, hats, cymbals summed by power) about −5…−7 LU; the snare the loudest drum, at or over the kick.
 - Each rhythm guitar −6…−9, the pair within 1 LU; a synth hook −4…−6 (the instrumental lead range of stage-balance).
 - The top comes from cymbals: crash or ride eighths and open hats at −14…−18 LU, not from a master shelf.
 - Transitions: a crash with the kick, a stop bar, a tom fill, guitar feedback (role-riser-impact). No Impact boom.
@@ -90,7 +90,7 @@ Proposal, against the stem sum (`lu`); set the drums first, then the rest around
 
 1. Fast straight eighths with a punk beat or a driving backbeat.
 2. Two distorted rhythm guitars, wide, playing the same power chords.
-3. A chorus hook that lifts: crash, open chords, a lead line on the melody. One line at a time: a lead guitar and a synth lead in one register cover each other; let them answer each other, double in octaves as one line, or give the second one rests.
+3. A chorus hook that lifts: crash, open chords, a lead line on the melody. One line at a time: a lead guitar and a synth lead in one register cover each other; let them answer each other or give the second one rests. A lead guitar the listener should hear gets bars of its own (an intro riff, fills between hook phrases, a bridge or last-chorus solo); when it doubles the synth, the guitar leads and the synth sits 4–6 dB under or an octave up. A synth louder than its guitar double hides the guitar. A clean guitar line under distorted guitars is lost in a dense mix: give it a thinner bed (palm-mutes sparse or on one side, the double out), play it an octave up, or give it some crunch; check its `heardPct` in that section.
 4. Picked bass locked to the kick and the guitar roots.
 
 ## Beginner mistakes

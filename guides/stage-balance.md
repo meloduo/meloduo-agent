@@ -18,7 +18,7 @@ Fix the rhythm and the tone before you move levels by LU: a level set on a part 
 | 1. Gain staging | craft-gain-staging-balance | mix `peakDb`, faders | master 0 dB, channels 0 dB or below, mix peak −6…−3 dBFS; for a loud genre PLR (mix `peakDb` − `mix.stemSumLufs`) 9–11 dB (proposal) |
 | 2. Bass rhythm | craft-gain-staging-balance | 808 or bass note starts on kick steps (`get_notation`), `duck` `maxDb` | fewer than half of the kicks have a bass note start (proposal); `duck` 2–4 dB, above 4 pumps |
 | 3. Tone and masking | craft-mix-diagnosis | mix and stem `spectrum`, `bands`, `clash` | slope inside the range; guitars and keys high-passed and with presence; no `clash`, no `masked` |
-| 4. Static balance | craft-gain-staging-balance | stem `lu` (its loudness against the stem sum, before the master chain) | band genres: the drum group first (sum the drum stems by power; genre guide, Levels); lead −3…−5 LU for a vocal, −4…−6 for an instrumental lead; others in their LU range |
+| 4. Static balance | craft-gain-staging-balance | stem `lu` (its loudness against the stem sum, before the master chain) | band genres: the drum group first (`mix.drumsLu`, the drum stems summed by power; genre guide, Levels); lead −3…−5 LU for a vocal, −4…−6 for an instrumental lead; others in their LU range |
 | 5. Compression, stereo | tool-compressor, craft-stereo-width | `dynamics`, `stereo` | comp average under 8 dB; correlation above +0.3 |
 | 6. Space | craft-space-depth | `space` `wetLu`, `dry` | main atmosphere −23…−17 LU, unless the genre is dry |
 
@@ -34,7 +34,7 @@ Silence a deliberate genre exception with `skipWarnings` and name it in `why`.
 
 **Always** render after the last level change and report those numbers, never levels "by calculation".
 
-**Verify by tool:** render with stems after the last level change: each role's `lu` in its range, the lead in −3…−5 (vocal) or −4…−6 (instrumental), no silent or unheard channel, no `leadQuiet`, every hook or lead line at `heardPct` 40 or more (under 25 is `masked`).
+**Verify by tool:** render with stems after the last level change: each role's `lu` in its range, the lead in −3…−5 (vocal) or −4…−6 (instrumental), no silent or unheard channel, no `leadQuiet`, every hook or lead line at `heardPct` 40 or more (under 25 is `masked`), measured in a section where that line plays: a lead that enters only in the last chorus is rendered there. A full song without stems does not count; render each section type that has a line (about 8 bars) with stems instead.
 
 **Render budget:** while working render a section loop with stems (about 11–22 s). Render the full song with stems (about 65 s) only at the form, balance and master stages. Without stems it takes about 2 s.
 
