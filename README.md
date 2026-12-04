@@ -49,7 +49,7 @@ Other clients take the same command as a stdio server (untested): setup for Curs
 
 ## Skills
 
-Clone or download the repository and copy the six folders in `skills/` into your client's skills folder. The skills load guides with the bridge tool `get_guide`; without it they read `../../guides/<id>.md` or fetch the guide from GitHub. A client without skills can load `skills/meloduo/SKILL.md` as instructions.
+Clone or download the repository and copy the four folders in `skills/` into your client's skills folder. The skills load guides with the bridge tool `get_guide`; without it they read `../../guides/<id>.md` or fetch the guide from GitHub. A client without skills can load `skills/meloduo/SKILL.md` as instructions.
 
 ## Claude Code plugin
 
@@ -65,7 +65,7 @@ In a terminal: `claude plugin marketplace add meloduo/meloduo-agent`, then `clau
 - `/meloduo:track <idea>` starts or continues a track (runs the `meloduo` skill).
 - `/meloduo:next` shows where the track stands and the one next step. It edits nothing until you agree.
 - `/meloduo:review [roles]` runs the reviewers for the current stage, merges their notes, and applies only the ones you choose.
-- The reviewers are `producer-review`, `arranger-review`, `mix-review` and `master-review`. They are read-only and measure with `render_preview`. They run on Opus, a different model from the one that made the track, so they do not grade their own work.
+- The reviewers are `producer-review`, `arranger-review`, `mix-review` and `master-review`. They are read-only and measure with `render_preview`. Each starts in a fresh context with only the project and the track card, not the conversation that made the track. They run on Opus: if you made the track on Opus too, set `model` in `agents/*.md` to another model for a second opinion.
 
 The skills and guides work in any MCP client without the plugin.
 

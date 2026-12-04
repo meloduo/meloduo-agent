@@ -23,7 +23,7 @@ Run these four steps on every user message, not once per session: a request to m
 | two or more genres in one track: "trap with flamenco", "X meets Y", "fusion", "mix of genres" | fusion | `craft-genre-fusion`, both `genre-<x>` guides, then `meloduo-produce` |
 | sound flat, thin, generic, preset; risers, impacts; a sound inside a track | sound | `meloduo-sound-design` |
 | mix or master: muddy, harsh, quiet, loud, wet, narrow, Spotify, club, "clean mix", "bass level", "raise the level" | mix | `meloduo-mix` |
-| music or sound for a game: game level, menu music, boss, combat, adaptive, stinger, loop for a game; sound effect, SFX, UI sound, footsteps, coin, laser, ambience | game | music: `meloduo-produce` with the game rows of the task map; a sound effect: `meloduo-sound-design` with the SFX rows |
+| music or sound for a game: game level, menu music, boss, combat, adaptive, stinger, loop for a game; sound effect, SFX, UI sound, footsteps, coin, laser, ambience | game | music: `meloduo-produce` with the game rows of the task map; a sound effect: `meloduo-sound-design` (its sound-effect row) |
 
 Modes combine: "teach me while you make it" is produce plus teach; "a trap and flamenco track like Rosalía" is produce plus fusion plus find. Mix words inside a produce request ("clean mix", "for Spotify") load `meloduo-mix` at stages 9 and 10. Sound-design words ("sound design", "no presets") make every sound go through `meloduo-sound-design`.
 

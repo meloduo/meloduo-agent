@@ -28,6 +28,7 @@ Load the role guide and its tool guide with the bridge tool `get_guide` (without
 | chorus, flanger, phaser on a bass, guitar, pad or bus | `tool-modulation-fx` | `role-bass-guitar`, `role-pad` |
 | OTT-style squash or density on a synth, pad or drum loop | `tool-ott` | `role-pad`, `role-lead` |
 | a one-knob polish on a finished sound or beat | `tool-highlight` | `tool-ott` |
+| a sound effect: UI, retro, whoosh, impact, magic, sci-fi, creature, ambience | `role-ui-sfx`, `role-retro-sfx`, `role-impact-whoosh`, `role-magic-scifi-sfx`, `role-creature-sfx`, `role-ambience-bed`; a numbered family: `craft-sfx-variations-naming`. Realistic sounds (foley, vehicles, footsteps) come from the user's recordings in the sampler, not the synth | `tool-sampler` |
 | something Meloduo lacks (tape, bitcrusher) | `craft-engine-limits` | — |
 | a sound not in this table, or a named timbre ("the Reese of Noisia", "a Juno pad", a sound from a film or game) | no guide: research it (Method, step 1) | the closest `tool-` guide |
 

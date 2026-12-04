@@ -82,7 +82,7 @@ Role guides: role-rhythm-guitar, role-lead-guitar, role-bass-guitar, role-kick, 
 
 Proposal, against the stem sum (`lu`); set the drums first, then the rest around them.
 - Drum group (kick, snare, hats, cymbals summed by power) about −5…−7 LU; the snare the loudest drum, at or over the kick.
-- Each rhythm guitar −6…−9, the pair within 1 LU; a synth hook −5…−7.
+- Each rhythm guitar −6…−9, the pair within 1 LU; a synth hook −4…−6 (the instrumental lead range of stage-balance).
 - The top comes from cymbals: crash or ride eighths and open hats at −14…−18 LU, not from a master shelf.
 - Transitions: a crash with the kick, a stop bar, a tom fill, guitar feedback (role-riser-impact). No Impact boom.
 

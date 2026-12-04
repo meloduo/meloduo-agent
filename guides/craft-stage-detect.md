@@ -20,7 +20,7 @@ Precedence: project signals win over `notes`. Notes give intent and open questio
 | 5 | Full drop | the densest section has all roles (drums, bass, harmony, lead, extras) |
 | 6 | Form | markers cover the form; clips span the full length; render has no "holds several parts" or "Flat sections" |
 | 7 | Variations and transitions | repeated sections use different patterns; fills and risers sit at boundaries |
-| 8 | FX and movement | buses, sends and automation exist |
+| 8 | FX and movement | buses, sends and automation exist, or the card says the genre is dry |
 | 9 | Balance | `mix.clippedSamples` 0, no `clash`, lead level in range |
 | 10 | Master | master limiter present, true peak ≤ −1 dBTP, loudness near target |
 

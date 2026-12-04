@@ -18,7 +18,7 @@ Briefly, in the user's language. First lines, before anything else: the defaults
 
 Before the report, write `notes` as a short Checkpoint (`craft-checkpoint`): the lines `Stage:`, `Next step:`, `Open questions:`, `Mode:`, then at most 5 latest decisions; no id lists; at most about 1200 characters.
 
-Last line of the report, always: nobody has listened to it yet, for example "Nobody has listened to this yet: the numbers are mine, the ears are yours." Write it in the user's language.
+Last line of the report, when the user has not listened in this session: nobody has listened to it yet, for example "Nobody has listened to this yet: the numbers are mine, the ears are yours." Write it in the user's language.
 
 ## Related
 

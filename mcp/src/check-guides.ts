@@ -8,7 +8,8 @@ const MAX_GUIDE = 8192;
 const MAX_SKILL = 16384;
 const WARN_SKILL = 12288;
 const ID = /\b(?:stage|role|genre|tool|craft)-[a-z0-9]+(?:-[a-z0-9]+)*\b/g;
-const PRIVATE = /mini-daw|reports\/|PLAN\.md|C:\\Users|\/Users\/|Acer|IShmelS|MELODUO_BRIEF|docs\/archive|docs\/superpowers|[\u0400-\u04FF]/;
+const LEAK = /mini-daw|reports\/|PLAN\.md|C:\\Users|\/Users\/|Acer|IShmelS|MELODUO_BRIEF|docs\/archive|docs\/superpowers/;
+const PRIVATE = new RegExp(LEAK.source + '|[\\u0400-\\u04FF]');
 
 const errors: string[] = [];
 const guides = new Map<string, string>();
@@ -41,6 +42,12 @@ for (const [id, text] of skills) {
   if (id !== 'meloduo' && !/^#+ .*(?:report|check yourself)/im.test(text)) errors.push(`${file}: no heading with "Report", "Before the report" or "Check yourself"; add the closing section`);
 }
 for (const [alias, id] of Object.entries(ALIASES)) if (!guides.has(id)) errors.push(`mcp/src/guides.ts: alias "${alias}" points to missing guide ${id}`);
+// Plugin files and evals are public too; evals may hold non-English requests, so only leaks count there.
+const inDir = (d: string, ext: string) => readdirSync(root + d).filter((f) => f.endsWith(ext)).map((f) => `${d}/${f}`);
+for (const f of ['CHANGELOG.md', ...inDir('agents', '.md'), ...inDir('commands', '.md'), ...inDir('.claude-plugin', '.json'), ...inDir('evals', '.json'), ...inDir('evals', '.md')]) {
+  const bad = (f.startsWith('evals/') ? LEAK : PRIVATE).exec(read(root + f));
+  if (bad) errors.push(`${f}: private or non-English text "${bad[0]}"`);
+}
 for (const f of ['README.md', 'AGENTS.md', 'mcp/README.md']) {
   const bad = PRIVATE.exec(read(root + f));
   if (bad) errors.push(`${f}: private or non-English text "${bad[0]}"`);

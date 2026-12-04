@@ -29,7 +29,6 @@ A loop, a sketch or a request of about 16–32 bars (or "a quick beat") takes th
 
 - Load: `stage-brief` (brief and track card in one message; `stage-track-card` only if the card is unclear), `stage-groove-harmony`, `stage-hook`, `stage-full-drop` (it is merged with balance), `stage-balance`, `stage-master`, and the genre guide.
 - Skip, or load only on need: `stage-form`, `stage-variations-transitions`, `stage-fx-movement`. A sketch has one or two sections: a one-line layer table and one transition (a riser or a fill) are enough. Load `stage-form` if the user asks for a structure, and `stage-fx-movement` if the genre signature is the point (a pump, a sweep).
-- The hook carrier still gets a quick comparison (2–3 presets or `compare_sounds`), not the first preset (`stage-hook`).
 - Merge stages 5 and 9 into one pass: full section first, then levels from `render_preview`.
 - The "Before the report" check about loading all ten guides does not apply. List the guides you loaded and say it was a sketch.
 - If the user then asks to extend the sketch into a song, load the skipped stage guides and continue with the full path.
@@ -57,7 +56,7 @@ Practice, not a hard rule: one clip per phrase, so the playlist shows the form (
 
 | # | Stage | Guide | Only there | When needed | Done when |
 |---|---|---|---|---|---|
-| 1 | Brief | `stage-brief` | the questions with ready answers, the way of work; asking for the user's audio | `craft-artist-core` and `craft-reference-analysis` if an artist or a track is named: look the reference up first | genre, reference, the way of work, the purpose (role-vocal-substitute), hook carrier and length are known |
+| 1 | Brief | `stage-brief` | the questions with ready answers, the way of work; the user's audio if they mention it | `craft-artist-core` and `craft-reference-analysis` if an artist or a track is named: look the reference up first | genre, reference, the way of work, the purpose (role-vocal-substitute), hook carrier and length are known |
 | 2 | Track card | `stage-track-card` | the hook carrier choice, sound character, defining timbre | `craft-avoid-typical`, `craft-harmony-voicing` | the card is shown and stored with `set_project_info` |
 | 3 | Groove and harmony | `stage-groove-harmony` | one pattern and track per drum role; bass and kick rhythm | `craft-groove-swing`, `craft-drum-programming`, `role-808` or `role-sub-bass` | 8 bars groove without a melody, no `clash` |
 | 4 | Hook | `stage-hook` | six questions for comparing hook candidates (drive, one peak, one surprise) | `craft-melody-motif`, `tool-check-melody`, `craft-candidates` | one hook picked from 3–4 candidates |
@@ -68,14 +67,14 @@ Practice, not a hard rule: one clip per phrase, so the playlist shows the form (
 | 9 | Balance | `stage-balance` | gain staging, bass rhythm, tonal slope and masking, then LU against the stem sum with the lead as anchor, level through the chain | `craft-gain-staging-balance`, `craft-mix-diagnosis` | `mix.clippedSamples` 0, no `clash`; band genres: the drum group first (genre guide), then the lead in its LU range (vocal −3…−5, instrumental lead −4…−6); slope in range |
 | 10 | Master and delivery | `stage-master` | −14 LUFS by default, the delivery check | `tool-master-loudness`, `craft-loudness-lufs`, `tool-highlight` (optional finisher before the limiter) | true peak ≤ −1 dBTP, loudness target or the reason why not |
 
-Sound design is a separate skill, `meloduo-sound-design`. Call it at stages 3, 5 and 8 for the hook carrier, the signature sound, the bass or 808, the guitars and the transitions. The hook carrier always goes through it: compare two or three candidates by their stems, never take the first preset.
+Sound design is a separate skill, `meloduo-sound-design`. Call it at stages 3, 5 and 8 for the hook carrier, the signature sound, the bass or 808, the guitars and the transitions. The hook carrier always goes through it.
 
 ## Before the report
 
 1. You can say in one sentence how the track differs from the default track (close-to-the-record mode: how close it is to the reference, and what the studio could not match).
 2. The hook was picked from several candidates (close mode: candidates only for a new topline and for the sounds, not for the form and the parts).
 3. The drop or chorus sounds full, and the sections differ: the chorus or drop is at least about 1 LU over the section before, and every section of 8 bars or more has a foreground line unless the purpose leaves room for a vocal.
-4. The hook carrier and the bass or 808 went through variants (2–3 candidates by stems or `compare_sounds`), and the drum kit was compared with one other kit. The hook carrier, the rhythm guitars and the kit are not untouched presets; other parts left as presets are named in the first lines of the report.
+4. The hook carrier and the bass or 808 went through variants (2–3 candidates by stems or `compare_sounds`), also on the short path: never the first preset. The kit and the rhythm guitars were compared with one alternative when the card names them as a defining timbre (band genres). Parts left as untouched presets are named in the first lines of the report.
 5. The transitions have FX movement (a sketch: one transition is enough).
 6. The **always** rules hold.
 7. You loaded all ten stage guides (a sketch: those of the short path). List them in the report; name any you skipped and why.

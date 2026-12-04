@@ -4,7 +4,7 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 
 ## Unreleased
 
-- A Claude Code plugin with roles: `/meloduo:track`, `/meloduo:next`, `/meloduo:review` and four read-only reviewer subagents (producer, arranger, mix, master) that run on a different model from the one that made the track. Install from this repository as a plugin marketplace.
+- A Claude Code plugin with roles: `/meloduo:track`, `/meloduo:next`, `/meloduo:review` and four read-only reviewer subagents (producer, arranger, mix, master) that review in a fresh context, on Opus by default (set another model when the track was made on Opus). Install from this repository as a plugin marketplace.
 - Continuing a track: the project `notes` hold a short Checkpoint (stage, next step, open questions, latest decisions, no id lists; `craft-checkpoint`), the stage is read from the project itself (`craft-stage-detect`), and the router answers "what next".
 - User notes become checked actions (`craft-feedback`): a time is turned into a bar, the words are tested against render numbers (level, tone, velocity, contrast), and the change is proven by a re-render; a change under about 1 LU is called small.
 - Every stage guide ends with how to verify it by a tool, and the balance stage has a render budget.
@@ -14,7 +14,7 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 - Masking: `render_preview` gives each lead or hook line a `heardPct` and warns `masked` with who covers it and where; the balance stage, the pop-punk genre and the lead guitar guides use it, and a pop-punk chorus plays one line at a time.
 - Impact boom is no longer the default hit on a drop in rock and pop-punk; when used, it plays the root and is checked by `shape`.
 - The brief asks the purpose (a beat for sale or a vocal added later, a beat for yourself, music without a voice) and offers Inspiration with one listen after 8 bars of the chorus. Music without a voice, the default when nobody answers, has a foreground line in every section.
-- Band genres set the drum group first (pop-punk and rock Levels: snare the loudest drum, cymbals for the top); a doubled guitar is one part with one high-pass; a lead is picked in the mix, not by its solo mids; the hook carrier, guitars and kit cannot stay untouched presets; a named reference keeps its tempo and key; an optional reference audio file can be measured; an independent review is offered at the end and runs on the user's yes.
+- Band genres set the drum group first (pop-punk and rock Levels: snare the loudest drum, cymbals for the top); a doubled guitar is one part with one high-pass; a lead is picked in the mix, not by its solo mids; the hook carrier never stays the first preset, and in band genres the kit and guitars are compared with one alternative; a named reference keeps its tempo and key; an optional reference audio file can be measured; an independent review is offered at the end and runs on the user's yes.
 - Checks: skill size, trigger sentence and closing section in `check-guides`; a live regression set in `evals/scenarios.json`.
 - The skills `meloduo-game-music` and `meloduo-game-sfx` are removed for now; game requests go to `meloduo-produce` or `meloduo-sound-design`, and the game guides stay.
 

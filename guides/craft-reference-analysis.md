@@ -11,8 +11,8 @@ The user names a track or an artist as the model, or imports a reference file. T
 
 ## Three modes
 
-The user's words decide the mode. "Copy it", "1:1", "note for note", "remake it to learn" (in any language) → study copy. Otherwise the way of work decides (meloduo-produce, "Two ways to work"):
-- **In the style of** (Inspiration): a new song. Keep the core; change at least two of melody, chords, rhythm and sound so the result is new.
+The user's words decide the mode. "Copy it", "1:1", "note for note", "remake it to learn" (in any language) → study copy. Otherwise the way of work decides (meloduo-produce, "Ways to work"):
+- **In the style of** (Inspiration, or Inspiration with one listen): a new song. Keep the core; change at least two of melody, chords, rhythm and sound so the result is new.
 - **Close to the record** (Step by step: the user checks each stage by ear): keep the form, the chord progression, the bass figure, the drum pattern, the part map and the timbres. A chord progression and a groove are free to use. The vocal melody, the lyrics and a recognisable instrumental riff or hook are melodies too and not yours to copy note for note: keep their rhythm, register and role, write new pitches, or leave the topline to the user (they play it in or import a vocal), and say so. A sound-alike is for the user's own use; releasing a cover needs a cover licence.
 - **Study copy** (the user wants to learn by rebuilding the record): copy everything you can find, the melody, riffs and hooks too, note for note, and build it fully. See "Study copy" below.
 
