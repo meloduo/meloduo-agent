@@ -14,7 +14,7 @@ const VERSION: string = (() => {
 
 // All ten stage guides fit one call (about 28 KB).
 const MAX_TOPICS = 10;
-const MAX_BYTES = 32_000;
+const MAX_BYTES = 48_000; // the ten stage guides (about 34 KB) in one call, well under the MCP client output limit
 // Words agents use for a topic that is not the start of a guide id.
 export const ALIASES: Record<string, string> = {
   'gated-reverb': 'tool-reverb', 'gated-snare': 'role-snare-clap', sidechain: 'tool-sidechain-duck', ducking: 'tool-sidechain-duck',
@@ -73,7 +73,7 @@ export function getGuide(args: unknown): { result?: unknown; error?: string } {
   if (a.detail !== undefined && a.detail !== 'full' && a.detail !== 'summary') return { error: 'detail is "full" or "summary".' };
   const guides: object[] = [];
   const missing: { id: string; suggest: string[] }[] = [];
-  const truncated: string[] = [];
+  const later: string[] = [];
   let used = 0;
   for (const topic of new Set(a.topics as string[])) {
     const id = resolve(topic, all);
@@ -95,15 +95,15 @@ export function getGuide(args: unknown): { result?: unknown; error?: string } {
     } else if (a.detail === 'summary') {
       text = [g.description, 'Sections: ' + sections(g).filter((s) => s.startsWith('## ')).map((s) => s.slice(3).split('\n')[0]).join(', ')].join('\n\n');
     }
-    if (used + bytes(text) > MAX_BYTES) {
-      const cut = Buffer.from(text).subarray(0, Math.max(0, MAX_BYTES - used)).toString('utf8');
-      text = cut.slice(0, Math.max(0, cut.lastIndexOf('\n')));
-      truncated.push(id);
+    // A guide that does not fit is left whole for the next call: half a guide reads as the whole one.
+    if (guides.length && used + bytes(text) > MAX_BYTES) {
+      later.push(id);
+      continue;
     }
     used += bytes(text);
     guides.push({ id, ...(id !== topic ? { asked: topic } : {}), title, text, bytes: bytes(text), related: related(g) });
   }
-  return { result: { libraryVersion: VERSION, guides, ...(missing.length ? { missing } : {}), ...(truncated.length ? { truncated } : {}) } };
+  return { result: { libraryVersion: VERSION, guides, ...(missing.length ? { missing } : {}), ...(later.length ? { later, next: `Not loaded, over ${MAX_BYTES} bytes: call get_guide again with topics ${JSON.stringify(later)}.` } : {}) } };
 }
 
 export const GUIDE_TOOL = {

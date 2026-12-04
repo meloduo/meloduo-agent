@@ -76,7 +76,10 @@ const check = await json(client, 'get_guide', { topics: ['tool-reverb'], section
 assert.match(check.guides[0].text, /^## Recipes/);
 assert.equal((await client.callTool({ name: 'get_guide', arguments: { topics: 'abcdefghijk'.split('') } })).isError, true);
 const stages = await json(client, 'get_guide', { topics: index.stages.match(/stage-[a-z-]+/g) });
-assert.deepEqual([stages.guides.length, stages.truncated], [10, undefined], 'the ten stage guides fit one call');
+assert.deepEqual([stages.guides.length, stages.later], [10, undefined], 'the ten stage guides fit one call');
+const big = index.guides.map((g: { id: string; bytes: number }) => g).sort((x: { bytes: number }, y: { bytes: number }) => y.bytes - x.bytes).slice(0, 10).map((g: { id: string }) => g.id);
+const full = await json(client, 'get_guide', { topics: big });
+assert.equal(full.guides.length + full.later.length, 10, 'guides over the byte cap come back whole in the next call, not cut');
 
 const a: Fake = { bpm: 120 };
 const projA = { id: 'pa', name: 'Song A' };

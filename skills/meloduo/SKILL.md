@@ -29,7 +29,7 @@ Modes combine: "teach me while you make it" is produce plus teach; "a trap and f
 
 ### 2. Task
 
-The task map below gives the guides. At most 4 "When needed" guides per step. The mode guides (`craft-teach`, `craft-reference-finder`, `craft-reference-analysis`, `craft-genre-fusion`, `craft-artist-core`) load once per track, when their mode first shows up, and do not count toward the 4.
+The task map below gives the guides. At most 4 "When needed" guides per step. The role and tool guide of each sound that `meloduo-sound-design` designs do not count toward the 4: load them per sound, or only their recipe (`section`). The mode guides (`craft-teach`, `craft-reference-finder`, `craft-reference-analysis`, `craft-genre-fusion`, `craft-artist-core`) load once per track, when their mode first shows up, and do not count toward the 4.
 
 ### 3. Level
 
