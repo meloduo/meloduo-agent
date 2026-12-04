@@ -53,7 +53,7 @@ If the user has a reference audio file (optional, one is enough): import it (Fil
 | Master limiter, `maxDb` | under 8 dB (proposal) with a low `meanDb`; aim for about 6 dB of peak reduction over all master stages | 8 or more: lower `gain`, or cut the crest of the part with the highest peak (details in tool-master-loudness) |
 | Pre-master PLR (mix `peakDb` − `mix.stemSumLufs`, master limiter `gain` 0) | about 9–11 dB for a loud genre (proposal) | above 13: the limiter must pull more than 6 dB (craft-gain-staging-balance, point 5) |
 | PLR (`truePeakDb` − `lufs`, final master) | 7 dB or more | under 7 |
-| Lead `lu` | −3…−5 vocal, −4…−6 instrumental lead | under −6 (`leadQuiet`; it takes the loudest tonal part as the lead, so check the hook's `lu` yourself) |
+| Lead `lu` | −3…−5 vocal, −4…−6 instrumental lead | under −6 (`leadQuiet`; it takes the loudest melody line as the lead (the loudest tonal part when no line plays)) |
 | Line `heardPct` (a lead, hook or riff: notes mostly start alone) | 40 % or more; compare it between renders | under 25 (`masked`, a guess to recheck by ear): cut the cover at `maskedAtHz`, duck it, move an octave or rest one line |
 | Mix slope, mean 100–160 Hz to mean 3150–5000 Hz | about −10 dB (−6…−14, proposal) | below −15 dark, above −5 harsh (craft-mix-diagnosis) |
 | Channel limiter, `maxDb` | 2–4 dB | above 6: raise `ceiling` |

@@ -22,7 +22,7 @@ Fix the rhythm and the tone before you move levels by LU: a level set on a part 
 | 5. Compression, stereo | tool-compressor, craft-stereo-width | `dynamics`, `stereo` | comp average under 8 dB; correlation above +0.3 |
 | 6. Space | craft-space-depth | `space` `wetLu`, `dry` | main atmosphere −23…−17 LU, unless the genre is dry |
 
-After a tone, compression or space change, read `lu` again: an EQ cut lowers the part's level. `leadQuiet` takes the loudest tonal part as the lead, so a loud rhythm part can hide a buried hook: check the hook's `lu` yourself, and its `heardPct`: a line can sit at a good `lu` and still be covered by guitars or a second lead.
+After a tone, compression or space change, read `lu` again: an EQ cut lowers the part's level. `leadQuiet` takes the loudest melody line as the lead (the loudest tonal part when no line plays), so a quiet hook among several lines can hide: check each line's `lu`, and its `heardPct`: a line can sit at a good `lu` and still be covered by guitars or a second lead.
 
 ## Starting levels
 
