@@ -43,6 +43,8 @@ Synthesize a transition from what you have. Use 2–3 different techniques per t
 
 FX presets (Riser, Downlifter, Noise sweep, Impact boom) are the fallback. If you take a preset, change its pitch, length and space so it is not the same as in the last track.
 
+Impact boom slides down in pitch for about 0.6 s and sounds like a low, dirty "pff" in a dense mix. In rock and pop-punk prefer a crash with the kick, a stop bar or a Room hit. If you use it: play the key's root, check `shape` pitch lands on it, keep it short, and say in the report that it is a preset nobody has listened to.
+
 FX for every genre: FX Riser, Downlifter, Noise sweep, Impact boom.
 
 ## Related

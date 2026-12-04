@@ -22,7 +22,7 @@ This is what a model picks by default. Any item is fine when the genre or the re
 
 1. For each axis take 4–5 rows that fit the genre and the reference.
 2. Give each a "how typical" score (they sum to 1). Rows from the list above get the highest scores.
-3. On some axes, deliberately move away from the most typical row. If you have a shell, `date +%s` modulo the number of rows gives an honest pick from the tail. Reference and genre come first: do not leave them for variety.
+3. On some axes, deliberately move away from the most typical row. With a named artist or track, the reference sets tempo, key, mode, form and the hook carrier: do not move away on those axes.
 4. Untypical does not mean foreign to the genre. House in 4/4 stays house. Untypical is an F# tonic instead of A, dorian instead of minor, 121 BPM instead of 124.
 
 Axes: tempo, mode and tonic, progression, form (stage-form), hook carrier, hook timbre, sound character, space.

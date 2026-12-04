@@ -55,7 +55,7 @@ Sources: De Man et al., ISMIR 2014 and Ward et al., 2017 (stem offsets in releas
 
 Genre proposals (check on a reference): trap and drill may put the 808 at −6…−8. Reggaeton and Latin pop keep the 808 at −8…−10 and the kick at −9…−12, under the lead. Lead −3…−5 for a vocal, −4…−6 for an instrumental lead.
 
-`render_preview` warns with `leadQuiet` when the lead is under −6, the kick above −7 or a bass above −5. It takes the loudest tonal part as the lead, so a loud rhythm part can hide a buried hook: check the hook's `lu` yourself.
+`render_preview` warns with `leadQuiet` when the lead is under −6, the kick above −7 or a bass above −5. It takes the loudest tonal part as the lead, so a loud rhythm part can hide a buried hook: check the hook's `lu` yourself. Level is not audibility: a line stem gets `heardPct`, and `masked` names who covers it and where.
 
 Equal loudness is only the start. A part inside the range can still sound too big: the cause is then its spectrum or its rhythm, not its fader. After a tone change, read `lu` again: a cut lowers it.
 

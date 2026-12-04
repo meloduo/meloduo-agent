@@ -5,7 +5,7 @@ description: Lead or melody guitar and clean picked parts: lead tone, octave mel
 
 # Lead guitar
 
-Lead guitar: Lead with more `gain` than the rhythm, even more mids, a 1/4 or 1/8D echo on a send. For a lead amp use Lead US or drive in Overdrive mode before the amp (tool-guitar-rig).
+Lead guitar: Lead with more `gain` than the rhythm, even more mids, a 1/4 or 1/8D echo on a send. Over a guitar wall it needs its own range: cut the rhythm guitars 2–4 dB where the lead's presence sits (1.5–3 kHz), and no synth lead in the same register at the same time. Check `heardPct` in `render_preview`. For a lead amp use Lead US or drive in Overdrive mode before the amp (tool-guitar-rig).
 
 ## Meloduo recipe
 

@@ -11,6 +11,10 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 - The track card has Keep and Avoid lines and marks where each line came from; a vague request gets two or three pitches; the report gives up to three listening places with bars and ends by saying nobody has listened yet.
 - The produce skill loads the delivery report, candidates, avoid-typical and reference guides when they apply, and compares the hook sound even on the short path.
 - Fixes: trap preset names, the kick and 808 advice in `genre-trap`, a slide on the last note of a pattern.
+- Masking: `render_preview` gives each lead or hook line a `heardPct` and warns `masked` with who covers it and where; the balance stage, the pop-punk genre and the lead guitar guides use it, and a pop-punk chorus plays one line at a time.
+- Impact boom is no longer the default hit on a drop in rock and pop-punk; when used, it plays the root and is checked by `shape`.
+- The brief asks the purpose (a beat for sale or a vocal added later, a beat for yourself, music without a voice) and offers Inspiration with one listen after 8 bars of the chorus. Music without a voice, the default when nobody answers, has a foreground line in every section.
+- Band genres set the drum group first (pop-punk and rock Levels: snare the loudest drum, cymbals for the top); a doubled guitar is one part with one high-pass; a lead is picked in the mix, not by its solo mids; the hook carrier, guitars and kit cannot stay untouched presets; a named reference keeps its tempo and key; an optional reference audio file can be measured; an independent review is offered at the end and runs on the user's yes.
 - Checks: skill size, trigger sentence and closing section in `check-guides`; a live regression set in `evals/scenarios.json`.
 
 ## 0.3.3 (2026-12-03)

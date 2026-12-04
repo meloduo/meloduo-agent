@@ -46,7 +46,7 @@ Roles beyond drums, bass, chords and hook:
 | countermelody | an answer to the hook | the second hook candidate (craft-call-response) |
 | percussion ×2+ | groove beyond kick and hats | shaker, tambourine, conga, rim, clave, cowbell |
 | fills | phrase boundaries | a separate tom or snare pattern |
-| FX | transitions | FX Riser, Downlifter, Impact boom, Noise sweep |
+| FX | transitions | by genre (role-riser-impact); EDM: FX Riser, Downlifter, Noise sweep |
 | hook double | weight in the last drop | `copy_notes` +12 to another channel |
 | swells | a rise inside a section | Brass swell, Slow strings, a shorter Riser |
 

@@ -21,7 +21,7 @@ The "build → drop" stack:
 2. A riser across the whole build (FX Riser, one note over 4–8 bars).
 3. The low end below 100 Hz removed: Low cut on the music bus (lanes below).
 4. A gap: the last beat, half a bar or a bar empty, or a reverse rise into the beat.
-5. A hit or crash on beat one of the drop (FX Impact boom).
+5. A hit or crash on beat one of the drop: a crash and kick first; an impact only where the genre uses one (EDM, trailer, dubstep), not by default in rock and pop-punk (`role-riser-impact`).
 
 The gap before a big change is 1, 2 or 4 bars at large boundaries and one beat at small ones. Do not put the same transition on every boundary.
 

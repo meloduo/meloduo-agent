@@ -34,6 +34,10 @@ What the numbers do not show: the attack character, movement over time, "beauty"
 
 `change` compares only with the last render of the same target and bar range; a render of another range has nothing to compare with. The `Loud` warning, without `targetLufs`, fires only above −9 LUFS: check −13 yourself (the final `lufs` row below).
 
+## Reference
+
+If the user has a reference audio file (optional, one is enough): import it (File > Import audio), `place_audio` it on its own track after the song's end, and render that bar range with `spectrum: true`. Its row gives LUFS, crest, bands, the spectrum and the section curve to compare with yours; it cannot give its drum or lead `lu`.
+
 ## `render_preview` thresholds
 
 | What | Target | Act when |
@@ -50,6 +54,7 @@ What the numbers do not show: the attack character, movement over time, "beauty"
 | Pre-master PLR (mix `peakDb` − `mix.stemSumLufs`, master limiter `gain` 0) | about 9–11 dB for a loud genre (proposal) | above 13: the limiter must pull more than 6 dB (craft-gain-staging-balance, point 5) |
 | PLR (`truePeakDb` − `lufs`, final master) | 7 dB or more | under 7 |
 | Lead `lu` | −3…−5 vocal, −4…−6 instrumental lead | under −6 (`leadQuiet`; it takes the loudest tonal part as the lead, so check the hook's `lu` yourself) |
+| Line `heardPct` (a lead, hook or riff: notes mostly start alone) | 40 % or more; compare it between renders | under 25 (`masked`, a guess to recheck by ear): cut the cover at `maskedAtHz`, duck it, move an octave or rest one line |
 | Mix slope, mean 100–160 Hz to mean 3150–5000 Hz | about −10 dB (−6…−14, proposal) | below −15 dark, above −5 harsh (craft-mix-diagnosis) |
 | Channel limiter, `maxDb` | 2–4 dB | above 6: raise `ceiling` |
 | Compressor, average reduction | 2–6 dB | from 8 dB |
@@ -58,7 +63,7 @@ What the numbers do not show: the attack character, movement over time, "beauty"
 | `lowSidePct` | 0–5 % | from 10 % |
 | `loudnessBySection` | rising toward the drops, breakdown 2+ LU quieter than the drop before it | flat ("Flat sections") |
 
-`unused` (skippable): channels that play no notes in any placed pattern and have no audio clips, for example a Clap left by `add_kit`. Delete them with `delete_channel`, or write notes for them. `clash` is one warning for all pairs; `clashes` keeps one row per pair.
+`unused` (skippable): channels that play no notes in any placed pattern and have no audio clips, for example a Clap left by `add_kit`. Delete them with `delete_channel`, or write notes for them. `clash` is one warning for all pairs; `clashes` keeps one row per pair. `clash` looks only below 500 Hz; masking higher up is `masked`: a line stem gets `heardPct` (its energy share, 315–6300 Hz, in third-octave cells where it is at most 3 dB under all other stems together, either side), and under 25 also `maskedAtHz` and `maskedBy`. A fader up also raises `heardPct`, so read it with the part's `lu`: room is a better `heardPct` at the same `lu`.
 
 The numbers catch breakage, not music. The user's ears decide whether the track is good.
 
