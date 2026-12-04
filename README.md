@@ -3,7 +3,7 @@
 Connect any AI agent to Meloduo, a browser DAW. The agent edits the project open in your tab; you see every edit, and one button undoes the agent's whole turn.
 
 - `mcp/`: the MCP bridge. Works with any MCP client. Tested with Claude Code and Cline; setup for Cursor, VS Code and Codex is in `mcp/README.md`.
-- `skills/`: six agent skills in the `SKILL.md` format: `meloduo` (where to start, routes a request), `meloduo-produce` (an idea to a mastered track in ten stages), `meloduo-sound-design` (design the sounds instead of trusting presets), `meloduo-mix` (mix and master), `meloduo-game-music` (themes, adaptive layers and seamless loops for games) and `meloduo-game-sfx` (game sound effects: synth for stylised sounds, your recordings for realistic ones).
+- `skills/`: four agent skills in the `SKILL.md` format: `meloduo` (where to start, routes a request), `meloduo-produce` (an idea to a mastered track in ten stages), `meloduo-sound-design` (design the sounds instead of trusting presets) and `meloduo-mix` (mix and master).
 - `guides/`: more than 100 short producer guides the skills load one topic at a time: stages, sound roles, genres, studio tools and craft.
 
 ## Getting started

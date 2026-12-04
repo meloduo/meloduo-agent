@@ -16,6 +16,7 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 - The brief asks the purpose (a beat for sale or a vocal added later, a beat for yourself, music without a voice) and offers Inspiration with one listen after 8 bars of the chorus. Music without a voice, the default when nobody answers, has a foreground line in every section.
 - Band genres set the drum group first (pop-punk and rock Levels: snare the loudest drum, cymbals for the top); a doubled guitar is one part with one high-pass; a lead is picked in the mix, not by its solo mids; the hook carrier, guitars and kit cannot stay untouched presets; a named reference keeps its tempo and key; an optional reference audio file can be measured; an independent review is offered at the end and runs on the user's yes.
 - Checks: skill size, trigger sentence and closing section in `check-guides`; a live regression set in `evals/scenarios.json`.
+- The skills `meloduo-game-music` and `meloduo-game-sfx` are removed for now; game requests go to `meloduo-produce` or `meloduo-sound-design`, and the game guides stay.
 
 ## 0.3.3 (2026-12-03)
 
