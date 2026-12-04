@@ -72,7 +72,7 @@ Role guides: role-rhythm-guitar, role-lead-guitar, role-bass-guitar, role-kick, 
 
 ## Mix
 
-- The guitars are as loud as the drums: each rhythm guitar about −1…+1 LU against the kick, the snare the loudest drum (against the stem sum, proposal: drum group −5…−7 LU). Guitars 3 LU under the kick sound like a demo of a pop track.
+- The guitars are as loud as the drums: each rhythm guitar about −1…+1 LU against the kick, the snare the loudest drum (against the stem sum, proposal: drum group `mix.drumsLu` −5…−7 LU). Guitars 3 LU under the kick sound like a demo of a pop track.
 - Guitar tops: a High shelf on the guitar bus rather than more amp `gain`; more gain blurs the chords.
 
 ## Reference core
