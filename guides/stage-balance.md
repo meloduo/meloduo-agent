@@ -30,13 +30,15 @@ Presets do not arrive balanced: guitars and plucks can land 6–10 LU under the 
 
 Raise a quiet part in its own chain (instrument Level or `gain`, comp makeup), as in craft-gain-staging-balance; the fader stays at 0 dB or below. When there is no room, lower the others with `allTrimDb`. The master loudness comes back at the master stage, and it depends on the crest set here: a peaky stem costs limiter gain later (craft-gain-staging-balance, point 5).
 
+A part with two roles, a lead in the verse and a bed in the chorus, gets its level per section: a `volume` lane (`set_automation`) or a copy on its own channel (`add_channel` `copyOf`), not velocity edits.
+
 Silence a deliberate genre exception with `skipWarnings` and name it in `why`.
 
 **Always** render after the last level change and report those numbers, never levels "by calculation".
 
 **Verify by tool:** render with stems after the last level change: each role's `lu` in its range, the lead in −3…−5 (vocal) or −4…−6 (instrumental), no silent or unheard channel, no `leadQuiet`, every hook or lead line at `heardPct` 40 or more (under 25 is `masked`), measured in a section where that line plays: a lead that enters only in the last chorus is rendered there. A full song without stems does not count; render each section type that has a line (about 8 bars) with stems instead.
 
-**Render budget:** while working render a section loop with stems (about 11–22 s). Render the full song with stems (about 65 s) only at the form, balance and master stages. Without stems it takes about 2 s.
+**Render budget:** while working render a section loop with stems (about 11–22 s). Render the full song with stems only at the form, balance and master stages. A full song without stems takes about 30 s for 1:40 of music.
 
 ## Related
 

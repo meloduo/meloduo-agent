@@ -18,6 +18,7 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 - Checks: skill size, trigger sentence and closing section in `check-guides`; a live regression set in `evals/scenarios.json`.
 - Lines are measured where they play: the balance check renders stems in every section type that has a lead or hook line, and reports the drum group by `mix.drumsLu`; in pop-punk a lead guitar gets bars of its own or leads its synth double, and a clean guitar line gets a thinner bed.
 - `get_guide` never cuts a guide: what does not fit in 48 KB comes back in `later` for the next call. `compare_sounds` compares plugin variants of a channel (`effects`, such as an amp or cabinet). A line is judged buried only by the bars it plays, and Flat sections only for the whole song. The router no longer counts the guides of each designed sound toward its 4, and the drum guide takes preset names from `get_drum` per voice.
+- A guitar channel automates `mute` (palm mute by section), and `add_notes` takes up to 64 patterns. The produce skill fixes or skips every `leadQuiet` and `masked` warning instead of asking the user, loads the sound design skill for the hook carrier, and writes the notes after the last edit; a part with two roles gets its level per section.
 - The skills `meloduo-game-music` and `meloduo-game-sfx` are removed for now; game requests go to `meloduo-produce` or `meloduo-sound-design`, and the game guides stay.
 
 ## 0.3.3 (2026-12-03)

@@ -21,7 +21,7 @@ The song tempo map is the lane `owner` `master`, `param` `tempo`, in BPM (20–4
 
 ## Workaround: drums, guitar and the sampler
 
-Drum, guitar and sampler parameters cannot be automated, but the plugins on their channels can.
+Drum and sampler parameters cannot be automated, but the plugins on their channels can. A guitar channel automates `mute` (palm mute), read at each note start.
 - Snare roll that brightens in a build: an `eq` on the snare channel, a Low cut band from 100 to 400 Hz and a High shelf gain from 0 to +4 dB over the build.
 - Kick thinned before a drop: a Low cut lane 30 → 150 Hz over the last 2 bars, reset on beat one of the drop.
 - Space by section: Hall `ducking`, drum-bus comp `drive`, Echo `tone` (tool-reverb, tool-compressor, tool-delay).
