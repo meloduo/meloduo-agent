@@ -2,7 +2,7 @@
 
 Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list comes from the open Meloduo tab, so new studio features need no bridge update; their guides do.
 
-## Unreleased
+## 0.4.0 (2026-12-05)
 
 - A Claude Code plugin with roles: `/meloduo:track`, `/meloduo:next`, `/meloduo:review` and four read-only reviewer subagents (producer, arranger, mix, master) that review in a fresh context, on Opus by default (set another model when the track was made on Opus). Install from this repository as a plugin marketplace.
 - Continuing a track: the project `notes` hold a short Checkpoint (stage, next step, open questions, latest decisions, no id lists; `craft-checkpoint`), the stage is read from the project itself (`craft-stage-detect`), and the router answers "what next".
