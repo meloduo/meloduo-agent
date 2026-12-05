@@ -18,7 +18,7 @@ Load the role guide and its tool guide with the bridge tool `get_guide` (without
 | Sound | Role guide | Tool guide |
 |---|---|---|
 | 808 | `role-808` | `tool-808` |
-| sub, synth bass, reese | `role-sub-bass`, `role-mid-bass` | `tool-synth`, `tool-wavetable` |
+| sub, synth bass, reese, acid 303 | `role-sub-bass`, `role-mid-bass` | `tool-synth`, `tool-wavetable`, `tool-synth-modulation` |
 | bass guitar, guitars | `role-bass-guitar`, `role-rhythm-guitar`, `role-lead-guitar` | `tool-guitar`, `tool-guitar-rig`, `tool-saturation-amp-width` |
 | lead, hook | `role-lead` | `tool-synth` |
 | pad, keys, pluck, arp, stab | `role-pad`, `role-keys`, `role-pluck-arp`, `role-stab-chords` | `tool-synth-modulation`, `tool-arp` |

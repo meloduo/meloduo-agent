@@ -46,7 +46,7 @@ Use it for ambient, drone, ambient electronica and calm background music: slow, 
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
 | Ambient | pad, drone | Pad/Ambient Ambient drone, Shimmer pad; Pad Cinematic pad, Glass pad, Breathing pad, Dark pad | free slow LFOs |
-| | texture | Texture Evolving texture, Shimmer texture, Metallic texture, Vinyl air; FX Wind | — |
+| | texture | Texture Evolving texture, Shimmer texture, Metallic texture, Vinyl air; FX Noise bed | — |
 | | melody | Bell Glass bell, Crystal bell, Gamelan, Tubular bell; Lead/Ambient Glass lead; Keys Vibraphone | long reverb |
 
 Role guides: role-pad, role-sub-bass (a soft, quiet sub), role-keys.
@@ -78,7 +78,7 @@ Role guides: role-pad, role-sub-bass (a soft, quiet sub), role-keys.
 ## Engine limits for this genre
 
 - No granular or tape processing: use slow `pos` movement on wavetables, `warp`, and a light pitch LFO for wow.
-- No field recordings unless the user imports them; Texture presets and FX Wind stand in.
+- No field recordings unless the user imports them; Texture presets and FX Noise bed stand in.
 - No reverse: a long synth attack and a rising volume lane (craft-engine-limits).
 
 ## Related

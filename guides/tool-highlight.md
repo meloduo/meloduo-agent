@@ -27,7 +27,7 @@ Measured on a trap beat, level-matched, `amount` 50 / 100:
 - Master: 4–12 kHz +2.2 / +4.0 dB.
 - Vocal: 2–5 kHz +4.1 / +7.8 dB.
 
-Presets: Default, Beat, Vocal, Master.
+Presets: Default, Beat, Vocal, Master, Master subtle (amount 15, when Master is too much).
 
 ## How to use it
 

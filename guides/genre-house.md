@@ -9,7 +9,7 @@ Genre numbers are orientation; the reference wins. Swing values: craft-groove-sw
 
 ## When
 
-Four-on-the-floor dance music: deep house (warm 7th chords, a soft legato bass) and tech house (a rhythmic, groovy bass, few chords).
+Four-on-the-floor dance music: deep house (warm 7th chords, a soft legato bass), tech house (a rhythmic, groovy bass, few chords) and acid house (a 303 line as the hook, 122–130 BPM, one chord or none: role-mid-bass, "Acid 303").
 
 ## Tempo and drums
 
@@ -56,9 +56,10 @@ Four-on-the-floor dance music: deep house (warm 7th chords, a soft legato bass) 
 
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
-| House | bass | Bass/House Organ bass, Deep house bass, Garage bass; Pluck bass | Position macro, Snap |
-| | stab, keys | Organ/House House organ, Combo organ; Keys Electric piano, Wurly; Brass stab; Pluck/House House pluck | chord stack: osc B/C at +7/+10 |
+| House | bass | Bass/House Organ bass, Deep house bass, Garage bass, Tech house bass, Slap house bass, FM donk; Pluck bass | Position macro, Snap |
+| | stab, keys | Organ/House House organ; Organ Combo organ; Keys Electric piano, Wurly; Keys/Techno Dub chord; Brass Brass stab; Pluck/House House pluck | chord stack: osc B/C at +7/+10 |
 | | pad, voice | Pad Choir pad, Vowel pad, Breathing pad | vowel position |
+| | acid line | Bass/Acid Diode acid, Square acid, Acid, Mellow acid | resonance, envAmt, accents (role-mid-bass) |
 | | drums | House or 909 kit; conga, shaker, rim, clave, cowbell | kick `decay`, snare from Classic |
 
 ## Roles

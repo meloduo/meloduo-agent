@@ -10,7 +10,7 @@ description: Finish the session: the report to the user, export steps, notes for
 Briefly, in the user's language. First lines, before anything else: the defaults you took while the user was away, every sound you left as a preset, and in a study copy any part you did not copy note for note.
 1. What you made: genre, tempo, key, form in bars and minutes.
 2. The card in one line: main choices, signature sound, memorable detail.
-3. Numbers from the final render: LUFS, true peak, limiter reduction, remaining warnings and why.
+3. Numbers from the final render: LUFS, true peak, limiter reduction, remaining warnings and why. A warning silenced with `skipWarnings` is a remaining warning: name it and its reason. So is a warning of an earlier render that no later edit fixed. Write "no warnings" only when nothing was skipped.
 4. What to listen to first: up to 3 places where you decided by numbers, each with bar numbers and the time at the current tempo.
 5. The user does the export: File > Export (Ctrl+Shift+E), WAV 24-bit, with tail, Level "As mixed". Stems: Files: Stems (ZIP); notes: MIDI.
 6. What you could not do because of the limits.

@@ -31,7 +31,7 @@ The 2A03 has 5 channels. Write for 4 and keep the rule: one voice per channel, o
 
 - Pulse lead: `warp` Off, `wave` Square (or the PWM table), amp env: attack 0, decay 100–300 ms, sustain 60–80 %, release 30–80 ms. A touch of vibrato (a pitch LFO at 5–6 Hz, small) after a long note.
 - Duty by role (`pw`): 50 % (0.5) for a fat lead; 25 % for a thin, nasal line; 12.5 % for a piercing one. Change duty per section for colour.
-- Triangle bass: sine-like, quiet in the highs; its notes play as written, with a gate-style short release.
+- Triangle bass: preset Bass/Chiptune Triangle bass. Sine-like, quiet in the highs; its notes play as written, with a gate-style short release. Chord from one channel: Arp/Chiptune Fast chip arp (1/32 Up).
 - 8-bit crunch: `warp` Quantize, `warpAmt` 0.6–0.9 on the triangle gives its stepped shape (`tool-wavetable`). Drive off.
 - Noise hat: 20–40 ms. Noise snare: 80–120 ms, cutoff mid. Noise kick: a pitch drop on the noise, 60–100 ms. A bright noise band replaces a snare.
 - Check a stem alone: little `lowMid`, `crest` low (a chip has no dynamics), `activePct` high.

@@ -7,6 +7,8 @@ description: Sidechain and ducking: the duck plugin, compressor pumping, dynamic
 
 Ducking the bass from the kick: `add_effect` type duck on the bass, the kick channel as `source`; `depth` 2–4 dB to separate, 6–10 to pump; `attack` 0–5 ms for a bass with an attack, 5–10 ms for an 808 and sines (faster cuts the start of the note and it clicks); `release` 60000 / BPM / 4 … / 2 ms.
 
+Presets `808 under kick` (depth 5) and `House pump 1/8` (depth 8, audible pump).
+
 Narrow low-end ducking: an `eq` on the bass with a dynamic band keyed from the kick, `bands: [{type:"Low shelf", freq:90, dynamic:true, sidechain:"external", range:-4}]` and the kick channel as `source`. Keep the kick EQ at Zero latency and without Spectral: the key is taken after its chain without alignment. `render_preview` counts such a band (range −2 dB or deeper in the conflicting band) as a duck and does not report `clash`.
 
 ## Depth by genre

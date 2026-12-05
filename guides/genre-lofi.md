@@ -58,7 +58,7 @@ The lo-fi tempo and drum row is an estimate, not from sources. Preset candidates
 
 | Role | Candidates | Key numbers | Guide |
 |---|---|---|---|
-| keys | Keys/Lo-fi Lo-fi keys, Electric piano; guitar Nylon | the loudest melodic part, warm | role-keys |
+| keys | Keys/Lo-fi Lo-fi keys; Keys Electric piano; Keys/R&B Neo soul keys; guitar Nylon bossa, Lo-fi guitar, Jazz box | the loudest melodic part, warm | role-keys |
 | bass | Bass Clean sub; guitar Muted bass | quiet, muted, no hyped sub | role-sub-bass |
 | melody | Lead/Lo-fi Lo-fi sine lead; Pluck Kalimba | sparse, behind the beat | role-lead |
 | pad | Pad Lo-fi pad | soft, under the keys | role-pad |

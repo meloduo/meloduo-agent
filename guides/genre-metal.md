@@ -49,8 +49,8 @@ The metal tempo and drum row is an estimate, not from sources.
 
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
-| Metal, nu-metal | guitars | Palm-mute chug, Crunch rhythm with high gain; Lead for squeals | amp `gain` 30–34, `mid` down or flat, 4x12 cabinet; `mute` 0.3–0.5 (the preset 0.75 is dull); tuning: the wall below |
-| | bass | guitar Pick bass with amp Bass grit, in unison with the riff | high attack |
+| Metal, nu-metal | guitars | Palm-mute chug, Crunch rhythm with high gain; Lead for squeals | amp `gain` 30–34, `mid` down or flat, 4x12 cabinet; `mute` 0.3–0.5 (the presets use 0.5); Djent for a modern chug; tuning: the wall below |
+| | bass | guitar Metal bass (rig), in unison with the riff | high attack |
 | | drums | Acoustic Rock kit or Metal voices | kick with strong `click`, a dense snare, parallel bus distortion |
 
 Role guides: role-rhythm-guitar, role-lead-guitar, role-bass-guitar, role-kick.
@@ -59,7 +59,7 @@ Role guides: role-rhythm-guitar, role-lead-guitar, role-bass-guitar, role-kick.
 
 In metal and heavy rock a tight wall matters more than anything else:
 - **Tuning.** Low tuning (Drop C, Drop B) is the core of the genre. The Electric range starts at note 40 (E2) and plays nothing lower. Workaround: `set_main_pitch` down for the whole project, and write the notes higher by the same interval; tell the user that the project key and the sounding key differ. `set_main_pitch` moves the synth, guitar and 808 but not drums or the sampler: a sampled part then sounds at the written pitch.
-- **Chug.** `mute` 0.3–0.5: the preset's 0.75 sounds dull and quiet. The chug locks with the kick in rhythm as well as in notes.
+- **Chug.** `mute` 0.3–0.5; Palm-mute chug and Metal use 0.5. The chug locks with the kick in rhythm as well as in notes.
 - **Tightness.** amp `gain` 30–34, Low cut on the guitars at 80–120 Hz (leave the low end to the bass and kick), do not push `mid`: in metal it is often flat or slightly down, with a brighter top.
 - **Wall.** 2–4 rhythm guitars: one pair of doubles wide (±0.8–1), a second pair closer to the centre with another cabinet or `pickPos`. All play the same riff note for note.
 - **Drums.** A kick with a strong `click` so the double pedal reads; a dense snare; parallel distortion on the drum bus.

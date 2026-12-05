@@ -55,7 +55,7 @@ Different loop lengths per layer (for example 7, 9 and 11 bars of the same drone
 |---|---|---|
 | Drone | Pad Dark pad, Cinematic pad; Texture Dark drone, Evolving texture | slow LFO on cutoff, detune 10–25 ct |
 | Cluster | Strings Slow strings, String pad | long attack, `unison` high, low cutoff |
-| Texture | Texture Metallic texture; FX Wind | band-pass, slow `pos` |
+| Texture | Texture Metallic texture; FX Noise bed | band-pass, slow `pos` |
 | Event | Bell Tubular bell, Glass bell | a long reverb, a slow attack |
 
 Role guides: `role-pad`, `role-texture`, `role-riser-impact`.
@@ -84,7 +84,7 @@ Role guides: `role-pad`, `role-texture`, `role-riser-impact`.
 ## Engine limits for this genre
 
 - No granular or tape processing, no reverse in the synth: use a long attack and a rising volume lane. An imported audio clip can be reversed (`reverse` in `place_audio` and `edit_clips`, `tool-sampler`; `craft-engine-limits`).
-- No field recordings unless the user imports them; Texture presets and FX Wind stand in.
+- No field recordings unless the user imports them; Texture presets and FX Noise bed stand in.
 
 ## Related
 

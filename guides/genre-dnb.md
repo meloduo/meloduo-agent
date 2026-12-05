@@ -51,7 +51,7 @@ Use it for drum and bass, liquid, neuro and jump-up: a fast two-step break over 
 
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
-| DnB | sub, bass | Bass/DnB Reese bass, Sub reese, Neuro bass, Hoover | Detune macro, slow LFO |
+| DnB | sub, bass | Bass/DnB Reese bass, Sub reese, Neuro bass; Lead/Rave Hoover | Detune macro, slow LFO |
 | | liquid | Pad Warm pad; Strings Slow strings; Keys Electric piano; Lead/DnB Liquid lead | — |
 | | drums | DnB kit (Roller, Shuffle, Tight) | ghosts |
 

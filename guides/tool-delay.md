@@ -24,6 +24,7 @@ A throw on the end of a hook phrase is a cheap, audible move for a chorus or dro
 
 - An Echo bus with `tone` 3–5 kHz keeps the repeats darker than the hook, so they do not fight it.
 - Feedback 0.15–0.35 for a groove echo; more for throws and dub.
+- Presets for the buses (`mix` 1): `Echo 1/8D ping-pong (bus)`, `Echo 1/4 (bus)`, `Throw 1/2 (bus)`. On a channel: `Sixteenth groove`, `Triplet bounce`. `Guitar dotted eighth` is a 1/8D, same as `Dotted eighth`.
 - In a build, a `tone` lane from about 2 to 6 kHz opens the echo toward the drop.
 
 ## Related

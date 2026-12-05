@@ -21,7 +21,7 @@ Presets live in folders (Bass, Lead, Pad, Pluck, Keys, Bell, Brass, Strings, Org
 
 - `mode`: Poly (chords; `poly` is how many notes at once), Mono, Legato. Chords in Mono and Legato sound as one note: the tools warn.
 - `glide` works in Mono and Legato. In Mono every note glides, even after a rest, which sounds like meowing. In Legato only a note that overlaps the next by at least a step glides. Use Legato for a melody. Mono with glide only when the genre wants it (G-funk, acid).
-- A filter envelope `envAmt` above 0.5 quacks on short notes. For a hook in eighths and sixteenths use 0.2–0.4.
+- A filter envelope `envAmt` above 0.5 quacks on short notes. For a hook in eighths and sixteenths use 0.2–0.4; an acid 303 wants the quack (role-mid-bass).
 - Do not put a pitch envelope (env2 → pitch), a formant filter, vowels or Screech on a melody without a genre reason (dubstep, riddim).
 - `oscPhase` Reset starts the oscillators at phase 0 on every note, so a detuned lead meows even without an envelope. Free gives each note its own phase. Leads, pads, strings and organs already use Free. For a lead from an old project set `"oscPhase":"Free"` and `detune` no higher than 4.
 - `voicesStolen` in `render_preview`: raise `poly` or shorten the release.

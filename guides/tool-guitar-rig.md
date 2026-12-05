@@ -28,7 +28,7 @@ description: The guitar chain: gate, drive, amp models and cabinets, genre amp p
 
 - `mode`: Boost (clean gain, tone tilt), Overdrive (lows stay tight), Dist (rock, punk, grunge), Fuzz (Muff type: scooped mid, shoegaze).
 - Params: `drive`, `tone`, `level`, `mix`. Loudness holds while `drive` moves; `level` is the volume knob.
-- Presets: Clean boost, Blues push, Tighten, Grit, Wall fuzz.
+- Presets: Clean boost, Blues push, Tighten, Grit, Wall fuzz, Solo boost (boost before the amp for a solo), Bass fuzz blend (fuzz on bass, `mix` 0.5 keeps the low end).
 - Orientation: Overdrive before the amp, `drive` 0–3, `level` +6 tightens palm mutes; `drive` 8–15 is a blues push. Fuzz with `mix` 0.5 keeps the pick attack.
 
 ## Amp
@@ -49,8 +49,8 @@ description: The guitar chain: gate, drive, amp models and cabinets, genre amp p
 
 | Rig | Chain (preset names) |
 |---|---|
-| Post-punk bass | voice Post-punk bass, comp Bass leveler, amp Clean US (cab 8x10), chorus Post-punk bass; no drive, delay or reverb |
-| Post-punk chorus | comp Smooth lead, amp Glass clean, chorus Post-punk clean guitar, delay Guitar eighth, reverb Plate / Vocal plate |
+| Post-punk bass | voice Post-punk bass, comp Bass leveler, amp Bass clean 8x10, chorus Post-punk bass; no drive, delay or reverb |
+| Post-punk chorus | comp Smooth lead, amp Glass clean, chorus Post-punk clean guitar, delay Guitar dotted eighth, reverb Plate / Vocal plate |
 | Cure jangle | comp Smooth lead, amp Jangle, flanger Subtle comb, delay Quarter echo, reverb Classic / Hall |
 | Shoegaze wall | drive Wall fuzz, amp Edge, chorus Shoegaze wash, delay Quarter echo, reverb Classic / Cathedral |
 | Blues | drive Blues push, amp Blues edge, delay Slapback, reverb Room / Wood room |
@@ -61,10 +61,23 @@ description: The guitar chain: gate, drive, amp models and cabinets, genre amp p
 | Grunge | drive Grit, amp Grunge, reverb Classic / Small room |
 | Metal | gate Tight, drive Tighten, amp Modern metal |
 | Ambient | comp Smooth lead, amp Glass clean, chorus Subtle widen, delay Dub, reverb Hall / Big pad |
+| Surf | amp Glass clean, delay Slapback, reverb Classic / Plate |
+| Chicken pickin | comp Funk squeeze, amp Glass clean, delay Slapback |
+| Jazz box | amp Glass clean, reverb Room / Wood room |
+| Reggae skank | amp Funk glass, reverb Classic / Small room |
+| Electric 12 | voice 12-string, comp Smooth lead, amp Jangle, reverb Classic / Plate |
+| Stadium delay | comp Smooth lead, amp Chime edge, delay Dotted eighth, reverb Classic / Hall |
+| Neo-soul | comp Smooth lead, amp Glass clean, chorus Subtle widen, reverb Room / Wood room |
+| Lo-fi guitar | amp Lo-fi box, chorus Vibrato, reverb Classic / Small room |
+| Solo lead | drive Blues push, amp Stack crunch, delay Dotted eighth, reverb Classic / Plate |
+| Pop-punk | gate Soft, drive Tighten, amp Punk, reverb Classic / Small room |
+| Stoner fuzz | drive Wall fuzz, amp Grunge, reverb Classic / Small room |
+| Djent | gate Tight, drive Tighten, amp Modern metal |
+| Rock bass, Metal bass | voice Bass, comp Bass leveler, amp Bass grit |
 
 Every rig sets an amp `out` that levels the whole rig (about +2…+12 dB): it is level makeup after the drive. `render_preview` warns about the peak of a chain with an amp only when the channel peak after the fader or the mix peak is at −1 dB or above, so a rig with a fine mix gets no `chainPeak` warning. If it does warn, keep the amp `out`: lower the channel fader (`set_channel` `volumeDb`), or end the chain with `add_effect` `limit`. If a `hint` lists `add_effect` calls, keep their params. A through-zero flanger delays the dry sound 5 ms; the mix compensates it.
 
-A guitar preset that is not a rig sets only the voice (no amp, chain or reverb send): `Jangle 12` is one, and the result carries a `hint` that names the rig Cure jangle for its chain. A rig is a start: render, then adjust `gain`, `mid` and the cab by the stem.
+A guitar preset that is not a rig sets only the voice (no amp, chain or reverb send): `Jangle 12` is one, and the result carries a `hint` that names the rigs Electric 12 and Cure jangle for its chain. A rig is a start: render, then adjust `gain`, `mid` and the cab by the stem.
 
 ## Related
 

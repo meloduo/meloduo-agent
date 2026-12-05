@@ -20,7 +20,7 @@ The track works, but it feels sterile, empty between notes, or static over a lon
 
 ## Meloduo recipe
 
-1. `add_channel` synth with a Texture or FX preset: Texture Evolving texture, Dark drone, Shimmer texture, Bit crush texture, Vinyl air, Metallic texture; Pad/Ambient Ambient drone; FX Wind, Noise sweep, Sci-fi bleeps.
+1. `add_channel` synth with a Texture or FX preset: Texture Evolving texture, Dark drone, Shimmer texture, Bit crush texture, Vinyl air, Metallic texture; Pad/Ambient Ambient drone; FX Noise bed, Noise sweep, Sci-fi bleeps.
 2. Long notes (a whole pattern or more) for a bed; single short notes for ear candy.
 3. `add_effect` eq with `[{type:"Low cut", freq:200}]`; reverb Hall or Ambience with a high `mix`.
 4. Slow automation (`set_automation`) of `cutoff`, `pos` or a macro over 8–16 bars, and of the channel volume between sections.

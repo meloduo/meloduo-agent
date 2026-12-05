@@ -44,7 +44,7 @@ Use it for afrobeats, Afro pop, afro-fusion and amapiano. Afrobeats: a simple ki
 
 | Role | Preset candidates | Key numbers | Role guide |
 |---|---|---|---|
-| log drum (amapiano) | Bass Pluck bass or Sub bass, layered with Keys Marimba or Pluck Kalimba | short notes, amp `sustain` 0, `decay` 200–500 ms; a pitch zap from env2 | role-mid-bass |
+| log drum (amapiano) | Bass/Amapiano Log drum; or Bass Pluck bass or Sub bass, layered with Keys Marimba or Pluck Kalimba | short notes, amp `sustain` 0, `decay` 200–500 ms; a pitch zap from env2 | role-mid-bass |
 | bass (afrobeats) | Bass Pluck bass, Square bass | short, plucky notes on the roots, no long slides | role-mid-bass |
 | chords | Keys Electric piano, Soft keys, Wurly; Organ Jazz organ | syncopated stabs | role-keys |
 | guitar | guitar Clean neck, Nylon classical | a highlife line in sixteenths, high register | role-lead-guitar |

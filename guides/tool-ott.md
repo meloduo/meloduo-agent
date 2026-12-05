@@ -37,7 +37,7 @@ description: The OTT mixer effect: a 3-band upward and downward compressor with 
 | Vocal | mode De-esser: `deFreq` 6500, `deThreshold` −34, lower until the esses drop 3–6 dB |
 | Dull sample | `depth` 40, `highGain` +2 |
 
-Presets: Default, Light 30 %, Synth smash (low −2, high +2), Bus glue, De-ess vocal. Every preset has `outGain` 0. Measured on a lead and a trap beat from −15 to −37 LUFS: all land within 0.25 LU of the input.
+Presets: Default, Light 30 %, Synth smash (low −2, high +2), Bus glue, De-ess vocal, Upward only (`downward` 0), Drum bus punch, De-ess light. Every preset has `outGain` 0. Measured on a lead and a trap beat from −15 to −37 LUFS: all land within 0.25 LU of the input.
 
 The curve at `depth` 100: downward above −34/−30/−36 dB band level at about 40:1, upward below −41/−42/−41 dB at 4.17:1, boost up to 30 dB (the Ableton OTT preset numbers as commonly quoted). Before the makeup, the band gain of a steady 500 Hz sine is +12 dB at −55 dBFS, 0 at −35, −6.5 at −20 and −21 dB at −3 dBFS.
 

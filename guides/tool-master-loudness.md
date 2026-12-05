@@ -9,7 +9,7 @@ description: The master chain and match_loudness: chain order, windows on long s
 
 1. EQ when needed. To trim the edges, use the presets `Master / Clean ends 20 Hz–20 kHz`, `Master / Clean ends 30 Hz–18 kHz`, `Master / Clean ends 40 Hz–16 kHz`.
 2. comp "Mastering / Gentle 1.5:1", aiming at 1–2 dB of reduction. The "Gentle glue" preset on the master reduced 3–4 dB in tests and flattened the difference between sections; if you use it, raise the threshold.
-3. limit "Master -1 dB". The preset has `gain` 1: keep it at 0–2 and raise loudness with `match_loudness`. The limiter comes last.
+3. limit "Master -1 dB". The preset has `gain` 1: keep it at 0–2 and raise loudness with `match_loudness`. The limiter comes last. For a hard −1 dBTP use `Master strict -1 dBTP` (ceiling −1.5): the limiter can pass its ceiling by 0.3–0.7 dB.
 4. Optionally `character: "Gentle"` or `"Warm"` on the master EQ for light saturation. Keep Clean for a clean master. Use Warm for the "analog warmth" character from the card.
 
 ## Faders and gain

@@ -59,7 +59,7 @@ Use it for pop-punk, punk rock, alt rock and emo-pop: fast, driving straight eig
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
 | Pop-punk, rock | guitars | Crunch rhythm, Palm-mute chug (double with another `position` and `feel`), Lead | amp `gain` 20–30, 4x12 cabinet |
-| | bass | guitar Pick bass with amp Bass grit | — |
+| | bass | guitar Rock bass (rig) | — |
 | | drums | Acoustic Rock kit | crash and ride choice |
 | | colour | Organ Drawbar organ; Lead/Rock Synth guitar lead | — |
 | | hook (modern) | a synth lead (supersaw or saw lead) alone or layered with a pluck; a synth layer over a lead guitar | design it with meloduo-sound-design |

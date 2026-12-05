@@ -49,7 +49,7 @@ Mallet toms stand in for big drums and timpani. Velocity changes their tone: wri
 |---|---|---|---|
 | Ostinato | Strings Staccato strings, Pizzicato | 8ths or 16ths, short decay, accents by velocity | `role-pluck-arp` |
 | Long strings | Strings Slow strings, String pad; Cello lead | long attack, legato lines | `role-pad` |
-| Low brass | Brass Brass swell, Synth brass | low register, swells with `cutoff` automation | `role-lead` |
+| Low brass | Brass Brass swell, Synth brass; Brass/Cinematic Braam | low register, swells with `cutoff` automation | `role-lead` |
 | Bed | Pad Cinematic pad, Dark pad; Texture Dark drone | quiet, held | `role-texture` |
 | Percussion | Acoustic toms Mallet, Acoustic kick | big hits on section starts | `role-percussion` |
 | Transitions | FX Riser, Impact boom, Downlifter | every 4–8 bars in a trailer | `role-riser-impact` |

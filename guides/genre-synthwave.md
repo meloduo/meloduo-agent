@@ -56,9 +56,9 @@ Use it for synthwave, retrowave, outrun and darksynth: 1980s drum machines, poly
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
 | Synthwave | bass | Bass/Synthwave Synthwave bass, Pulse bass; Bass Ladder bass | eighths with octave jumps |
-| | pad | Pad Chorus pad, PWM pad, Warm analog pad; Strings Analog strings | slow LFO on pitch and filter |
+| | pad | Pad Chorus pad, PWM pad, Warm analog pad; Pad/Synthwave Juno pad; Strings Analog strings; Strings/Synthwave Solina strings | slow LFO on pitch and filter |
 | | lead | Lead/Synthwave Synthwave lead; Lead/Synthpop Synthpop square, Brass lead; Lead Vibrato lead; Lead/Rock Prog mini lead | `oscPhase` Free, vibrato |
-| | arp, brass | Arp Sequence arp, Dotted arp; Brass/Synthwave Synthwave brass, Jump brass | — |
+| | arp, brass | Arp Sequence arp, Dotted arp; Brass/Synthwave Synthwave brass; Brass Jump brass | — |
 | | drums | 909 or 808 kit; acoustic snare and a long hall | — |
 
 Role guides: role-mid-bass, role-pad, role-lead, role-pluck-arp, role-snare-clap.

@@ -47,7 +47,7 @@ Kit: Trap or 808. The drums often go through hard saturation; the hats usually s
 | Role | Preset candidates | Key numbers | Guide |
 |---|---|---|---|
 | 808 | Distorted, Rage, Trap | `drive` up; roots with octave jumps | `role-808` |
-| Chords | Pad Supersaw pad, Future chords; Pluck Future pluck | band-limit to about 300–850 Hz, wide; duck from kick and snare | `role-pad` |
+| Chords | Pad Supersaw pad; Pad/Future bass Future chords; Pluck/Future bass Future pluck | band-limit to about 300–850 Hz, wide; duck from kick and snare | `role-pad` |
 | Lead | Lead/Chiptune 8-bit square, Chip lead; Lead/Future bass Kawaii lead | short glitch repeats written as notes | `role-lead` |
 | Ear candy | Texture Bit crush texture; FX Laser zap, Sci-fi bleeps | one detail per phrase | `role-texture` |
 | Drums | Trap or 808 kit | snare on 8; sat Hard on the drum bus | `role-snare-clap` |

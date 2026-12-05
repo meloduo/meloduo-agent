@@ -24,7 +24,7 @@ House, UK garage, rave, techno and deep house parts that hit a short chord on th
 
 ## Meloduo recipe
 
-1. `add_channel` synth with a preset: Organ/House House organ (organ stab), Brass Brass stab (brighter, longer), Bass/Acid Techno stab bass (dark, resonant), Keys Electric piano (soft garage keys). There is no dedicated rave stab preset: start from Brass stab or Lead Saw lead and shorten the envelope.
+1. `add_channel` synth with a preset: Organ/House House organ (organ stab), Brass Brass stab (brighter, longer), Bass/Acid Techno stab bass (dark, resonant), Keys Electric piano (soft garage keys). Rave: Lead/Rave Rave stab (a minor chord from one key); dub techno: Keys/Techno Dub chord.
 2. Chord in one note: `set_synth` with `semi2` (osc B pitch, −24…24) and `semi3` (osc C pitch), `mixB` about 0.5 (it crossfades osc A and B; at 0 or 1 one of them is silent), `level3` above 0 so osc C is heard. Example: `semi2` 7, `semi3` 10.
 3. Envelope: `attack` 1, `decay` 150–300, `sustain` 0–0.2, `release` 60–120.
 4. Notes: a `line` of single notes on the offbeats. A real voiced chord (letter chords in `line`, Poly mode) is the other option when the harmony must follow the key.

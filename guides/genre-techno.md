@@ -52,9 +52,9 @@ Kick-led, hypnotic club music: peak-time, raw or deep techno, dub techno, and th
 
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
-| Techno | bass, sequence | Bass/Acid Techno stab bass, Diode acid, Square acid; Bass/Electro Rumble bass, FM bass; Lead/Techno Hypnotic sequence | slow Brightness automation over 16–32 bars |
-| | stab | Lead/Techno Detroit lead; Brass stab; Keys FM piano (dub chord with delay) | Resonance, 3/16 delay |
-| | texture | Texture Metallic texture, Dark drone, Evolving texture; FX Noise sweep, Wind | free-running LFO |
+| Techno | bass, sequence | Bass/Acid Techno stab bass, Diode acid, Square acid, Screaming acid; Bass/Electro Rumble bass, FM bass; Lead/Techno Hypnotic sequence | slow Brightness automation over 16–32 bars |
+| | stab | Lead/Techno Detroit lead, Melodic techno lead; Pluck/Techno Melodic techno pluck; Brass Brass stab; Keys/Techno Dub chord; Keys FM piano | Resonance, 3/16 delay |
+| | texture | Texture Metallic texture, Dark drone, Evolving texture; FX Noise sweep, Noise bed | free-running LFO |
 | | drums | Techno kit; Techno/Rumble kick; ride, rim, clap | rumble: kick → a bus with a long dark reverb |
 
 ## Roles

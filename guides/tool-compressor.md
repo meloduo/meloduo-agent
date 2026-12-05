@@ -15,7 +15,7 @@ Compression: 2–6 dB of gain reduction, attack 10–30 ms on drums and bass. St
 - pumping: Pumping with the kick as `source`, `release` 30000 / BPM … 60000 / BPM ms;
 - Clean: transparent, the default.
 
-Upward and TTM raise the quiet parts along with the tails: use them only on purpose, `range` 6–12. Parallel compression: `mix` 30–50 %. Presets: `get_effect` type comp.
+Upward and TTM raise the quiet parts along with the tails: use them only on purpose, `range` 6–12. Parallel compression: `mix` 30–50 %. Presets: `get_effect` type comp. Extra: `Vocal / Rap tight`, `Bus / Tube colour`, `Clean / Peak catcher` (only the peaks), `Bus / Mix glue 1 dB` (the guide recipe with `scLowCut` 120).
 
 ## Parameters worth knowing
 

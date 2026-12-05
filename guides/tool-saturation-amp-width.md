@@ -16,7 +16,8 @@ description: Saturation, guitar amp and stereo width as character: shapes, drive
 
 1. **A parallel crush split** (no multiband saturation in Meloduo): the channel plays its low end clean; a send of −12…−6 dB goes to a "Crush" bus with eq Low cut 120–150 Hz → sat Hard, `drive` 12–20. The mids grow, the sub stays clean. Good for an 808 or a mid bass. Check: the stem's `mid` share grows and `lowSidePct` does not.
 2. **Analog glue:** sat Tube with `mix` about 0.3 on the music bus (synthwave, lo-fi).
-3. **Lo-fi top:** sat Tube on keys and drums, eq High cut 6–10 kHz on the music bus.
+3. **New presets:** sat `Bus glue tube`, `Lo-fi tape`, `Clipper -6 dB`; width `Slight wide`, `Wide pads`.
+4. **Lo-fi top:** sat Tube on keys and drums, eq High cut 6–10 kHz on the music bus.
 4. **Order:** EQ cuts before saturation, width last in a chain.
 
 ## Related

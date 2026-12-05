@@ -45,7 +45,7 @@ Use it for UK dubstep (deep, sparse, sub-heavy), brostep (bright, distorted, tal
 | Role | Preset candidates | Key numbers | Role guide |
 |---|---|---|---|
 | sub | Bass Sub bass, Clean sub | mono sine below 100 Hz, one note under each bass phrase | role-sub-bass |
-| mid bass | Bass/Dubstep Wobble bass, Growl bass, Talking bass, Riddim bass, Formant wobble, Laser bass | Low cut 100–150 Hz; `lfoSync` 1/4, 1/8, 1/16 changed every bar or two | role-mid-bass |
+| mid bass | Bass/Dubstep Wobble bass, Growl bass, Talking bass, Riddim bass, Formant wobble, Laser bass, Yoi bass | Low cut 100–150 Hz; `lfoSync` 1/4, 1/8, 1/16 changed every bar or two | role-mid-bass |
 | lead, screech | Lead/Dubstep Screech lead, Formant lead | short calls between bass phrases | role-lead |
 | pad, intro | Pad Dark pad, Choir pad, Cinematic pad | intros and breakdowns only | role-pad |
 | drums | DnB or Trap kit, a big layered snare | snare on 8, `click` on the kick | role-snare-clap |

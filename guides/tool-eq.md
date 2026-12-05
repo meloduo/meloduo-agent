@@ -5,7 +5,7 @@ description: The EQ: bands and presets, phase modes, dynamic bands, de-essing, m
 
 # EQ
 
-`add_effect` type eq. Presets: Low cut 120 Hz, Cut the mud, Kick punch, Bass tight. Your own bands: `bands: [{type:"Low cut", freq:100, slope:24}, {type:"Bell", freq:300, gain:-3, q:1.4}]`, up to 24 bands, cuts up to 96 dB/oct.
+`add_effect` type eq. Presets: Low cut 120 Hz, Cut the mud, Kick punch, Bass tight; also `Utility / Return 250 Hz–8 kHz` (effect return), `Drums / Snare body`, `Guitar / Rhythm tight`, `Synth / Pad pocket`, `Master / Warm tilt`, `Mix / Side air`. Your own bands: `bands: [{type:"Low cut", freq:100, slope:24}, {type:"Bell", freq:300, gain:-3, q:1.4}]`, up to 24 bands, cuts up to 96 dB/oct.
 
 Phase (`phase` in `params`):
 - the default is Zero latency; keep it;

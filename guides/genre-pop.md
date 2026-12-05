@@ -56,8 +56,8 @@ Pop is usually straight: `swing` 0. A dance-pop groove can borrow the house valu
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
 | Pop | bass | Bass/Pop Pop synth bass; guitar Finger bass | — |
-| | chords | Keys Synth piano, Electric piano; guitar Steel strum, Nylon, Jangle 12; Pad Warm pad | — |
-| | hook | Lead/Pop Vocal lead, Pop pluck lead; Pluck/Tropical Tropical pluck; Pluck/Future bass Future pluck; Bell Glass bell | — |
+| | chords | Keys Synth piano, Electric piano; guitar Steel strum, Muted strum, Nylon classical, Jangle 12, Neo-soul; Pad Warm pad | — |
+| | hook | Lead/Pop Vocal lead, Vox lead, Pop pluck lead; Pluck/Tropical Tropical pluck; Pluck/Future bass Future pluck; Bell Glass bell | — |
 
 ## Roles
 

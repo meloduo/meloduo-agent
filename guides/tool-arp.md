@@ -5,7 +5,7 @@ description: The synth arpeggiator: modes, rate, octaves, gate, chord mode and m
 
 # Arpeggiator
 
-Arpeggiator: `arp` 1; write chords per bar and it slices them into `arpRate` steps. `arpMode` Chord gives a trance gate. Presets in the Arp folder already have the arp on.
+Arpeggiator: `arp` 1; write chords per bar and it slices them into `arpRate` steps. `arpMode` Chord gives a trance gate. Only the Arp/Auto presets, Arp/Trance Trance gate and Arp/Chiptune Fast chip arp have the arp on; the other Arp presets are plain voices, set `arp` 1 yourself.
 
 ## Parameters
 

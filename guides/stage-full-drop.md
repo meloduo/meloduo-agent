@@ -42,13 +42,13 @@ Roles beyond drums, bass, chords and hook:
 | Role | What it gives | How in Meloduo |
 |---|---|---|
 | pad or texture | glue, width, length | Pad, Strings, Texture; attack from 300 ms |
-| arp, pluck or stab | rhythmic movement | Arp (`arp` 1 slices the chords itself), Pluck, Brass stab, Organ |
+| arp, pluck or stab | rhythmic movement | Arp (`arp` 1 slices the chords itself), Pluck, Brass Brass stab, Organ |
 | countermelody | an answer to the hook | the second hook candidate (craft-call-response) |
 | percussion ×2+ | groove beyond kick and hats | shaker, tambourine, conga, rim, clave, cowbell |
 | fills | phrase boundaries | a separate tom or snare pattern |
 | FX | transitions | by genre (role-riser-impact); EDM: FX Riser, Downlifter, Noise sweep |
 | hook double | weight in the last drop | `copy_notes` +12 to another channel |
-| swells | a rise inside a section | Brass swell, Slow strings, a shorter Riser |
+| swells | a rise inside a section | Brass Brass swell, Strings Slow strings, a shorter FX Riser |
 
 How parts share space: craft-frequency-slots.
 

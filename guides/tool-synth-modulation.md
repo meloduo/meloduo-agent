@@ -25,7 +25,7 @@ The `mods` matrix in `set_synth`: amount −1…1 is a share of the target's ran
 | Vocal pad | Vowel pad; slow lfo3 → pos 0.3 changes the vowel |
 | Lo-fi, 8-bit | `warp` Quantize, `warpAmt` 0.6–0.9 |
 | Lo-fi wow | a fast, light LFO → pitch and a second slower, deeper one |
-| Acid 303 | Diode acid: resonance 10–16, `envAmt` 3–4, Legato with slides |
+| Acid 303 | Diode acid: resonance 10–16, `envAmt` 3–4, Legato with slides; register and stem signs: role-mid-bass |
 | Fat analog bass | Ladder bass (Ladder); resonance no higher than 8 |
 | Talking bass | Talking bass (Formant); lfo2 → fVowel 0.6–0.8 at 1/8–1/4 |
 | Plucked string, metal | Comb pluck (Comb, `keytrack` 1, `cutoff` 261.63); resonance sets the ring length |

@@ -61,7 +61,7 @@ Use it for Euro-disco, Italo-disco and late-1980s Euro-pop (the Bohlen-produced 
 | Euro-disco | bass | Pulse bass, Synthwave bass; Ladder bass | short `decay`, 8ths with octave jumps, ducked 4–6 dB |
 | | bell, riff | Glass bell, Music box; a marimba-like pluck | bright, a little delay 1/8D |
 | | brass | Synthwave brass, Jump brass, Brass lead | short stabs on the offbeats or the "and" of 4 |
-| | strings, pad | Analog strings, Chorus pad | moving with the chords, not a drone |
+| | strings, pad | Analog strings, Chorus pad; Strings/Disco Disco strings; Strings/Synthwave Solina strings | moving with the chords, not a drone |
 | | hook voices | low: Synthwave lead, Vibrato lead; high: Synthpop square, Vowel pad an octave up | the high voice brighter and wider |
 | | drums | 909 kit with a clap; a gated snare | snare and clap layered |
 

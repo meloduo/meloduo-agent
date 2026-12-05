@@ -45,7 +45,7 @@ Contemporary R&B: intimate, lush chords, a slow groove, the voice on top. The vo
 
 | Role | Preset candidates | Key numbers | Guide |
 |---|---|---|---|
-| keys | Keys Electric piano, Wurly, Soft keys | extended voicings, the main harmony | role-keys |
+| keys | Keys Electric piano, Wurly, Soft keys; Keys/R&B Neo soul keys | extended voicings, the main harmony | role-keys |
 | bass | `voice` "808" Classic, Sub, Long trap; Bass Clean sub | soft, little `drive`, follows the root | role-808, role-sub-bass |
 | pad | Pad Warm pad, Lo-fi pad; Strings String pad | quiet, under the hook | role-pad |
 | topline | Lead/Pop Vocal lead; Bell Glass bell; Lead/Hip-hop Trap flute | with the user's consent; centre, loudest | role-vocal-substitute, role-lead |

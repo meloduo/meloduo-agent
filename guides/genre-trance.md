@@ -54,8 +54,8 @@ Snare builds double their rate every 1–2 bars: quarters, eighths, 16ths, then 
 
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
-| Trance, EDM | bass | Bass Fat saw bass, Sub bass, Pluck bass (offbeat) | — |
-| | lead, pluck, arp | Lead/Trance Supersaw lead, Hybrid supersaw, Trance lead; Pluck/Trance Supersaw pluck; Arp/Trance Trance arp, Trance gate; Lead/Hardstyle Euphoric lead | `uniA` 7 / `uniB` 1, Width |
+| Trance, EDM | bass | Bass Fat saw bass, Sub bass, Pluck bass; Bass/Trance Offbeat bass, Psy bass | — |
+| | lead, pluck, arp | Lead/Trance Supersaw lead, Hybrid supersaw, Trance lead; Pluck/Trance Supersaw pluck; Arp/Trance Trance arp, Trance gate; Arp/Auto Supersaw arp; Lead/Hardstyle Euphoric lead | `uniA` 7 / `uniB` 1, Width |
 | | pad | Pad Supersaw pad, Sweep pad; Strings String pad | gate lfo2 → amp |
 
 ## Roles
