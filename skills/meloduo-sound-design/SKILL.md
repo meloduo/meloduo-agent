@@ -29,6 +29,7 @@ Load the role guide and its tool guide with the bridge tool `get_guide` (without
 | OTT-style squash or density on a synth, pad or drum loop | `tool-ott` | `role-pad`, `role-lead` |
 | a one-knob polish on a finished sound or beat | `tool-highlight` | `tool-ott` |
 | a sound effect: UI, retro, whoosh, impact, magic, sci-fi, creature, ambience | `role-ui-sfx`, `role-retro-sfx`, `role-impact-whoosh`, `role-magic-scifi-sfx`, `role-creature-sfx`, `role-ambience-bed`; a numbered family: `craft-sfx-variations-naming`. Realistic sounds (foley, vehicles, footsteps) come from the user's recordings in the sampler, not the synth | `tool-sampler` |
+| a timbre the presets and knobs cannot give (metal, glass, strings, FM bells, a morphing wavetable, a kick or riser built to measure) | `tool-render-sound` | `tool-sampler`, `tool-wavetable` |
 | something Meloduo lacks (tape, bitcrusher) | `craft-engine-limits` | — |
 | a sound not in this table, or a named timbre ("the Reese of Noisia", "a Juno pad", a sound from a film or game) | no guide: research it (Method, step 1) | the closest `tool-` guide |
 
@@ -41,6 +42,8 @@ Load the role guide and its tool guide with the bridge tool `get_guide` (without
 5. **Compare** the variants against the role signs in the role guide and pick one. More mids or drive is not always better: take the variant that has the role signs without excess, and the simpler one when they tie. Apply the winner with the set tool; delete any extra channels (`delete_channel`). Tell the user your pick and the reason in one line.
 6. **Let the user hear the signature sound.** You cannot hear; numbers do not tell whether it sounds right. When the user is in the conversation, ask them to listen to the winner of the hook or signature sound (which pattern, press Space) before you build on it, and use their words for the next sounds.
 7. **Check in the mix.** A sound that is good alone can fight its neighbours: `clash`, masking, excess low end. Fix the sound itself before reaching for EQ.
+
+**Sound by code.** When no preset or knob gives the timbre, write it: `render_sound` makes a shot for the sampler or a wavetable for the synth from JavaScript (`tool-render-sound`). Prefer tables for synth leads and pads (the morph runs over the table position), shots for impacts, hits and transitions. Realistic recordings (voices, live instruments, street) are not for code: they are the user's samples. Check the result by numbers like any variant: `warnings` from the call (`peakDb` is measured after normalizing, so it only shows the sound is not silent), then stems in `render_preview`.
 
 The comparison method in general: `craft-candidates`.
 
