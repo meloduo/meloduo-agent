@@ -11,12 +11,13 @@ Do not use it for realistic recordings (voices, live instruments, street or room
 
 ## Call
 
-`render_sound({name, kind, code, seconds?, frames?, seed?, to?})`
+`render_sound({name, kind, code, seconds?, frames?, seed?, sampleId?, to?})`
 - `kind: "shot"`: a one-shot of `seconds` (0.05–10, default 2) for a sampler. The tab removes the DC offset, normalizes to −1 dBFS and fades the last 5 ms. Level in your code does not matter, shape does.
-- `kind: "table"`: a wavetable of `frames` (8, 16, 32 or 64, default 64), 2048 samples per frame. Each frame is normalized by itself and a silent frame is a warning. Meant for a synth oscillator.
+- `kind: "table"`: a wavetable of `frames` (8, 16, 32 or 64, default 64), 2048 samples per frame. Each frame is normalized by itself; a silent frame is a warning, all frames silent is an error. Meant for a synth oscillator.
 - `to`: `{"synth":{"channelId":"c4","osc":"A"}}` (table only, osc A, B or C), `{"sampler":{"channelId":"c9"}}` or `"newSampler"` (a new sampler channel). Without `to` the sample is only added to the project.
 - `seed` (integer ≥ 0, default 1) seeds `h.rand` and `h.noise`.
-- The result has `sampleId`, `peakDb` (measured after normalizing: a shot is about −1 dB, a table about 0 dB, so it only shows the sound is not silent), `bound` (the channel it was set on) and `warnings`. The same code again reuses the sample.
+- `sampleId`: re-render the code into that existing code sample (same `kind`) instead of adding a new one. The sample keeps its id, so every channel and table slot that uses it plays the new sound at once; `name` renames it. Use this for every variant of one sound: it leaves no unused samples. A missing sample, an imported file or the other kind is an error before the render; so is a result identical to another sample.
+- The result has `sampleId`, `bound` (the channel it was set on) and `warnings`; the same code again reuses the sample. A **shot** also has `seconds`, `bands` (the six band shares in %, as in `render_preview`) and `shape` (`lengthMs`, `decay20Ms`, and `pitchStartHz`/`pitchEndHz` when the sound has a pitch). A **table** has `frames` and `bright`: the spectral centroid of the first, middle and last frame in harmonic numbers (1 = a sine, a saw of 512 harmonics is about 75), so you see how the morph moves without rendering a pattern. A silent frame gives `null`. If audio clips use the sample and a re-render changes its length, the clips keep their length (a warning says so).
 
 ## The code
 
@@ -36,7 +37,9 @@ Everything else is plain `Math`: `sin`, `exp`, `tanh`, `pow`, `round`.
 
 - Code up to 16384 characters. A run longer than 5 s is stopped: use fewer partials or a shorter sound.
 - `NaN` or `Infinity` in the output is an error with the sample index: check divisions and `exp` of large numbers.
-- Almost silent output (below −80 dB before normalizing) is a warning: raise the amplitude in the code.
+- Almost silent output is an error and no sample is made: a shot below −80 dBFS before normalizing (check that the code writes to `out`), a table with every frame silent. Some silent table frames stay a warning.
+- A table body must end with `return <sample>`: a call that returns a non-number is an error naming the frame and `x`.
+- A syntax error names its line and column in your code (`line 3, column 13`).
 - A code error returns its message: fix and call again. Renders run one at a time.
 - `seconds` with a table, or `frames` with a shot, is ignored with a warning. A shot cannot go to a synth oscillator.
 
@@ -89,7 +92,7 @@ return Math.sin(gain * Math.sin(h.TAU * x) * Math.PI / 2);
 ## Check loop
 
 You cannot hear the result: measure it.
-1. `render_sound` with `to: "newSampler"` (shot) or a synth channel (table). Read `warnings` (`peakDb` only confirms the sound is not silent).
+1. `render_sound` with `to: "newSampler"` (shot) or a synth channel (table). Read `warnings`, then `bands` and `shape` (shot) or `bright` (table): is the weight, the length and the morph what the role needs?
 2. Write a pattern where the sound plays in its role, then `render_preview` on it: spectrum, `clash`, level against the neighbours.
 3. Vary one decision in the code (decay, ratios, index) and call `render_sound` again. Put each variant on its own channel and compare their stems in `render_preview`.
 4. Pick by the role recipe, then ask the user to listen to the signature sound. The user can open and edit the code in the app (Browser, sample menu, Edit code).
