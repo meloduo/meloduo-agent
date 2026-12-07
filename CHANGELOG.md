@@ -4,6 +4,9 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 
 ## Unreleased
 
+## 0.4.1 (2026-12-07)
+
+- The bridge can send short tool descriptions: set `MELODUO_TOOLS=compact` for the first sentence of each description and no parameter notes (about 13.6K tokens instead of 23.5K per request). Ranges, presets and notes stay in the get_* tools; the new `get_guitar` gives the guitar ones.
 - Preset review: the guides name the new and renamed synth, guitar and plugin presets (Acid slide merged into Acid, Chip arp is Fast chip arp, Wind is Noise bed, Table lead is Harmonic lead, Hoover is Lead/Rave, delay Guitar eighth is Guitar dotted eighth).
 - Acid 303 recipe in `role-mid-bass` (register, filter, accents, slides, stem signs); acid house in `genre-house`.
 - The delivery report lists every warning skipped with `skipWarnings`.
