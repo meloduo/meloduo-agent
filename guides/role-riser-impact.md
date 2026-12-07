@@ -49,4 +49,4 @@ FX for every genre: FX Riser, Downlifter, Noise sweep, Impact boom.
 
 ## Related
 
-`craft-transitions`, `tool-automation`, `tool-synth-modulation`, `role-808`
+`craft-transitions`, `tool-automation`, `tool-synth-modulation`, `role-808`, `tool-render-sound-recipes`

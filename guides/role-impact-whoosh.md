@@ -55,4 +55,4 @@ Compare variants with `compare_sounds` on the body channel; `differs` shows wher
 
 ## Related
 
-`role-riser-impact`, `role-808`, `role-kick`, `craft-sound-layering`, `craft-sfx-variations-naming`, `tool-render-preview`
+`role-riser-impact`, `role-808`, `role-kick`, `craft-sound-layering`, `craft-sfx-variations-naming`, `tool-render-preview`, `tool-render-sound-recipes`
