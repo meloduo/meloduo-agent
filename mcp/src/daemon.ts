@@ -1,5 +1,5 @@
-import { readFileSync, watch, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, watch, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, type WebSocket } from 'ws';
@@ -15,14 +15,14 @@ const RENDER_TOOLS = ['render_preview', 'compare_sounds', 'match_loudness', 'mat
 const timeoutOf = (tool: string) => (RENDER_TOOLS.includes(tool) ? RENDER_TIMEOUT_MS : CALL_TIMEOUT_MS);
 const IDLE_MS = Number(process.env.MELODUO_IDLE_MS ?? 15 * 60_000);
 
-// Proxies (Node) send no Origin and a page always does, so /agent must come without one. Tabs: the published app and MELODUO_ORIGINS (comma-separated, for a dev server).
+// Proxies (Node) send no Origin and a page always does, so /agent must come without one. A tab must send a known Origin: the published app or MELODUO_ORIGINS (comma-separated, for a dev server).
 // No dev port by default: any other Vite project on 5173 would become a tab that answers the agent.
 const APP_ORIGINS = ['https://meloduo.github.io'];
 const TAB_ORIGINS = new Set([...APP_ORIGINS, ...(process.env.MELODUO_ORIGINS ?? '').split(',').filter(Boolean)]);
 const wss = new WebSocketServer({
   host: '127.0.0.1',
   port: PORT,
-  verifyClient: ({ origin, req }: { origin?: string; req: { url?: string } }) => (req.url === '/agent' ? !origin : !origin || TAB_ORIGINS.has(origin)),
+  verifyClient: ({ origin, req }: { origin?: string; req: { url?: string } }) => (req.url === '/agent' ? !origin : !!origin && TAB_ORIGINS.has(origin)),
 });
 
 // Without a handler a busy port prints a stack. A second bridge (two sessions started at once) exits quietly.
@@ -37,7 +37,7 @@ type Agent = { client: Client | null; pick?: string; sid: string };
 const agents = new Map<WebSocket, Agent>();
 
 type ToolDef = { name: string; description?: string; inputSchema: object };
-type Tab = { ws: WebSocket; name: string; trusted: boolean; activeAt?: number; reported?: number; project?: { id: string | null; name: string }; readOnly?: boolean; tools?: ToolDef[] };
+type Tab = { ws: WebSocket; name: string; activeAt?: number; reported?: number; project?: { id: string | null; name: string }; readOnly?: boolean; tools?: ToolDef[] };
 const tabs: Tab[] = [];
 let nextTab = 1;
 const openTabs = () => tabs.filter((t) => t.ws.readyState === t.ws.OPEN);
@@ -129,7 +129,9 @@ async function callTab(tool: string, args: unknown, session: number, signal: Abo
 }
 
 // The tab owns the tools and sends their JSON Schema. The cache lets a session that starts before the tab see the full list.
-const CACHE = join(tmpdir(), `meloduo-tools-${PORT}.json`);
+// A per-user folder, not the temp folder: on Linux /tmp is shared, and a file or symlink planted there by another user would reach the agent.
+const CACHE_DIR = join(homedir(), '.cache', 'meloduo');
+const CACHE = join(CACHE_DIR, `tools-${PORT}.json`);
 let cached: ToolDef[] = [];
 const readCache = () => {
   try {
@@ -137,7 +139,7 @@ const readCache = () => {
     if (validTools(list)) cached = list;
   } catch {}
 };
-const tabTools = () => openTabs().filter((t) => t.tools && t.trusted).at(-1)?.tools ?? cached;
+const tabTools = () => openTabs().filter((t) => t.tools).at(-1)?.tools ?? cached;
 const toolDefs = () => [...tabTools(), ...BRIDGE_TOOLS];
 const tellAgents = () => {
   const msg = JSON.stringify({ type: 'tools', tools: toolDefs() });
@@ -157,14 +159,14 @@ readCache();
 const takeTools = (tab: Tab, list: unknown) => {
   if (!validTools(list)) return log('tab sent an invalid tool list, ignored');
   const before = JSON.stringify(tabTools());
-  tab.tools = list as ToolDef[];
+  // Only the three fields the agent needs: extra keys (title, annotations) would be more unchecked text in front of it.
+  tab.tools = (list as ToolDef[]).map(({ name, description, inputSchema }) => ({ name, description, inputSchema }));
   if (JSON.stringify(tabTools()) === before) return;
   cached = tabTools();
-  // Only a built-in app origin or a tab with no Origin may write the cache that outlives the bridge.
-  if (tab.trusted)
-    try {
-      writeFileSync(CACHE, JSON.stringify(cached));
-    } catch {}
+  try {
+    mkdirSync(CACHE_DIR, { recursive: true, mode: 0o700 });
+    writeFileSync(CACHE, JSON.stringify(cached));
+  } catch {}
   tellAgents();
 };
 
@@ -176,8 +178,7 @@ const armIdle = () => {
 
 wss.on('connection', (ws, req) => {
   if (req.url !== '/agent') {
-    const origin = req.headers.origin;
-    const tab: Tab = { ws, name: `tab${nextTab++}`, trusted: !origin || TAB_ORIGINS.has(origin) };
+    const tab: Tab = { ws, name: `tab${nextTab++}` };
     tabs.push(tab);
     tellTabs();
     log(`tab connected (${tabs.length} open)`);

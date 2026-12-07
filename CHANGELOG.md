@@ -4,6 +4,15 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 
 ## Unreleased
 
+## 0.4.2 (2026-12-07)
+
+- Router skill trimmed from 14.9 to 11 KB: game rows merged, "Style against the engine" moved to `craft-engine-limits`, vague sound words to `craft-feedback`, repeated rules cut.
+- Security: `@modelcontextprotocol/sdk` 1.32.2 and `ws` 8.23.1 close the advisories a scanner listed for 0.3.3 (request size and memory limits, OAuth and redirect issues, ws memory exhaustion).
+- Security: the bridge refuses a tab without a known Origin (a browser always sends one); before, a connection without Origin counted as a tab.
+- Security: the tool cache moved from the shared temp folder to `~/.cache/meloduo`, and only `name`, `description` and `inputSchema` of each tab tool reach the agent.
+- The bridge reports its version from `package.json` (it said 0.3.2).
+- The READMEs are shorter: repeated lines cut, troubleshooting ordered by the message you see.
+
 ## 0.4.1 (2026-12-07)
 
 - The bridge can send short tool descriptions: set `MELODUO_TOOLS=compact` for the first sentence of each description and no parameter notes (about 13.6K tokens instead of 23.5K per request). Ranges, presets and notes stay in the get_* tools; the new `get_guitar` gives the guitar ones.

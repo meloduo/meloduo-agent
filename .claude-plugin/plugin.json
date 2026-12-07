@@ -1,7 +1,7 @@
 {
   "name": "meloduo",
   "description": "A studio with roles for Meloduo: the meloduo skills, three commands (/meloduo:track, /meloduo:next, /meloduo:review) and four read-only reviewer subagents (producer, arranger, mix, master) that review in a fresh context.",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "author": { "name": "Meloduo" },
   "homepage": "https://meloduo.github.io/",
   "repository": "https://github.com/meloduo/meloduo-agent",

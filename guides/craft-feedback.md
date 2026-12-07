@@ -36,6 +36,8 @@ If the numbers contradict the obvious reading, act on the dimension that fits an
 | punchier, flat | dynamics | attack and crest, kick and bass fit (`craft-kick-bass`) |
 | wider, narrow, empty | space and stereo | `craft-stereo-width`, `craft-space-depth` |
 | busy, cluttered | arrangement | fewer parts or notes, `craft-frequency-slots` |
+| darker, brighter | tone | less or more above 5 kHz: the sound's filter first, then EQ |
+| shaking, trembling | modulation | vibrato, tremolo or a fast LFO: find which before you change notes |
 | too loud, too quiet | level, but check `lu` first | read the stem `lu`; if it is already in range, look at tone |
 
 For a symptom not here, use the symptom table in `meloduo-mix`.

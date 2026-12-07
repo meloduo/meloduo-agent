@@ -3,12 +3,12 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { ToolListChangedNotificationSchema } from '@modelcontextprotocol/sdk/types.js';
 import assert from 'node:assert/strict';
 import { rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { WebSocket } from 'ws';
 
 const PORT = '8788'; // not 8787: a live bridge may run there
-rmSync(join(tmpdir(), `meloduo-tools-${PORT}.json`), { force: true });
+rmSync(join(homedir(), '.cache', 'meloduo', `tools-${PORT}.json`), { force: true });
 const env = { ...(process.env as Record<string, string>), MELODUO_PORT: PORT, MELODUO_NO_WATCH: '1' };
 const connectClient = async (name: string) => {
   const c = new Client({ name, version: '0.0.0' });
@@ -20,6 +20,8 @@ let listChanged = 0;
 client.setNotificationHandler(ToolListChangedNotificationSchema, async () => void listChanged++);
 const names = async (c: Client) => (await c.listTools()).tools.map((t) => t.name).sort();
 assert.deepEqual(await names(client), ['get_guide', 'list_tabs', 'use_tab'], 'no tab and no cache: only the bridge tools');
+for (const origin of [undefined, 'https://evil.example'])
+  assert.equal(await new Promise((done) => { const s = new WebSocket(`ws://127.0.0.1:${PORT}`, { origin }); s.on('open', () => (s.close(), done('open'))); s.on('error', () => done('refused')); }), 'refused', `a tab with Origin ${origin} is refused`);
 
 // A fake tab: the bridge knows nothing about the tools, the tab sends them and checks the arguments.
 const TOOLS = [
@@ -33,7 +35,7 @@ const seenCalls: { tool: string; sid: string; client: { name: string } }[] = [];
 async function openTab(state: Fake, project: { id: string; name: string }, onClient = (c: unknown) => void (seenClient = c), log = true, tools: object[] = TOOLS) {
   const ws = await new Promise<WebSocket>((resolve, reject) => {
     const try_ = (n: number) => {
-      const s = new WebSocket(`ws://127.0.0.1:${PORT}`);
+      const s = new WebSocket(`ws://127.0.0.1:${PORT}`, { origin: 'https://meloduo.github.io' });
       s.on('open', () => resolve(s));
       s.on('error', () => (n > 0 ? setTimeout(() => try_(n - 1), 200) : reject(new Error('bridge ws not up'))));
     };
@@ -187,6 +189,6 @@ await new Promise((r) => setTimeout(r, 400));
 const stop = new WebSocket(`ws://127.0.0.1:${PORT}/agent`);
 await new Promise((r) => stop.on('open', r));
 stop.send(JSON.stringify({ type: 'quit' }));
-rmSync(join(tmpdir(), `meloduo-tools-${PORT}.json`), { force: true });
+rmSync(join(homedir(), '.cache', 'meloduo', `tools-${PORT}.json`), { force: true });
 console.log('smoke ok');
 process.exit(0);
