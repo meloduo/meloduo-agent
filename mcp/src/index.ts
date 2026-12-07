@@ -124,7 +124,7 @@ function compactSchema(node: unknown): unknown {
   }
   return out;
 }
-const compactTool = (t: Tool): Tool => ({ ...t, description: t.description?.split(/(?<=\.)\s/)[0], inputSchema: compactSchema(t.inputSchema) as Tool['inputSchema'] });
+const compactTool = (t: Tool): Tool => ({ ...t, description: t.description?.split(/(?<=\.)\s/).filter((x, i) => i === 0 || /\bget_\w+/.test(x)).join(' '), inputSchema: compactSchema(t.inputSchema) as Tool['inputSchema'] });
 
 server.setRequestHandler(ListToolsRequestSchema, async () => (await whenReady(), { tools: COMPACT ? defs.map(compactTool) : defs }));
 server.setRequestHandler(CallToolRequestSchema, async ({ params }, extra) => {
