@@ -55,7 +55,7 @@ const INSTRUCTIONS = [
   '- If someone changed the project since your last call, the result has changedSinceYourLastCall. Keep those edits. An edit after such changes is rejected once with the list (STALE_EDIT); retry it if it still makes sense.',
   '- Units: a step is a 1/16 note, counted from 0 inside a pattern; a bar has 16 in 4/4, else stepsPerBar of get_project_state. Bars count from 0; a range fromBar…toBar includes fromBar and excludes toBar. pitch is MIDI (60 = C4). Levels are in dB.',
   '- A choice parameter takes its option name or its number: "1/16", "Ladder".',
-  '- Descriptions are short. Ranges, options, presets and notes come from get_synth, get_drum, get_808, get_effect and get_web_plugin. An error names the allowed values and the next step.',
+  '- Descriptions are short. Ranges, options, presets and notes come from the get_* tools (get_synth, get_effect, …). An error names the allowed values and the next step.',
   '- You cannot hear the audio. render_preview returns loudness, spectrum and warnings: decide by them, edit, render again. compare_sounds auditions presets and params of one channel without changing the project.',
   '- Several tabs open: list_tabs and use_tab pick the project. new_project starts an empty project in the tab.',
   '- Producer know-how lives in guides: get_guide with no arguments lists them, get_guide({topics}) loads up to 10. Modes: craft-teach, craft-reference-finder, craft-reference-analysis (1:1 study copy), craft-genre-fusion. Presets are drafts.',
@@ -111,7 +111,22 @@ const whenReady = async () => {
   }
 };
 
-server.setRequestHandler(ListToolsRequestSchema, async () => (await whenReady(), { tools: defs }));
+// MELODUO_TOOLS=compact: first sentence of each description, no parameter descriptions (about half the tokens).
+// shortcut: a copy of compactTool in meloduo/apps/web/src/chat/budget.ts, change both together.
+const COMPACT = process.env.MELODUO_TOOLS === 'compact';
+function compactSchema(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(compactSchema);
+  if (!node || typeof node !== 'object') return node;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(node)) {
+    if (k === 'description' && typeof v === 'string') continue;
+    out[k] = k === 'properties' && v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([n, s]) => [n, compactSchema(s)])) : compactSchema(v);
+  }
+  return out;
+}
+const compactTool = (t: Tool): Tool => ({ ...t, description: t.description?.split(/(?<=\.)\s/)[0], inputSchema: compactSchema(t.inputSchema) as Tool['inputSchema'] });
+
+server.setRequestHandler(ListToolsRequestSchema, async () => (await whenReady(), { tools: COMPACT ? defs.map(compactTool) : defs }));
 server.setRequestHandler(CallToolRequestSchema, async ({ params }, extra) => {
   try {
     await whenReady();

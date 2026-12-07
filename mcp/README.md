@@ -51,6 +51,7 @@ The bridge also serves the producer [guides](https://github.com/meloduo/meloduo-
 - `npx @meloduo/mcp stop` stops the shared bridge.
 - `MELODUO_PORT` sets the port (default 8787). Change it in the app's Settings too.
 - `MELODUO_ORIGINS` (comma-separated) lets more app origins connect, for example a dev server on another port.
+- `MELODUO_TOOLS=compact` sends short tool descriptions (the first sentence, no parameter notes): about half the tokens per request. It applies to the next client session; no bridge restart.
 - The log is `meloduo-bridge.log` in the system temp folder.
 
 ## How it works

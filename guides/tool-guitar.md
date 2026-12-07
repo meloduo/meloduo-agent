@@ -5,7 +5,7 @@ description: The guitar instrument: presets, parts and how to write them, chords
 
 # Guitar
 
-`add_channel` guitar with `preset`, edits with `set_guitar`.
+`add_channel` guitar with `preset`, edits with `set_guitar`, ranges with `get_guitar`.
 
 | Part | Preset | How to write the notes |
 |---|---|---|
@@ -20,7 +20,7 @@ description: The guitar instrument: presets, parts and how to write them, chords
 - A guitar chord is notes on one step: the voice spreads them over the strings itself.
 - Fix `add_notes` range and fingering warnings right away: revoice the chord or shift `position`.
 - A double: role-rhythm-guitar.
-- `humanize` is a random chord shift of up to ±15 ms; `feel` is −20…20 ms (below 0 rushes).
+- `humanize` blurs chord timing; `feel` shifts it (below 0 rushes).
 - Amp: `gain` crunch 20, lead 30, above 34 aliasing. A 4x12 cabinet gives more low end, 1x12 is brighter, 8x10 is for bass. A bass without an amp is a clean DI; for dirt take the rig Rock or Metal bass. Amp models, gate, drive and rig presets: `tool-guitar-rig`.
 - Ranges: guitar 40–86 (Electric; Steel 40–84, Nylon 40–83), bass 28–64, banjo 50–89, ukulele 60–84, mandolin 55–96.
 

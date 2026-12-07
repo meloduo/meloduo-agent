@@ -45,7 +45,7 @@ Other clients take the same command as a stdio server (untested): setup for Curs
 ## Commands and settings
 
 - `npx @meloduo/mcp stop` stops the shared bridge.
-- `MELODUO_PORT` sets the port. `MELODUO_ORIGINS` (comma-separated) lets more app origins connect as tabs, for example a dev server on another port. The log is `meloduo-bridge.log` in the system temp folder.
+- `MELODUO_PORT` sets the port. `MELODUO_ORIGINS` (comma-separated) lets more app origins connect as tabs, for example a dev server on another port. `MELODUO_TOOLS=compact` sends short tool descriptions (the first sentence, no parameter notes): about half the tokens per request, for clients that send every tool each time. It applies to the next client session; no bridge restart. The log is `meloduo-bridge.log` in the system temp folder.
 
 ## Skills
 

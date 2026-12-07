@@ -11,15 +11,15 @@ description: Read render_preview: stems, bands, spectrum, what numbers show and 
 - `bands`: energy shares: sub 20–60 Hz, bass 60–250, lowMid 250–500, mid 500–2000, highMid 2–6 kHz, high 6 kHz+;
 - `lufs` (gated BS.1770 loudness of the stem alone: 400 ms blocks, −70 absolute and −10 LU relative gates), `peakDb`, `crestDb` (the gap between peak and average: large for a percussive sound, small for a squashed or sustained one);
 - `spectrum: true`: 29 third-octave bands in dB (`spectrumHz`), 0 dB = that stem's or the mix's own loudest band, to see a bump, a hole or the slope;
-- `lu`: the stem's loudness (ungated, over the whole stem window) against the sum of all stems, which is the mix before the master chain; `mix.stemSumLufs` is that sum. Read it to balance parts;
+- `lu`: the stem's loudness (ungated, over the whole stem window) against the sum of all stems, which is the mix before the master chain; `mix.stemSumLufs` is that sum, and `mix.drumsLu` is the drum stems together. Read it to balance parts;
 - `activePct`: the share of 50 ms windows within 30 dB of the stem's loudest window, the tails of its sends included. It tells rhythm, not level;
 - `stereo`, unless the part is mono.
 
-`channelIds` returns only those channels (and their spectrum) and adds `fxPeakDb`: the peak after the plugins, before the fader. Above 0 is not clipping; it matters only for a channel limiter `ceiling`. To compare presets or params of one channel, call `compare_sounds`: it renders each candidate alone without changing the project. It keeps the plugins and does not match levels; `differs` names the three third-octaves where each candidate differs most from the first.
+`channelIds` returns only those channels (and their spectrum) and adds `fxPeakDb`: the peak after the plugins, before the fader. Above 0 is not clipping; it matters only for a channel limiter `ceiling`. To compare presets or params of one channel, call `compare_sounds`: it renders each candidate alone, keeps the plugins, does not match levels and changes nothing; `differs` names the three third-octaves where each candidate differs most from the first.
 
-`dynamics` has one row per working comp, limit, duck, gate, dynamic EQ band and `sat`: `maxDb` and `meanDb` are how deep it cuts (for `sat`, how far the peaks go into the clip), `activePct` how often.
+`dynamics` has one row per working comp, limit, duck, gate, dynamic EQ band and `sat`: `maxDb` and `meanDb` are how deep it cuts (for `sat`, how far the peaks go into the clip), `activePct` how often. An EQ band row has `detector` (set the threshold by it). A comp row has `style`; `direction` boost or boost and cut says the dB include a lift. `space`: `wetLu` is a reverb tail against the mix; `dry` means no reverb or delay is heard.
 
-Stems render without the master chain but with the master fader, and the mix `lufs` is after the master chain: read `lu` on each stem (craft-gain-staging-balance), never a stem against the mix `lufs`. A long song measures the stems in about 40 s (`stemsWindow`): it starts at a section marker (or at a multiple of 4 bars without markers), so a small level change does not move it, but a new marker can. Compare parts from one render or one `fromBar`–`toBar` range, never across ranges.
+Stems render without the master chain but with the master fader; the mix `lufs` is after the master chain: read `lu` per stem (craft-gain-staging-balance), never a stem against the mix `lufs`. A long song measures the stems in about 40 s (`stemsWindow`): it starts at a section marker (or at a multiple of 4 bars without markers), so a small level change does not move it, but a new marker can. Compare parts from one render or one `fromBar`–`toBar` range, never across ranges.
 
 What these numbers show:
 - "just a sub": almost all energy in sub, nothing in mid and above; on a phone the sound is gone;
@@ -28,9 +28,9 @@ What these numbers show:
 - "harsh": a bump in highMid;
 - "muddy": more lowMid than the neighbours in the same role.
 
-What the numbers do not show: the attack character, movement over time, "beauty". There, rely on the recipe and on what you changed in the parameters yourself.
+What the numbers do not show: attack character, movement over time, "beauty". There, rely on the recipe and your own parameter changes.
 
-`shape: true` adds a `shape` to each stem (null for a silent stem): `onsetMs`, `peakMs`, `peakDb`, `decay20Ms` and `decay40Ms` (time from the peak until the level is 20 or 40 dB down), `lengthMs` (until −60 dBFS) and `pitch` (up to 6 points `{ms, hz}`: up to 3 from the first 150 ms after the onset, 150–2000 Hz in 12 ms windows, so a sweep or a hit that starts at once shows a point within about 20 ms, then up to 3 later ones, 60–2000 Hz; none for noise or chords). `shape: true` marks the render as a sound effect, so the song-mix warnings (`Loud`, `Quiet`, `Dull`, `Bass-heavy`, `Sub-heavy`, `Thin mids`, flat sections, `leadQuiet`, `longPattern`, `severalParts`, `unused`, `dry`, `dynamicStatic`, section markers) are left out; clipping, true peak, mono and silence stay. `loop: true` adds `mix.seam` `{levelJumpDb, stepDb, click, fix}`: the jump from the last sample to the first. It is measured on the loop as the exported file plays (a pattern renders three times and the middle pass is the loop, so tails and pre-strokes land where a game plays them), and a hit that starts on step 0 is not a click: only a step beyond the start onset is. With `patternId`, `loop: true` renders all the bars of the pattern, an empty last bar included. A one-shot render of a pattern ends where its last note ends, rounded up to a beat, with no tail: make the longest note cover the whole sound.
+`shape: true` adds a `shape` to each stem (null if silent): `onsetMs`, `peakMs`, `peakDb`, `decay20Ms` and `decay40Ms` (time from the peak until the level is 20 or 40 dB down), `lengthMs` (until −60 dBFS) and `pitch` (up to 6 points `{ms, hz}`: up to 3 from the first 150 ms after the onset, 150–2000 Hz in 12 ms windows, so a hit that starts at once shows a point within about 20 ms, then up to 3 later ones, 60–2000 Hz; none for noise or chords). `shape: true` marks the render as a sound effect, so the song-mix warnings (`Loud`, `Quiet`, `Dull`, `Bass-heavy`, `Sub-heavy`, `Thin mids`, flat sections, `leadQuiet`, `longPattern`, `severalParts`, `unused`, `dry`, `dynamicStatic`, section markers) are left out; clipping, true peak, mono and silence stay. `loop: true` adds `mix.seam` `{levelJumpDb, stepDb, click, fix}`: the jump from the last sample to the first. It is measured on the loop as the exported file plays (a pattern renders three times and the middle pass is the loop), and a hit that starts on step 0 is not a click: only a step beyond the start onset is. With `patternId`, `loop: true` renders all bars of the pattern, an empty last bar too. A one-shot render of a pattern ends where its last note ends, rounded up to a beat, with no tail: make the longest note cover the whole sound.
 
 `change` compares only with the last render of the same target and bar range; a render of another range has nothing to compare with. The `Loud` warning, without `targetLufs`, fires only above −9 LUFS: check −13 yourself (the final `lufs` row below).
 
@@ -65,7 +65,7 @@ If the user has a reference audio file (optional, one is enough): import it (Fil
 
 `unused` (skippable): channels that play no notes in any placed pattern and have no audio clips, for example a Clap left by `add_kit`. Delete them with `delete_channel`, or write notes for them. `clash` is one warning for all pairs; `clashes` keeps one row per pair. `clash` looks only below 500 Hz; masking higher up is `masked`: a line stem gets `heardPct` (its energy share, 315–6300 Hz, in third-octave cells where it is at most 3 dB under all other stems together, either side), and under 25 also `maskedAtHz` and `maskedBy`. A fader up also raises `heardPct`, so read it with the part's `lu`: room is a better `heardPct` at the same `lu`.
 
-The numbers catch breakage, not music. The user's ears decide whether the track is good.
+The numbers catch breakage, not music. The user's ears decide.
 
 ## Related
 
