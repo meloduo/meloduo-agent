@@ -46,7 +46,7 @@ Contemporary R&B: intimate, lush chords, a slow groove, the voice on top. The vo
 | Role | Preset candidates | Key numbers | Guide |
 |---|---|---|---|
 | keys | Keys Electric piano, Wurly, Soft keys; Keys/R&B Neo soul keys | extended voicings, the main harmony | role-keys |
-| bass | `voice` "808" Classic, Sub, Long trap; Bass Clean sub | soft, little `drive`, follows the root | role-808, role-sub-bass |
+| bass | `voice` "808" Deep, Warm, Classic, Sub, Long trap; Bass Clean sub | soft, little `drive`, follows the root | role-808, role-sub-bass |
 | pad | Pad Warm pad, Lo-fi pad; Strings String pad | quiet, under the hook | role-pad |
 | topline | Lead/Pop Vocal lead; Bell Glass bell; Lead/Hip-hop Trap flute | with the user's consent; centre, loudest | role-vocal-substitute, role-lead |
 | drums | Trap kit or 808 kit | under the topline | role-snare-clap, role-hats-cymbals |
@@ -56,7 +56,7 @@ Contemporary R&B: intimate, lush chords, a slow groove, the voice on top. The vo
 - The vocal or topline sits in the centre and loudest; long Plate or Hall reverb and delay throws on it (tool-reverb, tool-delay).
 - Backing parts and pads wide; drums below the vocal.
 - Keys with a short room; the Electric piano's built-in tremolo is part of the sound.
-- A soft 808: low `drive`, enough `presence` to be heard on phones (role-808).
+- A soft 808: Deep or Warm, low `drive`; `presence` 0.35 and `tone` 3–5 kHz to be heard on phones (role-808).
 - Master at −14 LUFS; a loud master only when the user asks (targets: craft-loudness-lufs).
 
 ## Reference core

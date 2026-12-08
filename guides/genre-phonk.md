@@ -43,7 +43,7 @@ Use it for drift phonk (fast, aggressive, cowbell melody, distorted 808) and Mem
 | Role | Preset candidates | Key numbers | Role guide |
 |---|---|---|---|
 | cowbell melody | Lead/Phonk Phonk cowbell (a synth, not a drum) | in key, eighths and sixteenths, register 72–96 | role-lead |
-| 808 | 808 Phonk, Distorted, Rage | `drive` high, `presence` up; tuned to the cowbell root | role-808 |
+| 808 | 808 Phonk, Distorted, Rage | `drive` 0.6–0.9, `presence` 0.5; tuned to the cowbell root | role-808 |
 | kick | Trap or 808 kit | short and heavy, clicky | role-kick |
 | snare, clap | Trap kit snare and clap layered | distorted, bright | role-snare-clap |
 | hats | Trap kit hats | rolls, velocity 60–120 | role-hats-cymbals |

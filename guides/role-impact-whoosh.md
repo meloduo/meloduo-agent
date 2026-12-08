@@ -24,7 +24,7 @@ Each layer on its own channel. One sound is one pattern; all layers' notes at st
 
 **Punch / body hit** (150–400 ms total). Body: a sine-like kick (`punch` exists on the Electronic kick only; on a synth use env2 → `pitch`) dropping about one octave in 30–60 ms, low end 60–120 Hz. Slap: noise 1–5 kHz for 10–30 ms. Optional cloth swish before it (see whoosh).
 
-**Heavy impact.** Add the 808 sub at 30–60 Hz, hold the note to its length; short Room or Plate send on the body only, tail up to 1 s. If the stem shows `thin808`, raise `presence`.
+**Heavy impact.** Add the 808 sub at 30–60 Hz, hold the note to its length; short Room or Plate send on the body only, tail up to 1 s. If the stem shows `thin808`, raise `presence` to 0.5–0.7 and `tone` to 6–8 kHz.
 
 **Whoosh** (200–800 ms). Synth `noise` 1, filter Band-pass (SVF), `cutoff` swept up then down, for example 300 Hz → 3 kHz → 500 Hz, with a matching amp swell; use env2 → `cutoff` plus an amp envelope, or a short `cutoff` lane in the song. A tonal layer with a falling pitch (env → `pitch`) adds a doppler feel. For a pass-by the peak sits in the middle (`peakMs` about half of `lengthMs`).
 
