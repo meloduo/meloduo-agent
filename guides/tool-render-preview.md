@@ -15,7 +15,7 @@ description: Read render_preview: stems, bands, spectrum, what numbers show and 
 - `activePct`: the share of 50 ms windows within 30 dB of the stem's loudest window, the tails of its sends included. It tells rhythm, not level;
 - `stereo`, unless the part is mono.
 
-`channelIds` returns only those channels (and their spectrum) and adds `fxPeakDb`: the peak after the plugins, before the fader. Above 0 is not clipping; it matters only for a channel limiter `ceiling`. To compare presets or params of one channel, call `compare_sounds`: it renders each candidate alone, keeps the plugins, does not match levels and changes nothing; `differs` names the three third-octaves where each candidate differs most from the first.
+`channelIds` returns only those channels (and their spectrum) and adds `fxPeakDb`: the peak after the plugins, before the fader. Above 0 is not clipping; it matters only for a channel limiter `ceiling`. To compare presets or params of one channel, call `compare_sounds`: it renders each candidate alone, keeps the plugins (guitar presets: own rig), does not match levels and changes nothing; `differs` names the three third-octaves where each candidate differs most from the first.
 
 `dynamics` has one row per working comp, limit, duck, gate, dynamic EQ band and `sat`: `maxDb` and `meanDb` are how deep it cuts (for `sat`, how far the peaks go into the clip), `activePct` how often. An EQ band row has `detector` (set the threshold by it). A comp row has `style`; `direction` boost or boost and cut says the dB include a lift. `space`: `wetLu` is a reverb tail against the mix; `dry` means no reverb or delay is heard.
 

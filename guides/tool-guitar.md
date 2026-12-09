@@ -43,7 +43,7 @@ A note can carry `art`: `golpe` (a hand knock on the body; pitch and length do n
 - Rumba: `{"channelId":"c7","chords":"Em D | C B7","rhythm":"D.UC GUDC D.UC GURU","unit":"1/16"}` (`phrygian_dominant` in `set_scale` for flamenco and Spanish keys). For rumba rhythm guitar set `strum` (0–80 ms, default 14) to 12–22 ms: a tight rasgueado. Above 30 ms the strum drags behind the beat. A ballad can go to 25–35 ms; fingerpicking uses 0.
 - Pop strum: `{"channelId":"c7","chords":"C G | Am F","rhythm":"D... D.U. .U.U D.U.","unit":"1/16"}`.
 - Vary a section for one instrument with `clone_pattern` and `channelIds` (copy only the guitar's notes), then edit the copy.
-- `~` does nothing on a guitar yet: no slides, bends, vibrato or hammer-ons.
+- `~` with `legato` On: hammer-on; `@bend`: a bend (role-lead-guitar).
 
 ## Guitar view
 

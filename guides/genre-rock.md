@@ -93,7 +93,7 @@ Role guides: role-rhythm-guitar, role-lead-guitar, role-bass-guitar, role-kick, 
 ## Engine limits for this genre
 
 - No vocals: the riff and the lead guitar carry the hook (role-vocal-substitute). Leave room for a vocal if the user may add one.
-- No bends or vibrato on the guitar: a quick grace note a step below (a 1/32 note) stands in for a bend.
+- A lead bends with `@bend` on a single note and has vibrato on long notes (role-lead-guitar); rhythm presets have no vibrato.
 - No room microphones: a Room reverb bus on the drums stands in.
 
 The tempo, harmony and mix numbers are estimates from typical records of the style, not measured from sources.

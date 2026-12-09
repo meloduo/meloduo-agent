@@ -41,7 +41,7 @@ description: The guitar chain: gate, drive, amp models and cabinets, genre amp p
 - `cab` 0 Off, 1–4 filter cabs (1x12, 2x12, 4x12, 8x10 for bass), 5–9 IR cabs: 1x12 Open US, 2x12 Blue UK, 2x12 Jazz, 4x12 Vintage, 4x12 Modern.
 - `mic` (Dynamic, Ribbon, Condenser) and `micPos` (0…1) act on cabs 5–9 in every model.
 - Automatable: numbers only. `model`, `cab`, `mic`, `micPos` are not.
-- Amp presets. Old, unchanged: Clean, Funk clean, Crunch, Lead, Chug, Bass grit, Lo-fi box. Genre: Glass clean, Jangle, Edge, Blues edge, Chime edge, Funk glass, Stack crunch, Punk, Grunge, Modern metal, Bass clean 8x10 (the amp of the Post-punk bass rig).
+- Amp presets. Old, unchanged: Clean, Funk clean, Crunch, Lead, Chug, Bass grit, Lo-fi box. Genre: Glass clean, Jangle, Edge, Blues edge, Chime edge, Funk glass, Stack crunch, Punk, Grunge, Modern metal, Bass clean 8x10 (the amp of the Post-punk bass rig), Solo lead (the amp of the Solo lead rig).
 - Rhythm high gain: gate first, then drive in Overdrive mode (low `drive`, `level` up) before the amp, then Modern metal or Lead US.
 
 ## Rigs
@@ -70,7 +70,7 @@ description: The guitar chain: gate, drive, amp models and cabinets, genre amp p
 | Stadium delay | comp Smooth lead, amp Chime edge, delay Dotted eighth, reverb Classic / Hall |
 | Neo-soul | comp Smooth lead, amp Glass clean, chorus Subtle widen, reverb Room / Wood room |
 | Lo-fi guitar | amp Lo-fi box, chorus Vibrato, reverb Classic / Small room |
-| Solo lead | drive Clean boost (`drive` 15, `level` 0), amp Lead US (`gain` 34, `mid` 4, `treble` −8, `presence` 0, cab 2x12), delay Dotted eighth, reverb Classic / Plate |
+| Solo lead | drive Clean boost (`drive` 15, `level` 0), amp `Solo lead` = Lead US (`gain` 34, `mid` 4, `treble` −8, `presence` 0, cab 2x12), delay Dotted eighth, reverb Classic / Plate |
 | Pop-punk | gate Soft, drive Tighten, amp Punk, reverb Classic / Small room |
 | Stoner fuzz | drive Wall fuzz, amp Grunge, reverb Classic / Small room |
 | Djent | gate Tight, drive Tighten, amp Modern metal |
