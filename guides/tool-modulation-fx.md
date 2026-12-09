@@ -11,12 +11,13 @@ description: The chorus, flanger and phaser mixer effects: parameters, presets b
 
 ## Chorus
 
-- Params: `mode` Classic, Dimension or Ensemble; `voices` 1–4; `rate`, `depth`, `delay` ms, `feedback` −0.8…0.8, `spread`, `lowcut`, `tone`, `mix`.
-- Presets: BBD I, BBD II, Dimension, Post-punk bass, Post-punk clean guitar, Shoegaze wash, 80s synth pad, Ensemble strings, Subtle widen, Vibrato, Lo-fi wow (mono tape drift), Keys chorus (electric piano, keys).
+- Params: `mode` Classic, Dimension, Ensemble or Rotary; `voices` 1–4; `rate`, `depth`, `delay` ms, `feedback` −0.8…0.8, `spread`, `lowcut`, `tone`, `mix`.
+- Presets: BBD I, BBD II, Dimension, Post-punk bass, Post-punk clean guitar, Shoegaze wash, 80s synth pad, Ensemble strings, Subtle widen, Vibrato, Lo-fi wow (mono tape drift), Rotary slow and Rotary fast (organ speaker), Keys chorus (electric piano, keys).
 - Bass: "Post-punk bass" (Peter Hook style). Keep `lowcut` 120–200 so the lows stay dry and centred. Never chorus a sub-bass or an 808 without `lowcut` (craft-low-end-mono).
 - Clean guitar: "Post-punk clean guitar" (Cure, Joy Division jangle), or BBD I or II at `mix` 0.4–0.5.
 - Pads and strings: "80s synth pad", "Ensemble strings", "Shoegaze wash".
 - A synth with heavy unison already has width: use "Subtle widen" or skip the chorus.
+- Rotary mode is a rotary speaker for organs: `rate` is the horn speed in Hz (0.8 slow, 6.7 fast; a change glides like the speed switch of a real cabinet), `depth` the rotor depth, `spread` the stereo angle, `mix` 1. It ignores `voices`, `delay`, `feedback` and `tone`. Automate or switch `rate` between the two presets for the slow-to-fast ramp. Raise `depth` with care: the sample peak grows by 2 to 5 dB.
 - "Vibrato" has `mix` 1: a pure pitch wobble, no dry sound. Keep it off drums and the kick.
 
 ## Flanger
