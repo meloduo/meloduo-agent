@@ -25,7 +25,7 @@ export const ALIASES: Record<string, string> = {
   gate: 'tool-guitar-rig', drive: 'tool-guitar-rig', amp: 'tool-guitar-rig', rig: 'tool-guitar-rig', chorus: 'tool-modulation-fx', flanger: 'tool-modulation-fx', phaser: 'tool-modulation-fx', ott: 'tool-ott', 'de-esser': 'tool-ott', deesser: 'tool-ott', highlight: 'tool-highlight', 'secret-sauce': 'tool-highlight', 'post-punk': 'genre-post-punk', darkwave: 'genre-post-punk', coldwave: 'genre-post-punk', mud: 'craft-frequency-slots', 'kick-and-bass': 'craft-kick-bass', wet: 'craft-space-depth',
   width: 'craft-stereo-width', mono: 'craft-low-end-mono', hook: 'stage-hook', melody: 'craft-melody-motif', chords: 'craft-harmony-voicing',
   drill: 'genre-trap', kawaii: 'genre-future-bass', rock: 'genre-rock', 'hard-rock': 'genre-rock', 'classic-rock': 'genre-rock', punk: 'genre-pop-punk', 'lo-fi': 'genre-lofi', 'drum-and-bass': 'genre-dnb', garage: 'genre-uk-garage',
-  'euro-disco': 'genre-eurodisco', italo: 'genre-eurodisco', 'italo-disco': 'genre-eurodisco', 'euro-pop': 'genre-eurodisco',
+  '808-layering': 'craft-808-phone', 'small-speakers': 'craft-808-phone', 'euro-disco': 'genre-eurodisco', italo: 'genre-eurodisco', 'italo-disco': 'genre-eurodisco', 'euro-pop': 'genre-eurodisco',
 };
 
 type Guide = { id: string; axis: string; description: string; text: string };

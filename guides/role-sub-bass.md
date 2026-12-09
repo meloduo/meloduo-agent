@@ -16,7 +16,7 @@ description: Sub bass that owns the low end: a sine plus a quiet top, mono, in a
 - **One note at a time.** Play the chord root, one note per chord or per rhythm hit. Overlapping notes beat and blur.
 - **Length against the kick.** One part owns the sub at any moment (craft-kick-bass). If the kick is long, play the sub in the gaps. If the sub holds whole bars, the kick is short and clicky.
 - **Duck from the kick.** `duck` `depth` 2–4 dB to separate, 6–10 dB for a pump; `attack` 5–10 ms (a sine clicks if it is cut faster).
-- **Phones need a top.** A pure sine is inaudible on a phone or laptop speaker. Add a little saturation (a `sat` or `drive` effect, or a quiet second oscillator an octave up at `mixB` 0.1–0.3) so the stem shows some bass and lowMid, not only sub.
+- **Phones need a top.** A pure sine is inaudible on a phone or laptop speaker. Add a little saturation (a `sat` or `drive` effect, or a quiet second oscillator an octave up at `mixB` 0.1–0.3) so the stem shows some bass and lowMid, not only sub; check `phoneLu` above −18 (for an 808: craft-808-phone).
 - **Do not boost the sub by fader alone.** If `render_preview` warns `bassHeavy`, shorten the notes or lower the level before you add EQ.
 
 ## Meloduo recipe

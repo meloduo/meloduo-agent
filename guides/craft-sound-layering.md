@@ -49,4 +49,4 @@ No polarity invert and no sample-level time alignment: fix cancellation with cut
 
 ## Related
 
-`craft-frequency-slots`, `craft-kick-bass`, `craft-low-end-mono`, `tool-eq`, `tool-buses-sends`
+`craft-frequency-slots`, `craft-kick-bass`, `craft-low-end-mono`, `tool-eq`, `tool-buses-sends`, `craft-808-phone`

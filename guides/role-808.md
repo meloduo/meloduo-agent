@@ -1,6 +1,6 @@
 ---
 name: role-808
-description: Make an 808 heard on phones: tuning, note length, glide, drive, presence and kick separation.
+description: Make an 808 heard on phones: tuning, note length, glide, drive, harmonics and kick separation.
 ---
 
 # 808
@@ -27,12 +27,12 @@ Signs in the stem:
 - `crestDb` not too high (the tail holds its level);
 - no `clash` with the kick: the kick is short and clicky, the 808 long, or there is a `duck` from the kick.
 
-Why drive alone does not help: the harmonics of a low note (40–60 Hz) land at 80–250 Hz, which is bass again, not mid. `presence` gives the mids (soft harmonics that fall with their number; `tone` sets how fast); Soft, Tube or Hard `drive` and a `sat` on the channel do not. Fold gives them too, with a harsh sound.
+Why drive alone does not help: the harmonics of a low note (40–60 Hz) land at 80–250 Hz, which is bass again, not mid. `harmonics` gives the mids (a layer of the note's harmonics above 200 Hz that follows `tone` and the drive type; default 0.45, `phoneLu` of Trap −24 → −15); Soft, Tube or Hard `drive`, `presence` and a `sat` on the channel do not. Fold gives them too, with a harsh sound. If `thin808` fires, or the user cannot hear the 808 on a phone: craft-808-phone.
 
-Variants to compare: Trap as is; soft (Warm or Round, or Soft with `drive` 0.3, `presence` 0.2); phone-friendly (Bright trap); dirty (Distorted or Rage); with a different `punch` and `glide`.
+Variants to compare: Trap as is; soft (Warm or Round, or Soft with `drive` 0.3, `harmonics` 0.4); phone-friendly (Bright trap, or `harmonics` 0.6–0.7); dirty (Distorted or Rage); with a different `punch` and `glide`.
 
 An 808 dive for a transition: the last note before the drop is long, and the next one an octave lower overlaps it (`-12t`). `glide` sets the dive speed: a long overlap does not slow it. For a dive slower than the other slides, raise the `glide` curve before the drop (`set_automation` on the 808 channel, param `glide`) and add a long overlapping note an octave lower.
 
 ## Related
 
-`tool-808`, `craft-kick-bass`, `tool-sidechain-duck`, `role-kick`
+`tool-808`, `craft-808-phone`, `craft-kick-bass`, `tool-sidechain-duck`, `role-kick`

@@ -9,17 +9,18 @@ description: Read render_preview: stems, bands, spectrum, what numbers show and 
 
 `render_preview` with stems gives for each channel:
 - `bands`: energy shares: sub 20–60 Hz, bass 60–250, lowMid 250–500, mid 500–2000, highMid 2–6 kHz, high 6 kHz+;
-- `lufs` (gated BS.1770 loudness of the stem alone: 400 ms blocks, −70 absolute and −10 LU relative gates), `peakDb`, `crestDb` (the gap between peak and average: large for a percussive sound, small for a squashed or sustained one);
+- `lufs` (gated BS.1770 loudness of the stem alone), `peakDb`, `crestDb` (the gap between peak and average: large for a percussive sound, small for a squashed or sustained one);
 - `spectrum: true`: 29 third-octave bands in dB (`spectrumHz`), 0 dB = that stem's or the mix's own loudest band, to see a bump, a hole or the slope;
 - `lu`: the stem's loudness (ungated, over the whole stem window) against the sum of all stems, which is the mix before the master chain; `mix.stemSumLufs` is that sum, and `mix.drumsLu` is the drum stems together. Read it to balance parts;
+- `phoneLu` (mix, stems, `compare_sounds` candidates): loudness through a phone-speaker curve minus full-range loudness, in LU, 0 or below; under −18 a phone does not play the part (`thin808` for an 808: craft-808-phone);
 - `activePct`: the share of 50 ms windows within 30 dB of the stem's loudest window, the tails of its sends included. It tells rhythm, not level;
 - `stereo`, unless the part is mono.
 
 `channelIds` returns only those channels (and their spectrum) and adds `fxPeakDb`: the peak after the plugins, before the fader. Above 0 is not clipping; it matters only for a channel limiter `ceiling`. To compare presets or params of one channel, call `compare_sounds`: it renders each candidate alone, keeps the plugins (guitar presets: own rig), does not match levels and changes nothing; `differs` names the three third-octaves where each candidate differs most from the first.
 
-`dynamics` has one row per working comp, limit, duck, gate, dynamic EQ band and `sat`: `maxDb` and `meanDb` are how deep it cuts (for `sat`, how far the peaks go into the clip), `activePct` how often. An EQ band row has `detector` (set the threshold by it). A comp row has `style`; `direction` boost or boost and cut says the dB include a lift. `space`: `wetLu` is a reverb tail against the mix; `dry` means no reverb or delay is heard.
+`dynamics` has one row per working comp, limit, duck, gate, dynamic EQ band and `sat`: `maxDb` and `meanDb` are how deep it cuts (for `sat`, how far the peaks go into the clip), `activePct` how often. An EQ band row has `detector`; a comp row has `style`, and `direction` boost or boost and cut says the dB include a lift. `space`: `wetLu` is a reverb tail against the mix; `dry` means no reverb or delay is heard.
 
-Stems render without the master chain but with the master fader; the mix `lufs` is after the master chain: read `lu` per stem (craft-gain-staging-balance), never a stem against the mix `lufs`. A long song measures the stems in about 40 s (`stemsWindow`): it starts at a section marker (or at a multiple of 4 bars without markers), so a small level change does not move it, but a new marker can. Compare parts from one render or one `fromBar`–`toBar` range, never across ranges.
+Stems render without the master chain but with the master fader; the mix `lufs` is after the master chain: read `lu` per stem (craft-gain-staging-balance), never a stem against the mix `lufs`. A long song measures the stems in about 40 s (`stemsWindow`): it starts at a section marker (or at a multiple of 4 bars without markers), so only a new marker moves it. Compare parts from one render or one `fromBar`–`toBar` range, never across ranges.
 
 What these numbers show:
 - "just a sub": almost all energy in sub, nothing in mid and above; on a phone the sound is gone;
@@ -30,7 +31,7 @@ What these numbers show:
 
 What the numbers do not show: attack character, movement over time, "beauty". There, rely on the recipe and your own parameter changes.
 
-`shape: true` adds a `shape` to each stem (null if silent): `onsetMs`, `peakMs`, `peakDb`, `decay20Ms` and `decay40Ms` (time from the peak until the level is 20 or 40 dB down), `lengthMs` (until −60 dBFS) and `pitch` (up to 6 points `{ms, hz}`: up to 3 from the first 150 ms after the onset, 150–2000 Hz in 12 ms windows, so a hit that starts at once shows a point within about 20 ms, then up to 3 later ones, 60–2000 Hz; none for noise or chords). `shape: true` marks the render as a sound effect, so the song-mix warnings (`Loud`, `Quiet`, `Dull`, `Bass-heavy`, `Sub-heavy`, `Thin mids`, flat sections, `leadQuiet`, `longPattern`, `severalParts`, `unused`, `dry`, `dynamicStatic`, section markers) are left out; clipping, true peak, mono and silence stay. `loop: true` adds `mix.seam` `{levelJumpDb, stepDb, click, fix}`: the jump from the last sample to the first. It is measured on the loop as the exported file plays (a pattern renders three times and the middle pass is the loop), and a hit that starts on step 0 is not a click: only a step beyond the start onset is. With `patternId`, `loop: true` renders all bars of the pattern, an empty last bar too. A one-shot render of a pattern ends where its last note ends, rounded up to a beat, with no tail: make the longest note cover the whole sound.
+`shape: true` adds a `shape` to each stem (null if silent): `onsetMs`, `peakMs`, `peakDb`, `decay20Ms` and `decay40Ms` (time from the peak until the level is 20 or 40 dB down), `lengthMs` (until −60 dBFS) and `pitch` (up to 6 points `{ms, hz}`: 3 from the first 150 ms after the onset (150–2000 Hz, 12 ms windows), then 3 later ones (60–2000 Hz); none for noise or chords). `shape: true` marks the render as a sound effect, so the song-mix warnings (`Loud`, `Quiet`, `Dull`, `Bass-heavy`, `Sub-heavy`, `Thin mids`, flat sections, markers and the part warnings) are left out; clipping, true peak, mono and silence stay. `loop: true` adds `mix.seam` `{levelJumpDb, stepDb, click, fix}`: the jump from the last sample to the first. It is measured on the loop as the exported file plays (a pattern renders three times and the middle pass is the loop), and a hit that starts on step 0 is not a click: only a step beyond the start onset is. With `patternId`, `loop: true` renders all bars of the pattern. A one-shot render ends where its last note ends, rounded up to a beat, with no tail: make the longest note cover the whole sound.
 
 `change` compares only with the last render of the same target and bar range; a render of another range has nothing to compare with. The `Loud` warning, without `targetLufs`, fires only above −9 LUFS: check −13 yourself (the final `lufs` row below).
 
@@ -58,6 +59,7 @@ If the user has a reference audio file (optional, one is enough): import it (Fil
 | Mix slope, mean 100–160 Hz to mean 3150–5000 Hz | about −10 dB (−6…−14, proposal) | below −15 dark, above −5 harsh (craft-mix-diagnosis) |
 | Channel limiter, `maxDb` | 2–4 dB | above 6: raise `ceiling` |
 | Compressor, average reduction | 2–6 dB | from 8 dB |
+| 808 or bass stem `phoneLu` | −15…−11 | under −18 (`thin808`) |
 | `stereo.correlation` | above +0.3 | below 0 for long |
 | `monoLossDb` | absolute value under 3 dB | from 4 dB |
 | `lowSidePct` | 0–5 % | from 10 % |

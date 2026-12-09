@@ -29,7 +29,7 @@ No more than four inserts per channel. Correction numbers (EQ, comp): craft-gain
 | Snare, clap | eq → comp Punch → optional sat Tube | Room | trap: dry, reverb only as a throw |
 | Hats, percussion | eq | Echo 1/16 quietly, pingpong on percussion | lo-fi: sat Tube |
 | Bass | eq → comp El-Op → duck from the kick → sat on the mids if the bass must read on a phone | none | house: duck release 1/8–1/4 |
-| 808 | its own `drive` and `presence` in `set_808`; no `sat` needed on the channel | none | separate it from the kick with notes and duck |
+| 808 | its own `drive` and `harmonics` in `set_808`; no `sat` needed on the channel | none | separate it from the kick with notes and duck |
 | Pad, chords | eq → comp style Smooth (preset Smooth / Pad leveler) or none → chorus or width 110–140 % (width needs a stereo source) → duck 3–6 dB (EDM) | Hall | lo-fi: sat Tube and High cut 6–10 kHz |
 | Lead, hook | eq → comp style Vocal or Opto (presets Opto / Vocal smooth, Vocal / Lead upfront) → light sat Soft → delay 1/8D or 1/4 with a low `mix` | Hall, Echo, Throw | trance: 1/8D is already in the presets |
 | Pluck, arp | eq → delay 1/8D or 1/16 pingpong, feedback 0.3–0.45 | Hall | EDM: duck 3–6 dB |

@@ -55,7 +55,7 @@ Trap is straight: hats 0–16, kick and snare 0 (craft-groove-swing). The groove
 
 | Genre | Role | Candidates | Edit for character |
 |---|---|---|---|
-| Trap | 808 | `voice` "808": Trap, Long trap, Drill slide; Hard trap, Memphis, Distorted for dirt | `presence` 0.25–0.6 (Bright trap for phones), `glide` on overlapping notes |
+| Trap | 808 | `voice` "808": Trap, Long trap, Drill slide; Hard trap, Memphis, Distorted for dirt | `harmonics` 0.45–0.65 (Bright trap for phones), `glide` on overlapping notes |
 | | melody | "Bell / Hip-hop / Trap bell"; "Pluck / Hip-hop / Trap pluck"; "Lead / Hip-hop / Trap flute"; "Bell / Music box"; "Pad / Choir pad"; "Strings / Pizzicato"; "Lead / Phonk / Phonk cowbell" | lower cutoff, dark reverb |
 | | drums | kit "Trap" (its hat voice for rolls) | 1/32 rolls |
 
@@ -93,7 +93,7 @@ Trap is straight: hats 0–16, kick and snare 0 (craft-groove-swing). The groove
 - The kick and the 808 fight in the sub.
 - Rolls everywhere, without phrase logic.
 - Too many melodic layers.
-- A pure-sine 808 that disappears on phones: raise `presence` (role-808).
+- A pure-sine 808 that disappears on phones (`phoneLu` under −18): raise `harmonics` (craft-808-phone).
 
 ## Engine limits for this genre
 

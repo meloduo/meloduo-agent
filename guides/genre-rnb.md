@@ -56,7 +56,7 @@ Contemporary R&B: intimate, lush chords, a slow groove, the voice on top. The vo
 - The vocal or topline sits in the centre and loudest; long Plate or Hall reverb and delay throws on it (tool-reverb, tool-delay).
 - Backing parts and pads wide; drums below the vocal.
 - Keys with a short room; the Electric piano's built-in tremolo is part of the sound.
-- A soft 808: Deep or Warm, low `drive`; `presence` 0.35 and `tone` 3–5 kHz to be heard on phones (role-808).
+- A soft 808: Deep or Warm, low `drive`; `harmonics` 0.55–0.6 (a dark `tone` needs it) or `tone` 3–5 kHz with 0.4–0.45 to be heard on phones (role-808).
 - Master at −14 LUFS; a loud master only when the user asks (targets: craft-loudness-lufs).
 
 ## Reference core
