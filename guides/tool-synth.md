@@ -20,10 +20,10 @@ Presets live in folders (Bass, Lead, Pad, Pluck, Keys, Bell, Brass, Strings, Org
 ## Synth voice and hook timbre
 
 - `mode`: Poly (chords; `poly` is how many notes at once), Mono, Legato. Chords in Mono and Legato sound as one note: the tools warn.
-- `glide` works in Mono and Legato. In Mono every note glides, even after a rest, which sounds like meowing. In Legato only a note that overlaps the next by at least a step glides. Use Legato for a melody. Mono with glide only when the genre wants it (G-funk, acid).
+- `glide` works in Mono and Legato; the slide is an analog RC curve (fast first, then settling) that covers 95 % of the interval in `glide` ms. In Mono every note glides, even after a rest, which sounds like meowing. In Legato only a note that overlaps the next by at least a step glides. Use Legato for a melody. Mono with glide only when the genre wants it (G-funk, acid).
 - A filter envelope `envAmt` above 0.5 quacks on short notes. For a hook in eighths and sixteenths use 0.2–0.4; an acid 303 wants the quack (role-mid-bass).
 - Do not put a pitch envelope (env2 → pitch), a formant filter, vowels or Screech on a melody without a genre reason (dubstep, riddim).
-- `oscPhase` Reset starts the oscillators at phase 0 on every note, so a detuned lead meows even without an envelope. Free gives each note its own phase. Leads, pads, strings and organs already use Free. For a lead from an old project set `"oscPhase":"Free"` and `detune` no higher than 4.
+- `oscPhase` Reset starts the oscillators at phase 0 on every note, so a detuned lead meows even without an envelope. Free gives each note its own phase. Leads, pads, strings, organs, most keys and most plucks and arps use Free; basses, bells, Toy piano, Clav, Synth piano and the short plucks and arps (Comb, Harp, Lo-fi, Pluck arp, Classic pluck, Sequence arp, Fast chip arp) keep Reset. Every voice also varies by a few cents and a few percent of cutoff and envelope time, so even Reset notes are not sample-identical. For a lead from an old project set `"oscPhase":"Free"` and `detune` no higher than 4.
 - `voicesStolen` in `render_preview`: raise `poly` or shorten the release.
 - Unison: `unison` applies to all oscillators; `uniA`, `uniB`, `uniC` set it per oscillator (0 means shared). A supersaw on A (`uniA` 7) with B in the centre (`uniB` 1) gives width without a muddy low end. On a bass, give one voice to the oscillator that holds the low end.
 

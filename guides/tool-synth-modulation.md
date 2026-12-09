@@ -31,7 +31,7 @@ The `mods` matrix in `set_synth`: amount −1…1 is a share of the target's ran
 | Plucked string, metal | Comb pluck (Comb, `keytrack` 1, `cutoff` 261.63); resonance sets the ring length |
 | Phaser pad | Notch pad (SVF Notch, a free slow LFO on the filter); `f2Model` HP 150 Hz; or a phaser effect on the channel (tool-modulation-fx) |
 | Two filters | `f2Model`; `fRoute` 0 in series (band), 1 in parallel |
-| Fast sweep without steps | any model except Classic |
+| Fast sweep without steps | any model |
 
 ## Archetypes: macros and movement
 
