@@ -5,7 +5,19 @@ description: Lead or melody guitar and clean picked parts: lead tone, octave mel
 
 # Lead guitar
 
-Lead guitar: Lead with more `gain` than the rhythm, even more mids, a 1/4 or 1/8D echo on a send. Over a guitar wall it needs its own range: cut the rhythm guitars 2–4 dB where the lead's presence sits (1.5–3 kHz), and no synth lead in the same register at the same time. Check `heardPct` in `render_preview`. For a lead amp use Lead US or drive in Overdrive mode before the amp (tool-guitar-rig).
+Lead guitar: take the rig `Solo lead` (drive Clean boost at `drive` 15, amp Lead US at `gain` 34, 2x12 cab, echo, plate) or the preset `Lead` (dark neck lead, Classic `gain` 40, `bass` −6, `treble` +4). Over a guitar wall it needs its own range: cut the rhythm guitars 2–4 dB where the lead's presence sits (1.5–3 kHz), and no synth lead in the same register at the same time. Check `heardPct` in `render_preview`.
+
+## Gain and tone
+
+- A single note enters the amp about 15 dB lower than a chord, so a lead amp needs about 10 dB more `gain` than the rhythm: Crunch UK 36–40, Lead US 32–36. Render the stem with `render_preview` and check that a held note keeps its level for about 2 s.
+- No gate on a lead: a gate before the drive closes on a held high note after about 1.5 s. If you need one, use a long `release` and `range` 20–30 dB.
+- No Overdrive mode before a lead that plays above B4: that pedal adds gain only above 720 Hz, so high notes lose their fundamental. Use Boost mode for more push.
+- Fizz: `treble` −3…−8, `presence` 0, cab 2x12 or 1x12 Open US. Do not use 4x12 Modern or 4x12 Vintage for a lead.
+
+## Playing
+
+- Vary the velocity: picked accents 105–115, passing notes 80–90.
+- The guitar voice has no bend, vibrato or legato yet. A bend is not possible: write the target note as a plain note. Do not fake it with a grace note below it, that sounds like a second pick.
 
 ## Meloduo recipe
 

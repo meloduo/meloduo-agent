@@ -21,7 +21,7 @@ description: The guitar instrument: presets, parts and how to write them, chords
 - Fix `add_notes` range and fingering warnings right away: revoice the chord or shift `position`.
 - A double: role-rhythm-guitar.
 - `humanize` blurs chord timing; `feel` shifts it (below 0 rushes).
-- Amp: `gain` crunch 20, lead 30, above 34 aliasing. A 4x12 cabinet gives more low end, 1x12 is brighter, 8x10 is for bass. A bass without an amp is a clean DI; for dirt take the rig Rock or Metal bass. Amp models, gate, drive and rig presets: `tool-guitar-rig`.
+- Amp: `gain` crunch 20, lead 34–40 (a single note needs about 10 dB more than a chord; role-lead-guitar). 4x12 is fuller, 1x12 brighter, 8x10 for bass. A bass without an amp is a clean DI; for dirt take the rig Rock or Metal bass. Amp models, gate, drive and rig presets: `tool-guitar-rig`.
 - Ranges: guitar 40–86 (Electric; Steel 40–84, Nylon 40–83), bass 28–64, banjo 50–89, ukulele 60–84, mandolin 55–96.
 
 ## Articulations
@@ -30,10 +30,10 @@ A note can carry `art`: `golpe` (a hand knock on the body; pitch and length do n
 
 - In `lines` write the suffix `@golpe`, `@chuck`, `@rasgueado`, `@scrape`, `@roll` or `@rasg3` after the pitch: `E2m@chuck . E2m@chuck .`, `x@golpe`. `get_project_state` with notation writes them back the same way.
 - In `notes` pass `art`; `edit_notes` sets it, `art: "none"` clears it.
-- Flamenco and rumba: a `golpe` on the off-beats or the beat that the palmas would hit, a `rasgueado` chord on the downbeat of the phrase, plain notes or arpeggios between. Keep a golpe at velocity 60–90 so it stays a knock, not a drum. For rumba strums use `Nylon rumba` (nail, 8 % of energy at 2–6 kHz; `Nylon bossa` is a thumb, dark in a Latin mix); keep `hardness` ≤ 0.6, `noise` ≤ 0.2: at 0.65 and 0.35 the strums turn harsh. `L` (roll) is a tremolo for a short burst or a held climax chord, not for every held chord: a chord that should just ring is `D...` or `R...`.
+- Flamenco and rumba: a `golpe` on the off-beats or the beat that the palmas would hit, a `rasgueado` chord on the downbeat of the phrase, plain notes or arpeggios between. Keep a golpe at velocity 60–90, a knock not a drum. For rumba strums use `Nylon rumba` (nail, 8 % of energy at 2–6 kHz; `Nylon bossa` is a thumb, dark in a Latin mix); keep `hardness` ≤ 0.6, `noise` ≤ 0.2: at 0.65 and 0.35 the strums turn harsh. `L` (roll) is a tremolo for a short burst or a held climax chord, not for every held chord: a chord that should just ring is `D...` or `R...`.
 - Funk and folk: a `chuck` on the backbeat (steps 4 and 12 of 16) with open chords on the others. A `scrape` on a bar's last step leads into the next chord.
 - Notes of one step are grouped by `art`: a plain note plays plainly beside a chuck chord. A chuck or scrape note alone on its step plays all open strings; beside other notes it plays just its own.
-- Use them sparingly: one or two per bar, or the part sounds like percussion.
+- Use them sparingly: one or two per bar.
 
 ## Chord shapes and strum rhythm
 
@@ -43,7 +43,7 @@ A note can carry `art`: `golpe` (a hand knock on the body; pitch and length do n
 - Rumba: `{"channelId":"c7","chords":"Em D | C B7","rhythm":"D.UC GUDC D.UC GURU","unit":"1/16"}` (`phrygian_dominant` in `set_scale` for flamenco and Spanish keys). For rumba rhythm guitar set `strum` (0–80 ms, default 14) to 12–22 ms: a tight rasgueado. Above 30 ms the strum drags behind the beat. A ballad can go to 25–35 ms; fingerpicking uses 0.
 - Pop strum: `{"channelId":"c7","chords":"C G | Am F","rhythm":"D... D.U. .U.U D.U.","unit":"1/16"}`.
 - Vary a section for one instrument with `clone_pattern` and `channelIds` (copy only the guitar's notes), then edit the copy.
-- `~` (slide) does nothing on a guitar yet: no slides or hammer-ons.
+- `~` does nothing on a guitar yet: no slides, bends, vibrato or hammer-ons.
 
 ## Guitar view
 

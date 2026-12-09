@@ -28,7 +28,8 @@ description: The guitar chain: gate, drive, amp models and cabinets, genre amp p
 
 - `mode`: Boost (clean gain, tone tilt), Overdrive (lows stay tight), Dist (rock, punk, grunge), Fuzz (Muff type: scooped mid, shoegaze).
 - Params: `drive`, `tone`, `level`, `mix`. Loudness holds while `drive` moves; `level` is the volume knob.
-- Presets: Clean boost, Blues push, Tighten, Grit, Wall fuzz, Solo boost (boost before the amp for a solo), Bass fuzz blend (fuzz on bass, `mix` 0.5 keeps the low end).
+- Presets: Clean boost, Blues push, Tighten, Grit, Wall fuzz, Solo boost (Overdrive mode; for a lead above B4 take Clean boost), Bass fuzz blend (fuzz on bass, `mix` 0.5 keeps the low end).
+- Lead: no Overdrive mode in front of a lead above B4 (gain only above 720 Hz, high notes lose their fundamental); use Boost mode. See role-lead-guitar.
 - Orientation: Overdrive before the amp, `drive` 0–3, `level` +6 tightens palm mutes; `drive` 8–15 is a blues push. Fuzz with `mix` 0.5 keeps the pick attack.
 
 ## Amp
@@ -41,7 +42,7 @@ description: The guitar chain: gate, drive, amp models and cabinets, genre amp p
 - `mic` (Dynamic, Ribbon, Condenser) and `micPos` (0…1) act on cabs 5–9 in every model.
 - Automatable: numbers only. `model`, `cab`, `mic`, `micPos` are not.
 - Amp presets. Old, unchanged: Clean, Funk clean, Crunch, Lead, Chug, Bass grit, Lo-fi box. Genre: Glass clean, Jangle, Edge, Blues edge, Chime edge, Funk glass, Stack crunch, Punk, Grunge, Modern metal, Bass clean 8x10 (the amp of the Post-punk bass rig).
-- High gain: gate first, then drive in Overdrive mode (low `drive`, `level` up) before the amp, then Modern metal or Lead US. Keep `gain` below 34 on Classic (aliasing).
+- Rhythm high gain: gate first, then drive in Overdrive mode (low `drive`, `level` up) before the amp, then Modern metal or Lead US.
 
 ## Rigs
 
@@ -69,7 +70,7 @@ description: The guitar chain: gate, drive, amp models and cabinets, genre amp p
 | Stadium delay | comp Smooth lead, amp Chime edge, delay Dotted eighth, reverb Classic / Hall |
 | Neo-soul | comp Smooth lead, amp Glass clean, chorus Subtle widen, reverb Room / Wood room |
 | Lo-fi guitar | amp Lo-fi box, chorus Vibrato, reverb Classic / Small room |
-| Solo lead | drive Blues push, amp Stack crunch, delay Dotted eighth, reverb Classic / Plate |
+| Solo lead | drive Clean boost (`drive` 15, `level` 0), amp Lead US (`gain` 34, `mid` 4, `treble` −8, `presence` 0, cab 2x12), delay Dotted eighth, reverb Classic / Plate |
 | Pop-punk | gate Soft, drive Tighten, amp Punk, reverb Classic / Small room |
 | Stoner fuzz | drive Wall fuzz, amp Grunge, reverb Classic / Small room |
 | Djent | gate Tight, drive Tighten, amp Modern metal |
