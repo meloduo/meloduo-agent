@@ -4,6 +4,13 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 
 ## Unreleased
 
+## 0.4.3 (2026-12-10)
+
+- Sound by code: guide `tool-render-sound` and recipes in `tool-render-sound-recipes` for the `render_sound` tool (result fields, errors, re-render into the same sample with `sampleId`).
+- 808: new presence and drive ranges, 20 presets; new guide `craft-808-phone` (the Harmonics knob, `phoneLu` in `render_preview`, parallel saturation, octave layers) so an 808 is heard on a phone.
+- Guitar: lead guides use the Solo lead rig with no gate; vibrato, legato hammer-ons and `@bend` notes; `compare_sounds` plays a guitar preset through its own rig.
+- Synth: drive holds its level (`driveComp`), the Analog params (`analog`, `sat`, `resoSat`), `velBright`, a preset change brings its own chain; chorus mode Rotary for organs.
+
 ## 0.4.2 (2026-12-07)
 
 - Router skill trimmed from 14.9 to 11 KB: game rows merged, "Style against the engine" moved to `craft-engine-limits`, vague sound words to `craft-feedback`, repeated rules cut.
