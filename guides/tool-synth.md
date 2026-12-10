@@ -7,7 +7,7 @@ description: Synth basics: presets and macros, voice modes, glide, unison per os
 
 ## How to set a sound
 
-1. `add_channel` synth (guitar, drum) with `preset`. It sets the parameters, the matrix, the macro names and the plugin chain in one edit. `set_synth` with a preset adds the same chain only when the channel has no plugins yet (result `chainAdded`); otherwise your plugins stay and a `hint` lists what the preset lacks. Presets are matched in loudness. `chain: false` leaves the preset plugins out (when the track has its own buses).
+1. `add_channel` synth (guitar, drum) with `preset`. It sets the parameters, the matrix, the macro names and the plugin chain in one edit. `set_synth` with a preset swaps the chain too: plugins of the old preset's chain are replaced by the new one (results `replaced`, `chainAdded`); plugins you added or edited stay (`kept`), and a `hint` names them with the `remove_effect` and `add_effect` steps. `changed` lists the params the call changed. `compare_sounds` plays a preset candidate through its own chain. Presets are matched in loudness. `chain: false` leaves the preset plugins out (when the track has its own buses).
 2. Macros: `set_synth` `macros` by name. 0 is as designed, 1 is all the way toward the name, −1 the opposite way (Brightness −0.5 is darker than the preset). Set them by mood rather than leaving them at 0.
 3. Parameter edits come after the macros. All parameters and ranges: `get_synth`.
 4. Write a choice parameter by name: `"arpRate":"1/16"`, `"lfoSync":"1/8"`, for delay `"sync":"1/8D"`. A macro can be named in `set_automation` (`"param":"Brightness"`).
@@ -37,7 +37,10 @@ Edits to choose from:
 - another filter model `fModel` (Ladder, Diode, SVF, Comb, Formant) or a second filter `f2Model`;
 - a row in the `mods` matrix (tool-synth-modulation);
 - an arp with an unusual `arpMode` or `arpRate`;
-- `driveMode` (Soft, Hard, Fold) and `drive` to match the track character (stage-track-card).
+- `driveMode` (Soft, Hard, Fold) and `drive` to match the track character (stage-track-card);
+- `driveComp` (Raw, Held): Held keeps the level near that of drive 0 when `drive` goes up (Classic, Soft and Hard within about 1 LU; Fold less tightly; Rumble bass about +2 LU), so you judge the tone, not the loudness; Raw lets the drive get louder;
+- `velBright` (0 to 1): how much harder notes get brighter (a shelf above 1.6 kHz); with `velFilter` it makes velocity audible on leads, plucks and pads;
+- group Analog: `analog` (drift and voice-to-voice variance), `sat` (mixer saturation before the filter), `resoSat` (how a loud signal damps the resonance), all 0 to 1 and 0.5 is the stock sound. You hear them as motion, not as a spectrum: check with `compare_sounds`.
 
 Apply the track character to every synth: analog warmth, digital clarity, lo-fi or aggression.
 
