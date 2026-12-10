@@ -138,7 +138,10 @@ server.setRequestHandler(CallToolRequestSchema, async ({ params }, extra) => {
       daemon!.send(JSON.stringify({ id, tool: params.name, args: params.arguments ?? {} }));
       extra.signal.addEventListener('abort', () => daemon?.send(JSON.stringify({ type: 'cancel', id })), { once: true });
     });
-    return { content: [{ type: 'text' as const, text: JSON.stringify(result) }] };
+    // A spectrogram comes as result.images (base64 PNG): MCP carries it as image content after its caption.
+    const { images, ...rest } = (result && typeof result === 'object' && !Array.isArray(result) ? result : {}) as { images?: { caption: string; mimeType: string; data: string }[] };
+    if (!images?.length) return { content: [{ type: 'text' as const, text: JSON.stringify(result) }] };
+    return { content: [{ type: 'text' as const, text: JSON.stringify(rest) }, ...images.flatMap((i) => [{ type: 'text' as const, text: i.caption }, { type: 'image' as const, data: i.data, mimeType: i.mimeType }])] };
   } catch (e) {
     return { isError: true, content: [{ type: 'text' as const, text: String(e instanceof Error ? e.message : e) }] };
   }

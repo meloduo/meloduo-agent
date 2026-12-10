@@ -29,7 +29,7 @@ What these numbers show:
 - "harsh": a bump in highMid;
 - "muddy": more lowMid than the neighbours in the same role.
 
-What the numbers do not show: attack character, movement over time, "beauty". There, rely on the recipe and your own parameter changes.
+Numbers miss attack, movement in time and "beauty": use the recipe, your changes, or `spectrogram: true` (tool-spectrogram).
 
 `shape: true` adds a `shape` to each stem (null if silent): `onsetMs`, `peakMs`, `peakDb`, `decay20Ms` and `decay40Ms` (time from the peak until the level is 20 or 40 dB down), `lengthMs` (until −60 dBFS) and `pitch` (up to 6 points `{ms, hz}`: 3 from the first 150 ms after the onset (150–2000 Hz, 12 ms windows), then 3 later ones (60–2000 Hz); none for noise or chords). `shape: true` marks the render as a sound effect, so the song-mix warnings (`Loud`, `Quiet`, `Dull`, `Bass-heavy`, `Sub-heavy`, `Thin mids`, flat sections, markers and the part warnings) are left out; clipping, true peak, mono and silence stay. `loop: true` adds `mix.seam` `{levelJumpDb, stepDb, click, fix}`: the jump from the last sample to the first. It is measured on the loop as the exported file plays (a pattern renders three times and the middle pass is the loop), and a hit that starts on step 0 is not a click: only a step beyond the start onset is. With `patternId`, `loop: true` renders all bars of the pattern. A one-shot render ends where its last note ends, rounded up to a beat, with no tail: make the longest note cover the whole sound.
 

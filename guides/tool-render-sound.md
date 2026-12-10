@@ -54,7 +54,7 @@ Recipes (shots: metal, glass, string, FM bell, kick, riser, impact; tables: vowe
 ## Check loop
 
 You cannot hear the result: measure it.
-1. `render_sound` with `to: "newSampler"` (shot) or a synth channel (table). Read `warnings`, then `lufs`, `bands`, `attack` and `shape` (shot) or `bright` and `h1Pct` (table): is the level, the weight, the click, the length and the morph what the role needs?
+1. `render_sound` with `to: "newSampler"` (shot) or a synth channel (table). Read `warnings`, then `lufs`, `bands`, `attack` and `shape` (shot) or `bright` and `h1Pct` (table): is the level, the weight, the click, the length and the morph what the role needs? On the Max budget, `spectrogram: true` adds a picture of a shot: the pitch sweep, the decay of each partial and the noise burst show there.
 2. Write a pattern where the sound plays in its role, then `render_preview` on it: spectrum, `clash`, level against the neighbours.
 3. Vary one decision in the code (decay, ratios, index) and call `render_sound` again. Put each variant on its own channel and compare their stems in `render_preview`.
 4. Pick by the role recipe, then ask the user to listen to the signature sound. The user can open and edit the code in the app (Browser, sample menu, Edit code).
