@@ -2,12 +2,16 @@
   "name": "@meloduo/mcp",
   "version": "0.4.3",
   "mcpName": "io.github.meloduo/meloduo",
-  "description": "MCP bridge for Meloduo, a browser DAW: lets any MCP client edit the project open in your browser tab.",
+  "description": "MCP bridge for Meloduo, a free browser DAW you share with your AI agent. One click undoes its whole turn.",
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
+    "ai-agents",
     "daw",
     "music",
+    "music-production",
+    "web-audio",
     "meloduo"
   ],
   "license": "MIT",
@@ -34,6 +38,8 @@
     "smoke": "tsx src/smoke.ts",
     "check-guides": "tsx src/check-guides.ts",
     "check-evals": "tsx src/check-evals.ts",
+    "measure": "tsx src/measure.ts",
+    "session-stats": "tsx src/session-stats.ts",
     "typecheck": "tsc -p .",
     "build": "esbuild src/index.ts src/daemon.ts src/stop.ts --bundle --platform=node --format=esm --target=node20 --packages=external --outdir=dist --banner:js=\"#!/usr/bin/env node\" && node -e \"const fs=require('fs');fs.rmSync('dist/guides',{recursive:true,force:true});fs.cpSync('../guides','dist/guides',{recursive:true})\"",
     "prepublishOnly": "pnpm typecheck && pnpm build"

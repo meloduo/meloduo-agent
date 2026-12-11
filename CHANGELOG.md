@@ -4,6 +4,13 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 
 ## Unreleased
 
+- Security: `/agent` needs a per-run secret token. The daemon writes it to `~/.cache/meloduo/agent-<port>.token` (mode `0o600`); the proxy and `meloduo-mcp stop` send it in the `x-meloduo-token` header. The tool cache is written with mode `0o600`. Proxies older than this release cannot connect to a newer daemon. After updating, run `npx @meloduo/mcp stop` (the new `stop` also works on an old daemon), then start new sessions. A new proxy works with an old daemon, which keeps no token check until you stop it.
+- Spectrograms: the bridge passes the images of a result to the agent as MCP image content; new guide `tool-spectrogram`.
+- Tool hints (`readOnlyHint`, `destructiveHint`, `openWorldHint`) and a short `title` now pass through the bridge, checked by type. This updates the 0.4.2 statement that only `name`, `description` and `inputSchema` reach the agent.
+- `get_guide`: the `section` error and description no longer suggest a "Check" heading.
+- `pnpm measure` (tool list, guides and annotation sizes), `pnpm session-stats` (aggregates of a recorded Claude Code session) and `evals/BENCHMARKS.md` with the numbers; `docs/DESIGN.md` and a threat model in `SECURITY.md`. `compactTool` and the bridge tools moved to `compact.ts` and `bridge-tools.ts`. `list_tabs`, `use_tab` and `get_guide` now carry annotations, and the text of the render timeout error changed.
+- README and listing texts rewritten; `SECURITY.md` added.
+
 ## 0.4.3 (2026-12-10)
 
 - Sound by code: guide `tool-render-sound` and recipes in `tool-render-sound-recipes` for the `render_sound` tool (result fields, errors, re-render into the same sample with `sampleId`).

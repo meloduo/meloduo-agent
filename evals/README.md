@@ -2,6 +2,8 @@
 
 `routing.json` holds realistic user requests. Each has the expected entry skill (`skill`), `cues` (words of the request a router keys on), and the guide ids (`guides`) a good agent loads.
 
+Measured sizes and recorded sessions are in [BENCHMARKS.md](BENCHMARKS.md).
+
 ## Static check
 
 ```

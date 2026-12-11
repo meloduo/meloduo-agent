@@ -1,6 +1,10 @@
 # @meloduo/mcp
 
-Let any MCP client edit the project open in [Meloduo](https://meloduo.github.io), a browser DAW. Your agent writes notes, shapes sounds and mixes. You see every edit with its reason, and one click undoes the agent's whole turn.
+A free browser DAW you share with your AI agent. One click undoes its whole turn.
+
+![Meloduo: notes written by an AI agent, the reason for each edit and an Undo turn button](https://meloduo.github.io/og.png)
+
+The MCP bridge for [Meloduo](https://meloduo.github.io). Your agent writes notes, shapes sounds and mixes in the project open in your browser tab, and says why for each edit. [Open the app](https://meloduo.github.io/app/) · [Skills and guides](https://github.com/meloduo/meloduo-agent)
 
 ## Getting started
 
@@ -17,7 +21,7 @@ You need Node.js 20 or newer, a desktop browser and an MCP client (an AI app tha
      ```
    - On native Windows, if the client cannot start the server, use `cmd /c npx` instead of `npx`: `claude mcp add meloduo -- cmd /c npx -y @meloduo/mcp`, or in Cline `"command": "cmd", "args": ["/c", "npx", "-y", "@meloduo/mcp"]`.
 2. Start a new session in your client (in Claude Code, quit and run `claude` again). The client starts the bridge. The first start downloads the package and can take a minute.
-3. Open [meloduo.github.io/app](https://meloduo.github.io/app/) and click **Connect agent** in the agent panel on the right, or on the start screen. The panel goes from "Bridge offline" to "No agent connected" to "Connected" within a few seconds.
+3. Open [meloduo.github.io/app](https://meloduo.github.io/app/) and click **Connect an AI** in the agent panel on the right, or on the start screen, then pick your app (for example Claude Code). If the browser asks to access devices on your local network, click **Allow**: the bridge runs on your computer. The panel goes from "Bridge offline" to "No agent connected" to "Connected" within a few seconds.
 4. Click once anywhere in the tab. The browser blocks sound until you do.
 5. Ask your agent "What is in my project?". It should name your tempo and channels. Then ask for a four-bar drum loop: the notes appear in your project, each edit with its reason.
 
@@ -33,9 +37,10 @@ Other clients take the same command as a stdio server (untested):
 
 ### Troubleshooting
 
+- The panel stays on "Bridge offline" although the bridge runs: the browser may have blocked access to your local network. Open the site settings of the page (the icon left of the address), allow the local network permission, and reload.
 - "Bridge offline": the bridge is not running. Start a new client session and check that the client lists the `meloduo` server (Claude Code: `claude mcp list`).
 - "No agent connected": the bridge runs, but no client session is attached. Start a new session.
-- "No Meloduo tab is open": open the app and click **Connect agent**.
+- "No Meloduo tab is open": open the app, click **Connect an AI** and pick your app.
 - "Tab did not answer in time": keep the tab open and visible, and ask the agent to retry with a shorter bar range.
 - Port 8787 is busy: set `MELODUO_PORT` for the server (Claude Code: `claude mcp add meloduo -e MELODUO_PORT=8788 -- npx -y @meloduo/mcp`; Cline: add `"env": { "MELODUO_PORT": "8788" }` to the server), set the same port in the app's Settings, and start a new session.
 - Two Meloduo tabs are open: the agent works on the latest one. Close the others, or ask the agent to use `list_tabs` and `use_tab`.
@@ -57,7 +62,7 @@ The bridge has its own read-only tool, `get_guide`, that serves the producer [gu
 - `MELODUO_ORIGINS`: more app origins allowed to connect as tabs, comma-separated.
 - `MELODUO_TOOLS=compact`: short tool descriptions (first sentence, no parameter notes), about half the tokens per request. It takes effect in the next client session without a bridge restart.
 
-## How it works
+## How it works and what stays local
 
 Each MCP session starts a small stdio proxy. The proxies share one bridge process per machine on `127.0.0.1:8787`. The Meloduo tab connects to it and sends its tool list, so the tools always match the app version you have open. The bridge listens only on your computer, accepts tabs only from the Meloduo app's origin (plus `MELODUO_ORIGINS`), holds no project data and sends nothing anywhere else.
 

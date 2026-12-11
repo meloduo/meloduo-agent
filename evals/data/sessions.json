@@ -1,0 +1,4882 @@
+[
+  {
+    "label": "reference-study",
+    "date": "2026-12-11",
+    "main": {
+      "role": "main",
+      "agentType": "other",
+      "modelAlias": "other",
+      "requests": 76,
+      "models": {
+        "claude-opus-5-5": 76
+      },
+      "tokens": {
+        "input": 178,
+        "output": 65832,
+        "cache_read": 19674603,
+        "cache_write_5m": 0,
+        "cache_write_1h": 282798
+      },
+      "cacheHitRate": 0.9858,
+      "costUsd": 7.5147,
+      "unpricedModels": [],
+      "wallMs": 2796953,
+      "firstDate": "2026-12-11",
+      "toolCalls": {
+        "meloduoTotal": 104,
+        "byKind": {
+          "read": 11,
+          "analysis": 15,
+          "edit": 78
+        },
+        "byTool": {
+          "list_tabs": 1,
+          "get_guide": 4,
+          "get_project_state": 2,
+          "set_tempo": 1,
+          "set_scale": 1,
+          "get_synth": 1,
+          "add_kit": 1,
+          "get_drum": 1,
+          "add_pattern": 4,
+          "add_notes": 10,
+          "compare_sounds": 2,
+          "set_drum": 3,
+          "set_project_info": 3,
+          "add_channel": 1,
+          "check_melody": 2,
+          "delete_pattern": 7,
+          "copy_notes": 2,
+          "add_track": 1,
+          "rename": 2,
+          "place_patterns": 3,
+          "set_guitar": 1,
+          "set_effect": 9,
+          "set_synth": 6,
+          "render_preview": 6,
+          "set_mix": 4,
+          "delete_channel": 3,
+          "get_effect": 2,
+          "add_bus": 3,
+          "add_effect": 5,
+          "place_pattern": 1,
+          "set_automation": 2,
+          "match_loudness": 5,
+          "remove_notes": 1,
+          "clone_pattern": 1,
+          "edit_clips": 2,
+          "delete_track": 1
+        },
+        "otherClientTools": 23,
+        "toolSearch": 3
+      },
+      "errors": {
+        "meloduoErrors": 3,
+        "meloduoErrorRate": 0.0288,
+        "byClass": {
+          "argument": 2,
+          "empty": 1,
+          "declined": 3
+        },
+        "byTool": {
+          "add_notes": 2,
+          "delete_track": 1
+        },
+        "retries": 2,
+        "images": 0
+      },
+      "latencyMs": {
+        "includesPermissionPrompts": true,
+        "slow": {
+          "compare_sounds": {
+            "n": 2,
+            "mean": 3140,
+            "p50": 1231,
+            "p95": 5048,
+            "max": 5048
+          },
+          "render_preview": {
+            "n": 6,
+            "mean": 30883,
+            "p50": 32410,
+            "p95": 35366,
+            "max": 35366
+          },
+          "match_loudness": {
+            "n": 5,
+            "mean": 170935,
+            "p50": 172107,
+            "p95": 228941,
+            "max": 228941
+          }
+        },
+        "otherMeloduo": {
+          "n": 91,
+          "mean": 1957,
+          "p50": 1571,
+          "p95": 4943,
+          "max": 6687
+        },
+        "byTool": {
+          "list_tabs": {
+            "n": 1,
+            "mean": 2061,
+            "p50": 2061,
+            "p95": 2061,
+            "max": 2061
+          },
+          "get_guide": {
+            "n": 4,
+            "mean": 1877,
+            "p50": 666,
+            "p95": 5531,
+            "max": 5531
+          },
+          "get_project_state": {
+            "n": 2,
+            "mean": 780,
+            "p50": 633,
+            "p95": 926,
+            "max": 926
+          },
+          "set_tempo": {
+            "n": 1,
+            "mean": 1997,
+            "p50": 1997,
+            "p95": 1997,
+            "max": 1997
+          },
+          "set_scale": {
+            "n": 1,
+            "mean": 1073,
+            "p50": 1073,
+            "p95": 1073,
+            "max": 1073
+          },
+          "get_synth": {
+            "n": 1,
+            "mean": 291,
+            "p50": 291,
+            "p95": 291,
+            "max": 291
+          },
+          "add_kit": {
+            "n": 1,
+            "mean": 455,
+            "p50": 455,
+            "p95": 455,
+            "max": 455
+          },
+          "get_drum": {
+            "n": 1,
+            "mean": 309,
+            "p50": 309,
+            "p95": 309,
+            "max": 309
+          },
+          "add_pattern": {
+            "n": 4,
+            "mean": 1512,
+            "p50": 379,
+            "p95": 4879,
+            "max": 4879
+          },
+          "add_notes": {
+            "n": 10,
+            "mean": 1930,
+            "p50": 1008,
+            "p95": 6224,
+            "max": 6224
+          },
+          "compare_sounds": {
+            "n": 2,
+            "mean": 3140,
+            "p50": 1231,
+            "p95": 5048,
+            "max": 5048
+          },
+          "set_drum": {
+            "n": 3,
+            "mean": 1538,
+            "p50": 1231,
+            "p95": 2350,
+            "max": 2350
+          },
+          "set_project_info": {
+            "n": 3,
+            "mean": 1734,
+            "p50": 1025,
+            "p95": 3294,
+            "max": 3294
+          },
+          "add_channel": {
+            "n": 1,
+            "mean": 808,
+            "p50": 808,
+            "p95": 808,
+            "max": 808
+          },
+          "check_melody": {
+            "n": 2,
+            "mean": 903,
+            "p50": 643,
+            "p95": 1162,
+            "max": 1162
+          },
+          "delete_pattern": {
+            "n": 7,
+            "mean": 2380,
+            "p50": 2477,
+            "p95": 3789,
+            "max": 3789
+          },
+          "copy_notes": {
+            "n": 2,
+            "mean": 1496,
+            "p50": 989,
+            "p95": 2003,
+            "max": 2003
+          },
+          "add_track": {
+            "n": 1,
+            "mean": 2314,
+            "p50": 2314,
+            "p95": 2314,
+            "max": 2314
+          },
+          "rename": {
+            "n": 2,
+            "mean": 1541,
+            "p50": 792,
+            "p95": 2289,
+            "max": 2289
+          },
+          "place_patterns": {
+            "n": 3,
+            "mean": 1510,
+            "p50": 1137,
+            "p95": 2890,
+            "max": 2890
+          },
+          "set_guitar": {
+            "n": 1,
+            "mean": 6687,
+            "p50": 6687,
+            "p95": 6687,
+            "max": 6687
+          },
+          "set_effect": {
+            "n": 9,
+            "mean": 2533,
+            "p50": 2065,
+            "p95": 4943,
+            "max": 4943
+          },
+          "set_synth": {
+            "n": 6,
+            "mean": 2271,
+            "p50": 2000,
+            "p95": 4355,
+            "max": 4355
+          },
+          "render_preview": {
+            "n": 6,
+            "mean": 30883,
+            "p50": 32410,
+            "p95": 35366,
+            "max": 35366
+          },
+          "set_mix": {
+            "n": 4,
+            "mean": 1763,
+            "p50": 990,
+            "p95": 3155,
+            "max": 3155
+          },
+          "delete_channel": {
+            "n": 3,
+            "mean": 2248,
+            "p50": 2232,
+            "p95": 2869,
+            "max": 2869
+          },
+          "get_effect": {
+            "n": 2,
+            "mean": 1030,
+            "p50": 489,
+            "p95": 1571,
+            "max": 1571
+          },
+          "add_bus": {
+            "n": 3,
+            "mean": 1838,
+            "p50": 1807,
+            "p95": 2389,
+            "max": 2389
+          },
+          "add_effect": {
+            "n": 5,
+            "mean": 2113,
+            "p50": 1195,
+            "p95": 4030,
+            "max": 4030
+          },
+          "place_pattern": {
+            "n": 1,
+            "mean": 2547,
+            "p50": 2547,
+            "p95": 2547,
+            "max": 2547
+          },
+          "set_automation": {
+            "n": 2,
+            "mean": 1266,
+            "p50": 1107,
+            "p95": 1424,
+            "max": 1424
+          },
+          "match_loudness": {
+            "n": 5,
+            "mean": 170935,
+            "p50": 172107,
+            "p95": 228941,
+            "max": 228941
+          },
+          "remove_notes": {
+            "n": 1,
+            "mean": 3652,
+            "p50": 3652,
+            "p95": 3652,
+            "max": 3652
+          },
+          "clone_pattern": {
+            "n": 1,
+            "mean": 2322,
+            "p50": 2322,
+            "p95": 2322,
+            "max": 2322
+          },
+          "edit_clips": {
+            "n": 2,
+            "mean": 3091,
+            "p50": 1201,
+            "p95": 4980,
+            "max": 4980
+          },
+          "delete_track": {
+            "n": 1,
+            "mean": 3209,
+            "p50": 3209,
+            "p95": 3209,
+            "max": 3209
+          }
+        }
+      },
+      "resultChars": {
+        "list_tabs": {
+          "n": 1,
+          "mean": 139,
+          "p50": 139,
+          "p95": 139,
+          "max": 139
+        },
+        "get_guide": {
+          "n": 4,
+          "mean": 26349,
+          "p50": 21722,
+          "p95": 34728,
+          "max": 34728
+        },
+        "get_project_state": {
+          "n": 2,
+          "mean": 12818,
+          "p50": 611,
+          "p95": 25024,
+          "max": 25024
+        },
+        "set_tempo": {
+          "n": 1,
+          "mean": 63,
+          "p50": 63,
+          "p95": 63,
+          "max": 63
+        },
+        "set_scale": {
+          "n": 1,
+          "mean": 42,
+          "p50": 42,
+          "p95": 42,
+          "max": 42
+        },
+        "get_synth": {
+          "n": 1,
+          "mean": 4309,
+          "p50": 4309,
+          "p95": 4309,
+          "max": 4309
+        },
+        "add_kit": {
+          "n": 1,
+          "mean": 688,
+          "p50": 688,
+          "p95": 688,
+          "max": 688
+        },
+        "get_drum": {
+          "n": 1,
+          "mean": 3430,
+          "p50": 3430,
+          "p95": 3430,
+          "max": 3430
+        },
+        "add_pattern": {
+          "n": 4,
+          "mean": 402,
+          "p50": 273,
+          "p95": 1000,
+          "max": 1000
+        },
+        "add_notes": {
+          "n": 10,
+          "mean": 389,
+          "p50": 136,
+          "p95": 2682,
+          "max": 2682
+        },
+        "compare_sounds": {
+          "n": 2,
+          "mean": 1656,
+          "p50": 1628,
+          "p95": 1684,
+          "max": 1684
+        },
+        "set_drum": {
+          "n": 3,
+          "mean": 261,
+          "p50": 263,
+          "p95": 291,
+          "max": 291
+        },
+        "set_project_info": {
+          "n": 3,
+          "mean": 2234,
+          "p50": 1981,
+          "p95": 2770,
+          "max": 2770
+        },
+        "add_channel": {
+          "n": 1,
+          "mean": 2173,
+          "p50": 2173,
+          "p95": 2173,
+          "max": 2173
+        },
+        "check_melody": {
+          "n": 2,
+          "mean": 3501,
+          "p50": 1789,
+          "p95": 5212,
+          "max": 5212
+        },
+        "delete_pattern": {
+          "n": 7,
+          "mean": 32,
+          "p50": 32,
+          "p95": 32,
+          "max": 32
+        },
+        "copy_notes": {
+          "n": 2,
+          "mean": 39,
+          "p50": 39,
+          "p95": 39,
+          "max": 39
+        },
+        "add_track": {
+          "n": 1,
+          "mean": 92,
+          "p50": 92,
+          "p95": 92,
+          "max": 92
+        },
+        "rename": {
+          "n": 2,
+          "mean": 182,
+          "p50": 27,
+          "p95": 337,
+          "max": 337
+        },
+        "place_patterns": {
+          "n": 3,
+          "mean": 652,
+          "p50": 345,
+          "p95": 1366,
+          "max": 1366
+        },
+        "set_guitar": {
+          "n": 1,
+          "mean": 293,
+          "p50": 293,
+          "p95": 293,
+          "max": 293
+        },
+        "set_effect": {
+          "n": 9,
+          "mean": 236,
+          "p50": 246,
+          "p95": 337,
+          "max": 337
+        },
+        "set_synth": {
+          "n": 6,
+          "mean": 695,
+          "p50": 643,
+          "p95": 915,
+          "max": 915
+        },
+        "render_preview": {
+          "n": 6,
+          "mean": 3687,
+          "p50": 3202,
+          "p95": 4861,
+          "max": 4861
+        },
+        "set_mix": {
+          "n": 4,
+          "mean": 86,
+          "p50": 38,
+          "p95": 213,
+          "max": 213
+        },
+        "delete_channel": {
+          "n": 3,
+          "mean": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "get_effect": {
+          "n": 2,
+          "mean": 6173,
+          "p50": 5641,
+          "p95": 6705,
+          "max": 6705
+        },
+        "add_bus": {
+          "n": 3,
+          "mean": 31,
+          "p50": 31,
+          "p95": 31,
+          "max": 31
+        },
+        "add_effect": {
+          "n": 5,
+          "mean": 716,
+          "p50": 478,
+          "p95": 1672,
+          "max": 1672
+        },
+        "place_pattern": {
+          "n": 1,
+          "mean": 32,
+          "p50": 32,
+          "p95": 32,
+          "max": 32
+        },
+        "set_automation": {
+          "n": 2,
+          "mean": 201,
+          "p50": 201,
+          "p95": 201,
+          "max": 201
+        },
+        "match_loudness": {
+          "n": 5,
+          "mean": 858,
+          "p50": 831,
+          "p95": 1344,
+          "max": 1344
+        },
+        "remove_notes": {
+          "n": 1,
+          "mean": 27,
+          "p50": 27,
+          "p95": 27,
+          "max": 27
+        },
+        "clone_pattern": {
+          "n": 1,
+          "mean": 35,
+          "p50": 35,
+          "p95": 35,
+          "max": 35
+        },
+        "edit_clips": {
+          "n": 2,
+          "mean": 122,
+          "p50": 39,
+          "p95": 205,
+          "max": 205
+        },
+        "delete_track": {
+          "n": 1,
+          "mean": 82,
+          "p50": 82,
+          "p95": 82,
+          "max": 82
+        }
+      }
+    },
+    "subagents": [
+      {
+        "role": "subagent",
+        "agentType": "general-purpose",
+        "modelAlias": "fable",
+        "requests": 13,
+        "models": {
+          "claude-fable-5-2": 13
+        },
+        "tokens": {
+          "input": 26,
+          "output": 10383,
+          "cache_read": 1639537,
+          "cache_write_5m": 158348,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.9119,
+        "costUsd": 2.3269,
+        "unpricedModels": [],
+        "wallMs": 184720,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 18,
+          "byKind": {
+            "read": 6,
+            "analysis": 6,
+            "edit": 6
+          },
+          "byTool": {
+            "get_project_state": 3,
+            "get_guide": 1,
+            "get_notation": 1,
+            "get_guitar": 1,
+            "add_pattern": 1,
+            "add_channel": 1,
+            "add_track": 1,
+            "add_notes": 2,
+            "place_patterns": 1,
+            "check_melody": 2,
+            "compare_sounds": 1,
+            "render_preview": 3
+          },
+          "otherClientTools": 2,
+          "toolSearch": 1
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": 0,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "compare_sounds": {
+              "n": 1,
+              "mean": 2461,
+              "p50": 2461,
+              "p95": 2461,
+              "max": 2461
+            },
+            "render_preview": {
+              "n": 3,
+              "mean": 24600,
+              "p50": 25746,
+              "p95": 35046,
+              "max": 35046
+            }
+          },
+          "otherMeloduo": {
+            "n": 14,
+            "mean": 493,
+            "p50": 239,
+            "p95": 2065,
+            "max": 2065
+          },
+          "byTool": {
+            "get_project_state": {
+              "n": 3,
+              "mean": 567,
+              "p50": 706,
+              "p95": 729,
+              "max": 729
+            },
+            "get_guide": {
+              "n": 1,
+              "mean": 193,
+              "p50": 193,
+              "p95": 193,
+              "max": 193
+            },
+            "get_notation": {
+              "n": 1,
+              "mean": 239,
+              "p50": 239,
+              "p95": 239,
+              "max": 239
+            },
+            "get_guitar": {
+              "n": 1,
+              "mean": 226,
+              "p50": 226,
+              "p95": 226,
+              "max": 226
+            },
+            "add_pattern": {
+              "n": 1,
+              "mean": 2065,
+              "p50": 2065,
+              "p95": 2065,
+              "max": 2065
+            },
+            "add_channel": {
+              "n": 1,
+              "mean": 815,
+              "p50": 815,
+              "p95": 815,
+              "max": 815
+            },
+            "add_track": {
+              "n": 1,
+              "mean": 336,
+              "p50": 336,
+              "p95": 336,
+              "max": 336
+            },
+            "add_notes": {
+              "n": 2,
+              "mean": 70,
+              "p50": 64,
+              "p95": 75,
+              "max": 75
+            },
+            "place_patterns": {
+              "n": 1,
+              "mean": 86,
+              "p50": 86,
+              "p95": 86,
+              "max": 86
+            },
+            "check_melody": {
+              "n": 2,
+              "mean": 554,
+              "p50": 77,
+              "p95": 1031,
+              "max": 1031
+            },
+            "compare_sounds": {
+              "n": 1,
+              "mean": 2461,
+              "p50": 2461,
+              "p95": 2461,
+              "max": 2461
+            },
+            "render_preview": {
+              "n": 3,
+              "mean": 24600,
+              "p50": 25746,
+              "p95": 35046,
+              "max": 35046
+            }
+          }
+        },
+        "resultChars": {
+          "get_project_state": {
+            "n": 3,
+            "mean": 8198,
+            "p50": 1089,
+            "p95": 22449,
+            "max": 22449
+          },
+          "get_guide": {
+            "n": 1,
+            "mean": 20894,
+            "p50": 20894,
+            "p95": 20894,
+            "max": 20894
+          },
+          "get_notation": {
+            "n": 1,
+            "mean": 8549,
+            "p50": 8549,
+            "p95": 8549,
+            "max": 8549
+          },
+          "get_guitar": {
+            "n": 1,
+            "mean": 3877,
+            "p50": 3877,
+            "p95": 3877,
+            "max": 3877
+          },
+          "add_pattern": {
+            "n": 1,
+            "mean": 278,
+            "p50": 278,
+            "p95": 278,
+            "max": 278
+          },
+          "add_channel": {
+            "n": 1,
+            "mean": 482,
+            "p50": 482,
+            "p95": 482,
+            "max": 482
+          },
+          "add_track": {
+            "n": 1,
+            "mean": 33,
+            "p50": 33,
+            "p95": 33,
+            "max": 33
+          },
+          "add_notes": {
+            "n": 2,
+            "mean": 342,
+            "p50": 150,
+            "p95": 534,
+            "max": 534
+          },
+          "place_patterns": {
+            "n": 1,
+            "mean": 521,
+            "p50": 521,
+            "p95": 521,
+            "max": 521
+          },
+          "check_melody": {
+            "n": 2,
+            "mean": 4738,
+            "p50": 3791,
+            "p95": 5685,
+            "max": 5685
+          },
+          "compare_sounds": {
+            "n": 1,
+            "mean": 2494,
+            "p50": 2494,
+            "p95": 2494,
+            "max": 2494
+          },
+          "render_preview": {
+            "n": 3,
+            "mean": 2015,
+            "p50": 2036,
+            "p95": 2132,
+            "max": 2132
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "general-purpose",
+        "modelAlias": "sonnet",
+        "requests": 15,
+        "models": {
+          "claude-sonnet-5-5": 15
+        },
+        "tokens": {
+          "input": 30,
+          "output": 6238,
+          "cache_read": 1750755,
+          "cache_write_5m": 101612,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.9451,
+        "costUsd": 0.4915,
+        "unpricedModels": [],
+        "wallMs": 57073,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 14,
+          "byKind": {
+            "read": 4,
+            "analysis": 10,
+            "edit": 0
+          },
+          "byTool": {
+            "get_guide": 1,
+            "get_synth": 2,
+            "compare_sounds": 10,
+            "get_project_state": 1
+          },
+          "otherClientTools": 5,
+          "toolSearch": 1
+        },
+        "errors": {
+          "meloduoErrors": 8,
+          "meloduoErrorRate": 0.5714,
+          "byClass": {
+            "busy_render": 5,
+            "argument": 3,
+            "harness": 3
+          },
+          "byTool": {
+            "compare_sounds": 8
+          },
+          "retries": 7,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "compare_sounds": {
+              "n": 10,
+              "mean": 885,
+              "p50": 216,
+              "p95": 2692,
+              "max": 2692
+            }
+          },
+          "otherMeloduo": {
+            "n": 4,
+            "mean": 457,
+            "p50": 298,
+            "p95": 806,
+            "max": 806
+          },
+          "byTool": {
+            "get_guide": {
+              "n": 1,
+              "mean": 806,
+              "p50": 806,
+              "p95": 806,
+              "max": 806
+            },
+            "get_synth": {
+              "n": 2,
+              "mean": 362,
+              "p50": 281,
+              "p95": 442,
+              "max": 442
+            },
+            "compare_sounds": {
+              "n": 10,
+              "mean": 885,
+              "p50": 216,
+              "p95": 2692,
+              "max": 2692
+            },
+            "get_project_state": {
+              "n": 1,
+              "mean": 298,
+              "p50": 298,
+              "p95": 298,
+              "max": 298
+            }
+          }
+        },
+        "resultChars": {
+          "get_guide": {
+            "n": 1,
+            "mean": 12150,
+            "p50": 12150,
+            "p95": 12150,
+            "max": 12150
+          },
+          "get_synth": {
+            "n": 2,
+            "mean": 8823,
+            "p50": 5698,
+            "p95": 11947,
+            "max": 11947
+          },
+          "compare_sounds": {
+            "n": 10,
+            "mean": 507,
+            "p50": 124,
+            "p95": 2515,
+            "max": 2515
+          },
+          "get_project_state": {
+            "n": 1,
+            "mean": 11662,
+            "p50": 11662,
+            "p95": 11662,
+            "max": 11662
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "general-purpose",
+        "modelAlias": "sonnet",
+        "requests": 16,
+        "models": {
+          "claude-sonnet-5-5": 16
+        },
+        "tokens": {
+          "input": 32,
+          "output": 5056,
+          "cache_read": 1879790,
+          "cache_write_5m": 101364,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.9488,
+        "costUsd": 0.492,
+        "unpricedModels": [],
+        "wallMs": 53589,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 15,
+          "byKind": {
+            "read": 4,
+            "analysis": 11,
+            "edit": 0
+          },
+          "byTool": {
+            "get_guide": 1,
+            "get_synth": 2,
+            "compare_sounds": 11,
+            "get_project_state": 1
+          },
+          "otherClientTools": 5,
+          "toolSearch": 1
+        },
+        "errors": {
+          "meloduoErrors": 7,
+          "meloduoErrorRate": 0.4667,
+          "byClass": {
+            "busy_render": 7,
+            "harness": 3
+          },
+          "byTool": {
+            "compare_sounds": 7
+          },
+          "retries": 7,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "compare_sounds": {
+              "n": 11,
+              "mean": 1445,
+              "p50": 244,
+              "p95": 6688,
+              "max": 6688
+            }
+          },
+          "otherMeloduo": {
+            "n": 4,
+            "mean": 658,
+            "p50": 472,
+            "p95": 1096,
+            "max": 1096
+          },
+          "byTool": {
+            "get_guide": {
+              "n": 1,
+              "mean": 1096,
+              "p50": 1096,
+              "p95": 1096,
+              "max": 1096
+            },
+            "get_synth": {
+              "n": 2,
+              "mean": 603,
+              "p50": 472,
+              "p95": 734,
+              "max": 734
+            },
+            "compare_sounds": {
+              "n": 11,
+              "mean": 1445,
+              "p50": 244,
+              "p95": 6688,
+              "max": 6688
+            },
+            "get_project_state": {
+              "n": 1,
+              "mean": 330,
+              "p50": 330,
+              "p95": 330,
+              "max": 330
+            }
+          }
+        },
+        "resultChars": {
+          "get_guide": {
+            "n": 1,
+            "mean": 13559,
+            "p50": 13559,
+            "p95": 13559,
+            "max": 13559
+          },
+          "get_synth": {
+            "n": 2,
+            "mean": 6634,
+            "p50": 6619,
+            "p95": 6649,
+            "max": 6649
+          },
+          "compare_sounds": {
+            "n": 11,
+            "mean": 630,
+            "p50": 124,
+            "p95": 1875,
+            "max": 1875
+          },
+          "get_project_state": {
+            "n": 1,
+            "mean": 12172,
+            "p50": 12172,
+            "p95": 12172,
+            "max": 12172
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "meloduo:producer-review",
+        "modelAlias": "fable",
+        "requests": 11,
+        "models": {
+          "claude-fable-5-2": 11
+        },
+        "tokens": {
+          "input": 22,
+          "output": 5855,
+          "cache_read": 375031,
+          "cache_write_5m": 45889,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.8909,
+        "costUsd": 0.7683,
+        "unpricedModels": [],
+        "wallMs": 63513,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 22,
+          "byKind": {
+            "read": 12,
+            "analysis": 10,
+            "edit": 0
+          },
+          "byTool": {
+            "get_project_state": 9,
+            "get_guide": 3,
+            "check_melody": 3,
+            "render_preview": 7
+          },
+          "otherClientTools": 1,
+          "toolSearch": 0
+        },
+        "errors": {
+          "meloduoErrors": 7,
+          "meloduoErrorRate": 0.3182,
+          "byClass": {
+            "busy_render": 7
+          },
+          "byTool": {
+            "render_preview": 7
+          },
+          "retries": 5,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "render_preview": {
+              "n": 7,
+              "mean": 328,
+              "p50": 62,
+              "p95": 1230,
+              "max": 1230
+            }
+          },
+          "otherMeloduo": {
+            "n": 15,
+            "mean": 1620,
+            "p50": 738,
+            "p95": 4576,
+            "max": 4576
+          },
+          "byTool": {
+            "get_project_state": {
+              "n": 9,
+              "mean": 2286,
+              "p50": 2705,
+              "p95": 4576,
+              "max": 4576
+            },
+            "get_guide": {
+              "n": 3,
+              "mean": 299,
+              "p50": 135,
+              "p95": 631,
+              "max": 631
+            },
+            "check_melody": {
+              "n": 3,
+              "mean": 940,
+              "p50": 708,
+              "p95": 1920,
+              "max": 1920
+            },
+            "render_preview": {
+              "n": 7,
+              "mean": 328,
+              "p50": 62,
+              "p95": 1230,
+              "max": 1230
+            }
+          }
+        },
+        "resultChars": {
+          "get_project_state": {
+            "n": 9,
+            "mean": 3528,
+            "p50": 1201,
+            "p95": 22239,
+            "max": 22239
+          },
+          "get_guide": {
+            "n": 3,
+            "mean": 1441,
+            "p50": 1551,
+            "p95": 1766,
+            "max": 1766
+          },
+          "check_melody": {
+            "n": 3,
+            "mean": 2230,
+            "p50": 1561,
+            "p95": 3706,
+            "max": 3706
+          },
+          "render_preview": {
+            "n": 7,
+            "mean": 124,
+            "p50": 124,
+            "p95": 124,
+            "max": 124
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "general-purpose",
+        "modelAlias": "sonnet",
+        "requests": 6,
+        "models": {
+          "claude-sonnet-5-5": 6
+        },
+        "tokens": {
+          "input": 12,
+          "output": 4291,
+          "cache_read": 583079,
+          "cache_write_5m": 99512,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.8542,
+        "costUsd": 0.35,
+        "unpricedModels": [],
+        "wallMs": 53565,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 12,
+          "byKind": {
+            "read": 8,
+            "analysis": 4,
+            "edit": 0
+          },
+          "byTool": {
+            "get_guide": 1,
+            "get_guitar": 3,
+            "get_effect": 4,
+            "compare_sounds": 4
+          },
+          "otherClientTools": 2,
+          "toolSearch": 1
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": 0,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "compare_sounds": {
+              "n": 4,
+              "mean": 7061,
+              "p50": 5448,
+              "p95": 11626,
+              "max": 11626
+            }
+          },
+          "otherMeloduo": {
+            "n": 8,
+            "mean": 753,
+            "p50": 641,
+            "p95": 1255,
+            "max": 1255
+          },
+          "byTool": {
+            "get_guide": {
+              "n": 1,
+              "mean": 747,
+              "p50": 747,
+              "p95": 747,
+              "max": 747
+            },
+            "get_guitar": {
+              "n": 3,
+              "mean": 935,
+              "p50": 1034,
+              "p95": 1255,
+              "max": 1255
+            },
+            "get_effect": {
+              "n": 4,
+              "mean": 617,
+              "p50": 555,
+              "p95": 846,
+              "max": 846
+            },
+            "compare_sounds": {
+              "n": 4,
+              "mean": 7061,
+              "p50": 5448,
+              "p95": 11626,
+              "max": 11626
+            }
+          }
+        },
+        "resultChars": {
+          "get_guide": {
+            "n": 1,
+            "mean": 13407,
+            "p50": 13407,
+            "p95": 13407,
+            "max": 13407
+          },
+          "get_guitar": {
+            "n": 3,
+            "mean": 4163,
+            "p50": 4162,
+            "p95": 4165,
+            "max": 4165
+          },
+          "get_effect": {
+            "n": 4,
+            "mean": 3904,
+            "p50": 3956,
+            "p95": 3962,
+            "max": 3962
+          },
+          "compare_sounds": {
+            "n": 4,
+            "mean": 1450,
+            "p50": 1528,
+            "p95": 1544,
+            "max": 1544
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "meloduo:arranger-review",
+        "modelAlias": "fable",
+        "requests": 3,
+        "models": {
+          "claude-fable-5-2": 3
+        },
+        "tokens": {
+          "input": 6,
+          "output": 3100,
+          "cache_read": 41494,
+          "cache_write_5m": 33762,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.5513,
+        "costUsd": 0.47,
+        "unpricedModels": [],
+        "wallMs": 106708,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 4,
+          "byKind": {
+            "read": 3,
+            "analysis": 1,
+            "edit": 0
+          },
+          "byTool": {
+            "get_project_state": 1,
+            "get_guide": 2,
+            "render_preview": 1
+          },
+          "otherClientTools": 1,
+          "toolSearch": 0
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": 0,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "render_preview": {
+              "n": 1,
+              "mean": 74788,
+              "p50": 74788,
+              "p95": 74788,
+              "max": 74788
+            }
+          },
+          "otherMeloduo": {
+            "n": 3,
+            "mean": 453,
+            "p50": 312,
+            "p95": 1025,
+            "max": 1025
+          },
+          "byTool": {
+            "get_project_state": {
+              "n": 1,
+              "mean": 1025,
+              "p50": 1025,
+              "p95": 1025,
+              "max": 1025
+            },
+            "get_guide": {
+              "n": 2,
+              "mean": 167,
+              "p50": 22,
+              "p95": 312,
+              "max": 312
+            },
+            "render_preview": {
+              "n": 1,
+              "mean": 74788,
+              "p50": 74788,
+              "p95": 74788,
+              "max": 74788
+            }
+          }
+        },
+        "resultChars": {
+          "get_project_state": {
+            "n": 1,
+            "mean": 22239,
+            "p50": 22239,
+            "p95": 22239,
+            "max": 22239
+          },
+          "get_guide": {
+            "n": 2,
+            "mean": 1192,
+            "p50": 990,
+            "p95": 1394,
+            "max": 1394
+          },
+          "render_preview": {
+            "n": 1,
+            "mean": 2569,
+            "p50": 2569,
+            "p95": 2569,
+            "max": 2569
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "meloduo:mix-review",
+        "modelAlias": "fable",
+        "requests": 28,
+        "models": {
+          "claude-fable-5-2": 28
+        },
+        "tokens": {
+          "input": 56,
+          "output": 5002,
+          "cache_read": 1576669,
+          "cache_write_5m": 75879,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.9541,
+        "costUsd": 1.2747,
+        "unpricedModels": [],
+        "wallMs": 59689,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 33,
+          "byKind": {
+            "read": 17,
+            "analysis": 16,
+            "edit": 0
+          },
+          "byTool": {
+            "get_project_state": 4,
+            "get_guide": 6,
+            "render_preview": 16,
+            "get_effect": 2,
+            "get_synth": 2,
+            "get_drum": 1,
+            "get_808": 1,
+            "get_notation": 1
+          },
+          "otherClientTools": 1,
+          "toolSearch": 0
+        },
+        "errors": {
+          "meloduoErrors": 16,
+          "meloduoErrorRate": 0.4848,
+          "byClass": {
+            "busy_render": 16
+          },
+          "byTool": {
+            "render_preview": 16
+          },
+          "retries": 14,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "render_preview": {
+              "n": 16,
+              "mean": 143,
+              "p50": 57,
+              "p95": 1001,
+              "max": 1001
+            }
+          },
+          "otherMeloduo": {
+            "n": 17,
+            "mean": 178,
+            "p50": 55,
+            "p95": 711,
+            "max": 711
+          },
+          "byTool": {
+            "get_project_state": {
+              "n": 4,
+              "mean": 314,
+              "p50": 68,
+              "p95": 586,
+              "max": 586
+            },
+            "get_guide": {
+              "n": 6,
+              "mean": 53,
+              "p50": 21,
+              "p95": 132,
+              "max": 132
+            },
+            "render_preview": {
+              "n": 16,
+              "mean": 143,
+              "p50": 57,
+              "p95": 1001,
+              "max": 1001
+            },
+            "get_effect": {
+              "n": 2,
+              "mean": 553,
+              "p50": 394,
+              "p95": 711,
+              "max": 711
+            },
+            "get_synth": {
+              "n": 2,
+              "mean": 101,
+              "p50": 48,
+              "p95": 154,
+              "max": 154
+            },
+            "get_drum": {
+              "n": 1,
+              "mean": 48,
+              "p50": 48,
+              "p95": 48,
+              "max": 48
+            },
+            "get_808": {
+              "n": 1,
+              "mean": 41,
+              "p50": 41,
+              "p95": 41,
+              "max": 41
+            },
+            "get_notation": {
+              "n": 1,
+              "mean": 55,
+              "p50": 55,
+              "p95": 55,
+              "max": 55
+            }
+          }
+        },
+        "resultChars": {
+          "get_project_state": {
+            "n": 4,
+            "mean": 11848,
+            "p50": 1255,
+            "p95": 22645,
+            "max": 22645
+          },
+          "get_guide": {
+            "n": 6,
+            "mean": 5937,
+            "p50": 1282,
+            "p95": 17218,
+            "max": 17218
+          },
+          "render_preview": {
+            "n": 16,
+            "mean": 124,
+            "p50": 124,
+            "p95": 124,
+            "max": 124
+          },
+          "get_effect": {
+            "n": 2,
+            "mean": 4242,
+            "p50": 1079,
+            "p95": 7405,
+            "max": 7405
+          },
+          "get_synth": {
+            "n": 2,
+            "mean": 4490,
+            "p50": 3347,
+            "p95": 5632,
+            "max": 5632
+          },
+          "get_drum": {
+            "n": 1,
+            "mean": 3223,
+            "p50": 3223,
+            "p95": 3223,
+            "max": 3223
+          },
+          "get_808": {
+            "n": 1,
+            "mean": 5518,
+            "p50": 5518,
+            "p95": 5518,
+            "max": 5518
+          },
+          "get_notation": {
+            "n": 1,
+            "mean": 138,
+            "p50": 138,
+            "p95": 138,
+            "max": 138
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "general-purpose",
+        "modelAlias": "sonnet",
+        "requests": 5,
+        "models": {
+          "claude-sonnet-5-5": 5
+        },
+        "tokens": {
+          "input": 10,
+          "output": 2397,
+          "cache_read": 273284,
+          "cache_write_5m": 74700,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.7853,
+        "costUsd": 0.2381,
+        "unpricedModels": [],
+        "wallMs": 39408,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 0,
+          "byKind": {
+            "read": 0,
+            "analysis": 0,
+            "edit": 0
+          },
+          "byTool": {},
+          "otherClientTools": 8,
+          "toolSearch": 1
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": null,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {},
+          "otherMeloduo": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "byTool": {}
+        },
+        "resultChars": {}
+      }
+    ],
+    "totals": {
+      "agents": 9,
+      "requests": 173,
+      "outputTokens": 108154,
+      "cacheRead": 27794242,
+      "cacheHitRate": 0.9661,
+      "costUsd": 13.9262,
+      "meloduoCalls": 222,
+      "meloduoErrors": 41
+    }
+  },
+  {
+    "label": "cloud-rap",
+    "date": "2026-12-11",
+    "main": {
+      "role": "main",
+      "agentType": "other",
+      "modelAlias": "other",
+      "requests": 33,
+      "models": {
+        "claude-fable-5-2": 33
+      },
+      "tokens": {
+        "input": 70,
+        "output": 34231,
+        "cache_read": 6657578,
+        "cache_write_5m": 0,
+        "cache_write_1h": 256650
+      },
+      "cacheHitRate": 0.9629,
+      "costUsd": 6.8077,
+      "unpricedModels": [],
+      "wallMs": 743803,
+      "firstDate": "2026-12-11",
+      "toolCalls": {
+        "meloduoTotal": 73,
+        "byKind": {
+          "read": 13,
+          "analysis": 10,
+          "edit": 50
+        },
+        "byTool": {
+          "get_project_state": 2,
+          "get_guide": 5,
+          "get_notation": 1,
+          "get_synth": 1,
+          "get_808": 1,
+          "get_drum": 1,
+          "add_kit": 1,
+          "add_channel": 1,
+          "get_effect": 2,
+          "set_tempo": 1,
+          "set_scale": 1,
+          "rename": 4,
+          "add_track": 1,
+          "add_pattern": 2,
+          "add_notes": 3,
+          "set_synth": 4,
+          "check_melody": 1,
+          "delete_pattern": 1,
+          "place_patterns": 2,
+          "set_project_info": 2,
+          "compare_sounds": 3,
+          "set_808": 1,
+          "add_bus": 2,
+          "remove_effect": 4,
+          "set_drum": 3,
+          "add_effect": 3,
+          "set_mix": 3,
+          "set_effect": 5,
+          "render_preview": 5,
+          "transpose_notes": 2,
+          "edit_clips": 2,
+          "set_automation": 2,
+          "match_loudness": 1
+        },
+        "otherClientTools": 12,
+        "toolSearch": 4
+      },
+      "errors": {
+        "meloduoErrors": 0,
+        "meloduoErrorRate": 0,
+        "byClass": {},
+        "byTool": {},
+        "retries": 0,
+        "images": 0
+      },
+      "latencyMs": {
+        "includesPermissionPrompts": true,
+        "slow": {
+          "compare_sounds": {
+            "n": 3,
+            "mean": 10774,
+            "p50": 9304,
+            "p95": 15452,
+            "max": 15452
+          },
+          "render_preview": {
+            "n": 5,
+            "mean": 56239,
+            "p50": 45660,
+            "p95": 106328,
+            "max": 106328
+          },
+          "match_loudness": {
+            "n": 1,
+            "mean": 40962,
+            "p50": 40962,
+            "p95": 40962,
+            "max": 40962
+          }
+        },
+        "otherMeloduo": {
+          "n": 64,
+          "mean": 2965,
+          "p50": 1249,
+          "p95": 7623,
+          "max": 45415
+        },
+        "byTool": {
+          "get_project_state": {
+            "n": 2,
+            "mean": 779,
+            "p50": 75,
+            "p95": 1482,
+            "max": 1482
+          },
+          "get_guide": {
+            "n": 5,
+            "mean": 9303,
+            "p50": 287,
+            "p95": 45415,
+            "max": 45415
+          },
+          "get_notation": {
+            "n": 1,
+            "mean": 1203,
+            "p50": 1203,
+            "p95": 1203,
+            "max": 1203
+          },
+          "get_synth": {
+            "n": 1,
+            "mean": 1005,
+            "p50": 1005,
+            "p95": 1005,
+            "max": 1005
+          },
+          "get_808": {
+            "n": 1,
+            "mean": 747,
+            "p50": 747,
+            "p95": 747,
+            "max": 747
+          },
+          "get_drum": {
+            "n": 1,
+            "mean": 546,
+            "p50": 546,
+            "p95": 546,
+            "max": 546
+          },
+          "add_kit": {
+            "n": 1,
+            "mean": 44,
+            "p50": 44,
+            "p95": 44,
+            "max": 44
+          },
+          "add_channel": {
+            "n": 1,
+            "mean": 287,
+            "p50": 287,
+            "p95": 287,
+            "max": 287
+          },
+          "get_effect": {
+            "n": 2,
+            "mean": 389,
+            "p50": 36,
+            "p95": 742,
+            "max": 742
+          },
+          "set_tempo": {
+            "n": 1,
+            "mean": 991,
+            "p50": 991,
+            "p95": 991,
+            "max": 991
+          },
+          "set_scale": {
+            "n": 1,
+            "mean": 6397,
+            "p50": 6397,
+            "p95": 6397,
+            "max": 6397
+          },
+          "rename": {
+            "n": 4,
+            "mean": 1658,
+            "p50": 977,
+            "p95": 4437,
+            "max": 4437
+          },
+          "add_track": {
+            "n": 1,
+            "mean": 3302,
+            "p50": 3302,
+            "p95": 3302,
+            "max": 3302
+          },
+          "add_pattern": {
+            "n": 2,
+            "mean": 146,
+            "p50": 76,
+            "p95": 215,
+            "max": 215
+          },
+          "add_notes": {
+            "n": 3,
+            "mean": 1797,
+            "p50": 1742,
+            "p95": 2615,
+            "max": 2615
+          },
+          "set_synth": {
+            "n": 4,
+            "mean": 2700,
+            "p50": 980,
+            "p95": 6048,
+            "max": 6048
+          },
+          "check_melody": {
+            "n": 1,
+            "mean": 733,
+            "p50": 733,
+            "p95": 733,
+            "max": 733
+          },
+          "delete_pattern": {
+            "n": 1,
+            "mean": 1829,
+            "p50": 1829,
+            "p95": 1829,
+            "max": 1829
+          },
+          "place_patterns": {
+            "n": 2,
+            "mean": 4902,
+            "p50": 2181,
+            "p95": 7623,
+            "max": 7623
+          },
+          "set_project_info": {
+            "n": 2,
+            "mean": 145,
+            "p50": 87,
+            "p95": 203,
+            "max": 203
+          },
+          "compare_sounds": {
+            "n": 3,
+            "mean": 10774,
+            "p50": 9304,
+            "p95": 15452,
+            "max": 15452
+          },
+          "set_808": {
+            "n": 1,
+            "mean": 2242,
+            "p50": 2242,
+            "p95": 2242,
+            "max": 2242
+          },
+          "add_bus": {
+            "n": 2,
+            "mean": 6274,
+            "p50": 5970,
+            "p95": 6577,
+            "max": 6577
+          },
+          "remove_effect": {
+            "n": 4,
+            "mean": 4710,
+            "p50": 4448,
+            "p95": 5519,
+            "max": 5519
+          },
+          "set_drum": {
+            "n": 3,
+            "mean": 2453,
+            "p50": 2821,
+            "p95": 2851,
+            "max": 2851
+          },
+          "add_effect": {
+            "n": 3,
+            "mean": 3475,
+            "p50": 3022,
+            "p95": 6995,
+            "max": 6995
+          },
+          "set_mix": {
+            "n": 3,
+            "mean": 1395,
+            "p50": 1249,
+            "p95": 2755,
+            "max": 2755
+          },
+          "set_effect": {
+            "n": 5,
+            "mean": 3066,
+            "p50": 3573,
+            "p95": 5267,
+            "max": 5267
+          },
+          "render_preview": {
+            "n": 5,
+            "mean": 56239,
+            "p50": 45660,
+            "p95": 106328,
+            "max": 106328
+          },
+          "transpose_notes": {
+            "n": 2,
+            "mean": 8658,
+            "p50": 8337,
+            "p95": 8978,
+            "max": 8978
+          },
+          "edit_clips": {
+            "n": 2,
+            "mean": 1000,
+            "p50": 206,
+            "p95": 1794,
+            "max": 1794
+          },
+          "set_automation": {
+            "n": 2,
+            "mean": 181,
+            "p50": 168,
+            "p95": 193,
+            "max": 193
+          },
+          "match_loudness": {
+            "n": 1,
+            "mean": 40962,
+            "p50": 40962,
+            "p95": 40962,
+            "max": 40962
+          }
+        }
+      },
+      "resultChars": {
+        "get_project_state": {
+          "n": 2,
+          "mean": 7398,
+          "p50": 613,
+          "p95": 14183,
+          "max": 14183
+        },
+        "get_guide": {
+          "n": 5,
+          "mean": 14975,
+          "p50": 13828,
+          "p95": 34728,
+          "max": 34728
+        },
+        "get_notation": {
+          "n": 1,
+          "mean": 8549,
+          "p50": 8549,
+          "p95": 8549,
+          "max": 8549
+        },
+        "get_synth": {
+          "n": 1,
+          "mean": 4309,
+          "p50": 4309,
+          "p95": 4309,
+          "max": 4309
+        },
+        "get_808": {
+          "n": 1,
+          "mean": 5518,
+          "p50": 5518,
+          "p95": 5518,
+          "max": 5518
+        },
+        "get_drum": {
+          "n": 1,
+          "mean": 2721,
+          "p50": 2721,
+          "p95": 2721,
+          "max": 2721
+        },
+        "add_kit": {
+          "n": 1,
+          "mean": 478,
+          "p50": 478,
+          "p95": 478,
+          "max": 478
+        },
+        "add_channel": {
+          "n": 1,
+          "mean": 1104,
+          "p50": 1104,
+          "p95": 1104,
+          "max": 1104
+        },
+        "get_effect": {
+          "n": 2,
+          "mean": 6173,
+          "p50": 5641,
+          "p95": 6705,
+          "max": 6705
+        },
+        "set_tempo": {
+          "n": 1,
+          "mean": 65,
+          "p50": 65,
+          "p95": 65,
+          "max": 65
+        },
+        "set_scale": {
+          "n": 1,
+          "mean": 44,
+          "p50": 44,
+          "p95": 44,
+          "max": 44
+        },
+        "rename": {
+          "n": 4,
+          "mean": 25,
+          "p50": 28,
+          "p95": 28,
+          "max": 28
+        },
+        "add_track": {
+          "n": 1,
+          "mean": 65,
+          "p50": 65,
+          "p95": 65,
+          "max": 65
+        },
+        "add_pattern": {
+          "n": 2,
+          "mean": 469,
+          "p50": 35,
+          "p95": 903,
+          "max": 903
+        },
+        "add_notes": {
+          "n": 3,
+          "mean": 460,
+          "p50": 115,
+          "p95": 1239,
+          "max": 1239
+        },
+        "set_synth": {
+          "n": 4,
+          "mean": 682,
+          "p50": 619,
+          "p95": 1009,
+          "max": 1009
+        },
+        "check_melody": {
+          "n": 1,
+          "mean": 4392,
+          "p50": 4392,
+          "p95": 4392,
+          "max": 4392
+        },
+        "delete_pattern": {
+          "n": 1,
+          "mean": 33,
+          "p50": 33,
+          "p95": 33,
+          "max": 33
+        },
+        "place_patterns": {
+          "n": 2,
+          "mean": 553,
+          "p50": 128,
+          "p95": 978,
+          "max": 978
+        },
+        "set_project_info": {
+          "n": 2,
+          "mean": 1811,
+          "p50": 1378,
+          "p95": 2243,
+          "max": 2243
+        },
+        "compare_sounds": {
+          "n": 3,
+          "mean": 2051,
+          "p50": 2172,
+          "p95": 2413,
+          "max": 2413
+        },
+        "set_808": {
+          "n": 1,
+          "mean": 225,
+          "p50": 225,
+          "p95": 225,
+          "max": 225
+        },
+        "add_bus": {
+          "n": 2,
+          "mean": 31,
+          "p50": 31,
+          "p95": 31,
+          "max": 31
+        },
+        "remove_effect": {
+          "n": 4,
+          "mean": 16,
+          "p50": 16,
+          "p95": 16,
+          "max": 16
+        },
+        "set_drum": {
+          "n": 3,
+          "mean": 209,
+          "p50": 171,
+          "p95": 286,
+          "max": 286
+        },
+        "add_effect": {
+          "n": 3,
+          "mean": 914,
+          "p50": 475,
+          "p95": 2082,
+          "max": 2082
+        },
+        "set_mix": {
+          "n": 3,
+          "mean": 85,
+          "p50": 91,
+          "p95": 147,
+          "max": 147
+        },
+        "set_effect": {
+          "n": 5,
+          "mean": 290,
+          "p50": 266,
+          "p95": 391,
+          "max": 391
+        },
+        "render_preview": {
+          "n": 5,
+          "mean": 4137,
+          "p50": 4177,
+          "p95": 5173,
+          "max": 5173
+        },
+        "transpose_notes": {
+          "n": 2,
+          "mean": 27,
+          "p50": 27,
+          "p95": 27,
+          "max": 27
+        },
+        "edit_clips": {
+          "n": 2,
+          "mean": 40,
+          "p50": 40,
+          "p95": 40,
+          "max": 40
+        },
+        "set_automation": {
+          "n": 2,
+          "mean": 106,
+          "p50": 101,
+          "p95": 110,
+          "max": 110
+        },
+        "match_loudness": {
+          "n": 1,
+          "mean": 426,
+          "p50": 426,
+          "p95": 426,
+          "max": 426
+        }
+      }
+    },
+    "subagents": [
+      {
+        "role": "subagent",
+        "agentType": "general-purpose",
+        "modelAlias": "haiku",
+        "requests": 4,
+        "models": {
+          "claude-haiku-5-5": 4
+        },
+        "tokens": {
+          "input": 8,
+          "output": 4024,
+          "cache_read": 207189,
+          "cache_write_5m": 78088,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.7263,
+        "costUsd": 0.0138,
+        "unpricedModels": [],
+        "wallMs": 40300,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 0,
+          "byKind": {
+            "read": 0,
+            "analysis": 0,
+            "edit": 0
+          },
+          "byTool": {},
+          "otherClientTools": 10,
+          "toolSearch": 1
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": null,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {},
+          "otherMeloduo": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "byTool": {}
+        },
+        "resultChars": {}
+      }
+    ],
+    "totals": {
+      "agents": 2,
+      "requests": 37,
+      "outputTokens": 38255,
+      "cacheRead": 6864767,
+      "cacheHitRate": 0.9535,
+      "costUsd": 6.8215,
+      "meloduoCalls": 73,
+      "meloduoErrors": 0
+    }
+  },
+  {
+    "label": "model-split",
+    "date": "2026-12-11",
+    "main": {
+      "role": "main",
+      "agentType": "other",
+      "modelAlias": "other",
+      "requests": 28,
+      "models": {
+        "claude-opus-5-5": 28
+      },
+      "tokens": {
+        "input": 76,
+        "output": 30130,
+        "cache_read": 3645639,
+        "cache_write_5m": 0,
+        "cache_write_1h": 114651
+      },
+      "cacheHitRate": 0.9695,
+      "costUsd": 2.2492,
+      "unpricedModels": [],
+      "wallMs": 4658886,
+      "firstDate": "2026-12-11",
+      "toolCalls": {
+        "meloduoTotal": 4,
+        "byKind": {
+          "read": 2,
+          "analysis": 1,
+          "edit": 1
+        },
+        "byTool": {
+          "list_tabs": 1,
+          "get_project_state": 1,
+          "use_tab": 1,
+          "render_preview": 1
+        },
+        "otherClientTools": 26,
+        "toolSearch": 2
+      },
+      "errors": {
+        "meloduoErrors": 0,
+        "meloduoErrorRate": 0,
+        "byClass": {},
+        "byTool": {},
+        "retries": 0,
+        "images": 0
+      },
+      "latencyMs": {
+        "includesPermissionPrompts": true,
+        "slow": {
+          "render_preview": {
+            "n": 1,
+            "mean": 7259,
+            "p50": 7259,
+            "p95": 7259,
+            "max": 7259
+          }
+        },
+        "otherMeloduo": {
+          "n": 3,
+          "mean": 32,
+          "p50": 31,
+          "p95": 41,
+          "max": 41
+        },
+        "byTool": {
+          "list_tabs": {
+            "n": 1,
+            "mean": 31,
+            "p50": 31,
+            "p95": 31,
+            "max": 31
+          },
+          "get_project_state": {
+            "n": 1,
+            "mean": 41,
+            "p50": 41,
+            "p95": 41,
+            "max": 41
+          },
+          "use_tab": {
+            "n": 1,
+            "mean": 24,
+            "p50": 24,
+            "p95": 24,
+            "max": 24
+          },
+          "render_preview": {
+            "n": 1,
+            "mean": 7259,
+            "p50": 7259,
+            "p95": 7259,
+            "max": 7259
+          }
+        }
+      },
+      "resultChars": {
+        "list_tabs": {
+          "n": 1,
+          "mean": 139,
+          "p50": 139,
+          "p95": 139,
+          "max": 139
+        },
+        "get_project_state": {
+          "n": 1,
+          "mean": 612,
+          "p50": 612,
+          "p95": 612,
+          "max": 612
+        },
+        "use_tab": {
+          "n": 1,
+          "mean": 174,
+          "p50": 174,
+          "p95": 174,
+          "max": 174
+        },
+        "render_preview": {
+          "n": 1,
+          "mean": 1498,
+          "p50": 1498,
+          "p95": 1498,
+          "max": 1498
+        }
+      }
+    },
+    "subagents": [
+      {
+        "role": "subagent",
+        "agentType": "meloduo:producer-review",
+        "modelAlias": "opus",
+        "requests": 7,
+        "models": {
+          "claude-opus-5-5": 7
+        },
+        "tokens": {
+          "input": 14,
+          "output": 7854,
+          "cache_read": 217054,
+          "cache_write_5m": 51936,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.8069,
+        "costUsd": 0.4602,
+        "unpricedModels": [],
+        "wallMs": 196807,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 9,
+          "byKind": {
+            "read": 4,
+            "analysis": 5,
+            "edit": 0
+          },
+          "byTool": {
+            "get_project_state": 3,
+            "get_guide": 1,
+            "check_melody": 2,
+            "render_preview": 3
+          },
+          "otherClientTools": 1,
+          "toolSearch": 0
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": 0,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "render_preview": {
+              "n": 3,
+              "mean": 39340,
+              "p50": 38581,
+              "p95": 45462,
+              "max": 45462
+            }
+          },
+          "otherMeloduo": {
+            "n": 6,
+            "mean": 445,
+            "p50": 238,
+            "p95": 1047,
+            "max": 1047
+          },
+          "byTool": {
+            "get_project_state": {
+              "n": 3,
+              "mean": 436,
+              "p50": 437,
+              "p95": 634,
+              "max": 634
+            },
+            "get_guide": {
+              "n": 1,
+              "mean": 119,
+              "p50": 119,
+              "p95": 119,
+              "max": 119
+            },
+            "check_melody": {
+              "n": 2,
+              "mean": 622,
+              "p50": 197,
+              "p95": 1047,
+              "max": 1047
+            },
+            "render_preview": {
+              "n": 3,
+              "mean": 39340,
+              "p50": 38581,
+              "p95": 45462,
+              "max": 45462
+            }
+          }
+        },
+        "resultChars": {
+          "get_project_state": {
+            "n": 3,
+            "mean": 10100,
+            "p50": 911,
+            "p95": 28481,
+            "max": 28481
+          },
+          "get_guide": {
+            "n": 1,
+            "mean": 1551,
+            "p50": 1551,
+            "p95": 1551,
+            "max": 1551
+          },
+          "check_melody": {
+            "n": 2,
+            "mean": 4638,
+            "p50": 4506,
+            "p95": 4770,
+            "max": 4770
+          },
+          "render_preview": {
+            "n": 3,
+            "mean": 4443,
+            "p50": 4276,
+            "p95": 5098,
+            "max": 5098
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "meloduo:master-review",
+        "modelAlias": "opus",
+        "requests": 4,
+        "models": {
+          "claude-opus-5-5": 4
+        },
+        "tokens": {
+          "input": 8,
+          "output": 4912,
+          "cache_read": 43467,
+          "cache_write_5m": 79649,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.353,
+        "costUsd": 0.5052,
+        "unpricedModels": [],
+        "wallMs": 490218,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 6,
+          "byKind": {
+            "read": 3,
+            "analysis": 3,
+            "edit": 0
+          },
+          "byTool": {
+            "get_project_state": 1,
+            "get_guide": 2,
+            "render_preview": 3
+          },
+          "otherClientTools": 1,
+          "toolSearch": 0
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": 0,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "render_preview": {
+              "n": 3,
+              "mean": 209724,
+              "p50": 185899,
+              "p95": 319782,
+              "max": 319782
+            }
+          },
+          "otherMeloduo": {
+            "n": 3,
+            "mean": 41246,
+            "p50": 588,
+            "p95": 123026,
+            "max": 123026
+          },
+          "byTool": {
+            "get_project_state": {
+              "n": 1,
+              "mean": 588,
+              "p50": 588,
+              "p95": 588,
+              "max": 588
+            },
+            "get_guide": {
+              "n": 2,
+              "mean": 61575,
+              "p50": 123,
+              "p95": 123026,
+              "max": 123026
+            },
+            "render_preview": {
+              "n": 3,
+              "mean": 209724,
+              "p50": 185899,
+              "p95": 319782,
+              "max": 319782
+            }
+          }
+        },
+        "resultChars": {
+          "get_project_state": {
+            "n": 1,
+            "mean": 28481,
+            "p50": 28481,
+            "p95": 28481,
+            "max": 28481
+          },
+          "get_guide": {
+            "n": 2,
+            "mean": 1621,
+            "p50": 1132,
+            "p95": 2110,
+            "max": 2110
+          },
+          "render_preview": {
+            "n": 3,
+            "mean": 4753,
+            "p50": 5028,
+            "p95": 6666,
+            "max": 6666
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "general-purpose",
+        "modelAlias": "sonnet",
+        "requests": 79,
+        "models": {
+          "claude-sonnet-5-5": 79
+        },
+        "tokens": {
+          "input": 158,
+          "output": 88736,
+          "cache_read": 18483323,
+          "cache_write_5m": 344885,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.9817,
+        "costUsd": 3.5982,
+        "unpricedModels": [],
+        "wallMs": 1656654,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 159,
+          "byKind": {
+            "read": 18,
+            "analysis": 32,
+            "edit": 109
+          },
+          "byTool": {
+            "list_tabs": 1,
+            "get_project_state": 2,
+            "get_guide": 3,
+            "get_notation": 2,
+            "set_tempo": 1,
+            "set_scale": 2,
+            "set_project_info": 2,
+            "add_markers": 1,
+            "add_kit": 1,
+            "delete_channel": 2,
+            "get_drum": 3,
+            "set_drum": 17,
+            "add_channel": 4,
+            "rename": 3,
+            "get_synth": 2,
+            "get_guitar": 1,
+            "add_pattern": 6,
+            "add_notes": 8,
+            "remove_notes": 1,
+            "add_track": 1,
+            "place_patterns": 3,
+            "set_channel": 12,
+            "render_preview": 18,
+            "compare_sounds": 9,
+            "set_guitar": 1,
+            "get_effect": 4,
+            "add_effect": 16,
+            "set_effect": 7,
+            "check_melody": 2,
+            "copy_notes": 2,
+            "delete_pattern": 2,
+            "set_synth": 1,
+            "humanize_notes": 2,
+            "delete_bus": 1,
+            "add_bus": 5,
+            "set_mix": 6,
+            "set_automation": 2,
+            "match_loudness": 3
+          },
+          "otherClientTools": 5,
+          "toolSearch": 1
+        },
+        "errors": {
+          "meloduoErrors": 2,
+          "meloduoErrorRate": 0.0126,
+          "byClass": {
+            "argument": 2
+          },
+          "byTool": {
+            "set_drum": 1,
+            "add_effect": 1
+          },
+          "retries": 2,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "render_preview": {
+              "n": 18,
+              "mean": 24653,
+              "p50": 16032,
+              "p95": 82623,
+              "max": 82623
+            },
+            "compare_sounds": {
+              "n": 9,
+              "mean": 4131,
+              "p50": 3547,
+              "p95": 10593,
+              "max": 10593
+            },
+            "match_loudness": {
+              "n": 3,
+              "mean": 188473,
+              "p50": 141022,
+              "p95": 302014,
+              "max": 302014
+            }
+          },
+          "otherMeloduo": {
+            "n": 129,
+            "mean": 1350,
+            "p50": 863,
+            "p95": 4544,
+            "max": 12024
+          },
+          "byTool": {
+            "list_tabs": {
+              "n": 1,
+              "mean": 879,
+              "p50": 879,
+              "p95": 879,
+              "max": 879
+            },
+            "get_project_state": {
+              "n": 2,
+              "mean": 600,
+              "p50": 233,
+              "p95": 967,
+              "max": 967
+            },
+            "get_guide": {
+              "n": 3,
+              "mean": 831,
+              "p50": 628,
+              "p95": 1647,
+              "max": 1647
+            },
+            "get_notation": {
+              "n": 2,
+              "mean": 827,
+              "p50": 119,
+              "p95": 1535,
+              "max": 1535
+            },
+            "set_tempo": {
+              "n": 1,
+              "mean": 990,
+              "p50": 990,
+              "p95": 990,
+              "max": 990
+            },
+            "set_scale": {
+              "n": 2,
+              "mean": 1129,
+              "p50": 646,
+              "p95": 1611,
+              "max": 1611
+            },
+            "set_project_info": {
+              "n": 2,
+              "mean": 1420,
+              "p50": 309,
+              "p95": 2530,
+              "max": 2530
+            },
+            "add_markers": {
+              "n": 1,
+              "mean": 1392,
+              "p50": 1392,
+              "p95": 1392,
+              "max": 1392
+            },
+            "add_kit": {
+              "n": 1,
+              "mean": 897,
+              "p50": 897,
+              "p95": 897,
+              "max": 897
+            },
+            "delete_channel": {
+              "n": 2,
+              "mean": 1522,
+              "p50": 1096,
+              "p95": 1947,
+              "max": 1947
+            },
+            "get_drum": {
+              "n": 3,
+              "mean": 839,
+              "p50": 863,
+              "p95": 884,
+              "max": 884
+            },
+            "set_drum": {
+              "n": 17,
+              "mean": 2270,
+              "p50": 1770,
+              "p95": 5273,
+              "max": 5273
+            },
+            "add_channel": {
+              "n": 4,
+              "mean": 642,
+              "p50": 343,
+              "p95": 1395,
+              "max": 1395
+            },
+            "rename": {
+              "n": 3,
+              "mean": 583,
+              "p50": 767,
+              "p95": 797,
+              "max": 797
+            },
+            "get_synth": {
+              "n": 2,
+              "mean": 656,
+              "p50": 655,
+              "p95": 657,
+              "max": 657
+            },
+            "get_guitar": {
+              "n": 1,
+              "mean": 615,
+              "p50": 615,
+              "p95": 615,
+              "max": 615
+            },
+            "add_pattern": {
+              "n": 6,
+              "mean": 168,
+              "p50": 133,
+              "p95": 276,
+              "max": 276
+            },
+            "add_notes": {
+              "n": 8,
+              "mean": 1684,
+              "p50": 199,
+              "p95": 12024,
+              "max": 12024
+            },
+            "remove_notes": {
+              "n": 1,
+              "mean": 1956,
+              "p50": 1956,
+              "p95": 1956,
+              "max": 1956
+            },
+            "add_track": {
+              "n": 1,
+              "mean": 1035,
+              "p50": 1035,
+              "p95": 1035,
+              "max": 1035
+            },
+            "place_patterns": {
+              "n": 3,
+              "mean": 214,
+              "p50": 151,
+              "p95": 361,
+              "max": 361
+            },
+            "set_channel": {
+              "n": 12,
+              "mean": 3384,
+              "p50": 3075,
+              "p95": 6411,
+              "max": 6411
+            },
+            "render_preview": {
+              "n": 18,
+              "mean": 24653,
+              "p50": 16032,
+              "p95": 82623,
+              "max": 82623
+            },
+            "compare_sounds": {
+              "n": 9,
+              "mean": 4131,
+              "p50": 3547,
+              "p95": 10593,
+              "max": 10593
+            },
+            "set_guitar": {
+              "n": 1,
+              "mean": 606,
+              "p50": 606,
+              "p95": 606,
+              "max": 606
+            },
+            "get_effect": {
+              "n": 4,
+              "mean": 433,
+              "p50": 288,
+              "p95": 809,
+              "max": 809
+            },
+            "add_effect": {
+              "n": 16,
+              "mean": 1446,
+              "p50": 888,
+              "p95": 3678,
+              "max": 3678
+            },
+            "set_effect": {
+              "n": 7,
+              "mean": 935,
+              "p50": 821,
+              "p95": 2479,
+              "max": 2479
+            },
+            "check_melody": {
+              "n": 2,
+              "mean": 519,
+              "p50": 110,
+              "p95": 927,
+              "max": 927
+            },
+            "copy_notes": {
+              "n": 2,
+              "mean": 351,
+              "p50": 282,
+              "p95": 420,
+              "max": 420
+            },
+            "delete_pattern": {
+              "n": 2,
+              "mean": 1388,
+              "p50": 1201,
+              "p95": 1575,
+              "max": 1575
+            },
+            "set_synth": {
+              "n": 1,
+              "mean": 331,
+              "p50": 331,
+              "p95": 331,
+              "max": 331
+            },
+            "humanize_notes": {
+              "n": 2,
+              "mean": 566,
+              "p50": 164,
+              "p95": 967,
+              "max": 967
+            },
+            "delete_bus": {
+              "n": 1,
+              "mean": 1075,
+              "p50": 1075,
+              "p95": 1075,
+              "max": 1075
+            },
+            "add_bus": {
+              "n": 5,
+              "mean": 1364,
+              "p50": 1284,
+              "p95": 2242,
+              "max": 2242
+            },
+            "set_mix": {
+              "n": 6,
+              "mean": 670,
+              "p50": 376,
+              "p95": 1546,
+              "max": 1546
+            },
+            "set_automation": {
+              "n": 2,
+              "mean": 248,
+              "p50": 115,
+              "p95": 381,
+              "max": 381
+            },
+            "match_loudness": {
+              "n": 3,
+              "mean": 188473,
+              "p50": 141022,
+              "p95": 302014,
+              "max": 302014
+            }
+          }
+        },
+        "resultChars": {
+          "list_tabs": {
+            "n": 1,
+            "mean": 174,
+            "p50": 174,
+            "p95": 174,
+            "max": 174
+          },
+          "get_project_state": {
+            "n": 2,
+            "mean": 10920,
+            "p50": 612,
+            "p95": 21227,
+            "max": 21227
+          },
+          "get_guide": {
+            "n": 3,
+            "mean": 16529,
+            "p50": 13562,
+            "p95": 34728,
+            "max": 34728
+          },
+          "get_notation": {
+            "n": 2,
+            "mean": 4330,
+            "p50": 111,
+            "p95": 8549,
+            "max": 8549
+          },
+          "set_tempo": {
+            "n": 1,
+            "mean": 63,
+            "p50": 63,
+            "p95": 63,
+            "max": 63
+          },
+          "set_scale": {
+            "n": 2,
+            "mean": 65,
+            "p50": 42,
+            "p95": 87,
+            "max": 87
+          },
+          "set_project_info": {
+            "n": 2,
+            "mean": 1452,
+            "p50": 1017,
+            "p95": 1887,
+            "max": 1887
+          },
+          "add_markers": {
+            "n": 1,
+            "mean": 72,
+            "p50": 72,
+            "p95": 72,
+            "max": 72
+          },
+          "add_kit": {
+            "n": 1,
+            "mean": 667,
+            "p50": 667,
+            "p95": 667,
+            "max": 667
+          },
+          "delete_channel": {
+            "n": 2,
+            "mean": 16,
+            "p50": 15,
+            "p95": 16,
+            "max": 16
+          },
+          "get_drum": {
+            "n": 3,
+            "mean": 2912,
+            "p50": 3241,
+            "p95": 3365,
+            "max": 3365
+          },
+          "set_drum": {
+            "n": 17,
+            "mean": 220,
+            "p50": 212,
+            "p95": 268,
+            "max": 268
+          },
+          "add_channel": {
+            "n": 4,
+            "mean": 332,
+            "p50": 100,
+            "p95": 714,
+            "max": 714
+          },
+          "rename": {
+            "n": 3,
+            "mean": 24,
+            "p50": 28,
+            "p95": 28,
+            "max": 28
+          },
+          "get_synth": {
+            "n": 2,
+            "mean": 3924,
+            "p50": 3539,
+            "p95": 4309,
+            "max": 4309
+          },
+          "get_guitar": {
+            "n": 1,
+            "mean": 3877,
+            "p50": 3877,
+            "p95": 3877,
+            "max": 3877
+          },
+          "add_pattern": {
+            "n": 6,
+            "mean": 594,
+            "p50": 234,
+            "p95": 1496,
+            "max": 1496
+          },
+          "add_notes": {
+            "n": 8,
+            "mean": 627,
+            "p50": 561,
+            "p95": 1031,
+            "max": 1031
+          },
+          "remove_notes": {
+            "n": 1,
+            "mean": 28,
+            "p50": 28,
+            "p95": 28,
+            "max": 28
+          },
+          "add_track": {
+            "n": 1,
+            "mean": 92,
+            "p50": 92,
+            "p95": 92,
+            "max": 92
+          },
+          "place_patterns": {
+            "n": 3,
+            "mean": 2163,
+            "p50": 980,
+            "p95": 4862,
+            "max": 4862
+          },
+          "set_channel": {
+            "n": 12,
+            "mean": 16,
+            "p50": 16,
+            "p95": 16,
+            "max": 16
+          },
+          "render_preview": {
+            "n": 18,
+            "mean": 4061,
+            "p50": 4421,
+            "p95": 6120,
+            "max": 6120
+          },
+          "compare_sounds": {
+            "n": 9,
+            "mean": 1447,
+            "p50": 1541,
+            "p95": 1887,
+            "max": 1887
+          },
+          "set_guitar": {
+            "n": 1,
+            "mean": 296,
+            "p50": 296,
+            "p95": 296,
+            "max": 296
+          },
+          "get_effect": {
+            "n": 4,
+            "mean": 4537,
+            "p50": 3739,
+            "p95": 7239,
+            "max": 7239
+          },
+          "add_effect": {
+            "n": 16,
+            "mean": 431,
+            "p50": 370,
+            "p95": 885,
+            "max": 885
+          },
+          "set_effect": {
+            "n": 7,
+            "mean": 239,
+            "p50": 232,
+            "p95": 304,
+            "max": 304
+          },
+          "check_melody": {
+            "n": 2,
+            "mean": 3667,
+            "p50": 3261,
+            "p95": 4072,
+            "max": 4072
+          },
+          "copy_notes": {
+            "n": 2,
+            "mean": 40,
+            "p50": 40,
+            "p95": 40,
+            "max": 40
+          },
+          "delete_pattern": {
+            "n": 2,
+            "mean": 33,
+            "p50": 33,
+            "p95": 33,
+            "max": 33
+          },
+          "set_synth": {
+            "n": 1,
+            "mean": 474,
+            "p50": 474,
+            "p95": 474,
+            "max": 474
+          },
+          "humanize_notes": {
+            "n": 2,
+            "mean": 39,
+            "p50": 39,
+            "p95": 39,
+            "max": 39
+          },
+          "delete_bus": {
+            "n": 1,
+            "mean": 16,
+            "p50": 16,
+            "p95": 16,
+            "max": 16
+          },
+          "add_bus": {
+            "n": 5,
+            "mean": 32,
+            "p50": 32,
+            "p95": 32,
+            "max": 32
+          },
+          "set_mix": {
+            "n": 6,
+            "mean": 72,
+            "p50": 38,
+            "p95": 187,
+            "max": 187
+          },
+          "set_automation": {
+            "n": 2,
+            "mean": 151,
+            "p50": 98,
+            "p95": 204,
+            "max": 204
+          },
+          "match_loudness": {
+            "n": 3,
+            "mean": 1111,
+            "p50": 1298,
+            "p95": 1305,
+            "max": 1305
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "general-purpose",
+        "modelAlias": "haiku",
+        "requests": 6,
+        "models": {
+          "claude-haiku-5-5": 6
+        },
+        "tokens": {
+          "input": 12,
+          "output": 5257,
+          "cache_read": 357880,
+          "cache_write_5m": 80368,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.8166,
+        "costUsd": 0.0163,
+        "unpricedModels": [],
+        "wallMs": 59755,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 0,
+          "byKind": {
+            "read": 0,
+            "analysis": 0,
+            "edit": 0
+          },
+          "byTool": {},
+          "otherClientTools": 14,
+          "toolSearch": 1
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": null,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {},
+          "otherMeloduo": {
+            "n": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "byTool": {}
+        },
+        "resultChars": {}
+      },
+      {
+        "role": "subagent",
+        "agentType": "meloduo:arranger-review",
+        "modelAlias": "opus",
+        "requests": 4,
+        "models": {
+          "claude-opus-5-5": 4
+        },
+        "tokens": {
+          "input": 8,
+          "output": 6414,
+          "cache_read": 82037,
+          "cache_write_5m": 41151,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.6659,
+        "costUsd": 0.3505,
+        "unpricedModels": [],
+        "wallMs": 169386,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 4,
+          "byKind": {
+            "read": 3,
+            "analysis": 1,
+            "edit": 0
+          },
+          "byTool": {
+            "get_project_state": 2,
+            "get_guide": 1,
+            "render_preview": 1
+          },
+          "otherClientTools": 1,
+          "toolSearch": 0
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": 0,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "render_preview": {
+              "n": 1,
+              "mean": 106457,
+              "p50": 106457,
+              "p95": 106457,
+              "max": 106457
+            }
+          },
+          "otherMeloduo": {
+            "n": 3,
+            "mean": 250,
+            "p50": 87,
+            "p95": 603,
+            "max": 603
+          },
+          "byTool": {
+            "get_project_state": {
+              "n": 2,
+              "mean": 332,
+              "p50": 60,
+              "p95": 603,
+              "max": 603
+            },
+            "get_guide": {
+              "n": 1,
+              "mean": 87,
+              "p50": 87,
+              "p95": 87,
+              "max": 87
+            },
+            "render_preview": {
+              "n": 1,
+              "mean": 106457,
+              "p50": 106457,
+              "p95": 106457,
+              "max": 106457
+            }
+          }
+        },
+        "resultChars": {
+          "get_project_state": {
+            "n": 2,
+            "mean": 14910,
+            "p50": 1339,
+            "p95": 28481,
+            "max": 28481
+          },
+          "get_guide": {
+            "n": 1,
+            "mean": 1394,
+            "p50": 1394,
+            "p95": 1394,
+            "max": 1394
+          },
+          "render_preview": {
+            "n": 1,
+            "mean": 5272,
+            "p50": 5272,
+            "p95": 5272,
+            "max": 5272
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "general-purpose",
+        "modelAlias": "fable",
+        "requests": 5,
+        "models": {
+          "claude-fable-5-2": 5
+        },
+        "tokens": {
+          "input": 10,
+          "output": 38990,
+          "cache_read": 379143,
+          "cache_write_5m": 166703,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.6946,
+        "costUsd": 3.3025,
+        "unpricedModels": [],
+        "wallMs": 403656,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 17,
+          "byKind": {
+            "read": 17,
+            "analysis": 0,
+            "edit": 0
+          },
+          "byTool": {
+            "get_guide": 5,
+            "get_project_state": 1,
+            "get_drum": 4,
+            "get_synth": 3,
+            "get_effect": 3,
+            "get_guitar": 1
+          },
+          "otherClientTools": 4,
+          "toolSearch": 1
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": 0,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {},
+          "otherMeloduo": {
+            "n": 17,
+            "mean": 937,
+            "p50": 695,
+            "p95": 2647,
+            "max": 2647
+          },
+          "byTool": {
+            "get_guide": {
+              "n": 5,
+              "mean": 1178,
+              "p50": 895,
+              "p95": 2647,
+              "max": 2647
+            },
+            "get_project_state": {
+              "n": 1,
+              "mean": 110,
+              "p50": 110,
+              "p95": 110,
+              "max": 110
+            },
+            "get_drum": {
+              "n": 4,
+              "mean": 1610,
+              "p50": 1545,
+              "p95": 2284,
+              "max": 2284
+            },
+            "get_synth": {
+              "n": 3,
+              "mean": 370,
+              "p50": 438,
+              "p95": 493,
+              "max": 493
+            },
+            "get_effect": {
+              "n": 3,
+              "mean": 741,
+              "p50": 806,
+              "p95": 1177,
+              "max": 1177
+            },
+            "get_guitar": {
+              "n": 1,
+              "mean": 151,
+              "p50": 151,
+              "p95": 151,
+              "max": 151
+            }
+          }
+        },
+        "resultChars": {
+          "get_guide": {
+            "n": 5,
+            "mean": 32514,
+            "p50": 25995,
+            "p95": 44784,
+            "max": 44784
+          },
+          "get_project_state": {
+            "n": 1,
+            "mean": 612,
+            "p50": 612,
+            "p95": 612,
+            "max": 612
+          },
+          "get_drum": {
+            "n": 4,
+            "mean": 2702,
+            "p50": 2721,
+            "p95": 3185,
+            "max": 3185
+          },
+          "get_synth": {
+            "n": 3,
+            "mean": 2590,
+            "p50": 1736,
+            "p95": 4309,
+            "max": 4309
+          },
+          "get_effect": {
+            "n": 3,
+            "mean": 2960,
+            "p50": 1528,
+            "p95": 6705,
+            "max": 6705
+          },
+          "get_guitar": {
+            "n": 1,
+            "mean": 3877,
+            "p50": 3877,
+            "p95": 3877,
+            "max": 3877
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "meloduo:mix-review",
+        "modelAlias": "opus",
+        "requests": 4,
+        "models": {
+          "claude-opus-5-5": 4
+        },
+        "tokens": {
+          "input": 8,
+          "output": 7777,
+          "cache_read": 85082,
+          "cache_write_5m": 44120,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.6585,
+        "costUsd": 0.3932,
+        "unpricedModels": [],
+        "wallMs": 186420,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 4,
+          "byKind": {
+            "read": 2,
+            "analysis": 2,
+            "edit": 0
+          },
+          "byTool": {
+            "get_project_state": 1,
+            "render_preview": 2,
+            "get_guide": 1
+          },
+          "otherClientTools": 1,
+          "toolSearch": 0
+        },
+        "errors": {
+          "meloduoErrors": 0,
+          "meloduoErrorRate": 0,
+          "byClass": {},
+          "byTool": {},
+          "retries": 0,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "render_preview": {
+              "n": 2,
+              "mean": 56545,
+              "p50": 45164,
+              "p95": 67926,
+              "max": 67926
+            }
+          },
+          "otherMeloduo": {
+            "n": 2,
+            "mean": 33695,
+            "p50": 86,
+            "p95": 67303,
+            "max": 67303
+          },
+          "byTool": {
+            "get_project_state": {
+              "n": 1,
+              "mean": 86,
+              "p50": 86,
+              "p95": 86,
+              "max": 86
+            },
+            "render_preview": {
+              "n": 2,
+              "mean": 56545,
+              "p50": 45164,
+              "p95": 67926,
+              "max": 67926
+            },
+            "get_guide": {
+              "n": 1,
+              "mean": 67303,
+              "p50": 67303,
+              "p95": 67303,
+              "max": 67303
+            }
+          }
+        },
+        "resultChars": {
+          "get_project_state": {
+            "n": 1,
+            "mean": 28481,
+            "p50": 28481,
+            "p95": 28481,
+            "max": 28481
+          },
+          "render_preview": {
+            "n": 2,
+            "mean": 6428,
+            "p50": 5747,
+            "p95": 7108,
+            "max": 7108
+          },
+          "get_guide": {
+            "n": 1,
+            "mean": 542,
+            "p50": 542,
+            "p95": 542,
+            "max": 542
+          }
+        }
+      },
+      {
+        "role": "subagent",
+        "agentType": "general-purpose",
+        "modelAlias": "sonnet",
+        "requests": 27,
+        "models": {
+          "claude-sonnet-5-5": 27
+        },
+        "tokens": {
+          "input": 54,
+          "output": 14395,
+          "cache_read": 3834907,
+          "cache_write_5m": 372604,
+          "cache_write_1h": 0
+        },
+        "cacheHitRate": 0.9114,
+        "costUsd": 1.4591,
+        "unpricedModels": [],
+        "wallMs": 1006374,
+        "firstDate": "2026-12-11",
+        "toolCalls": {
+          "meloduoTotal": 50,
+          "byKind": {
+            "read": 5,
+            "analysis": 5,
+            "edit": 40
+          },
+          "byTool": {
+            "list_tabs": 1,
+            "get_project_state": 3,
+            "set_effect": 7,
+            "add_effect": 2,
+            "set_automation": 3,
+            "render_preview": 4,
+            "set_mix": 2,
+            "transpose_notes": 6,
+            "clone_pattern": 3,
+            "set_channel": 3,
+            "add_notes": 3,
+            "edit_clips": 4,
+            "get_notation": 1,
+            "remove_notes": 3,
+            "copy_notes": 1,
+            "set_drum": 2,
+            "remove_effect": 1,
+            "match_loudness": 1
+          },
+          "otherClientTools": 3,
+          "toolSearch": 1
+        },
+        "errors": {
+          "meloduoErrors": 2,
+          "meloduoErrorRate": 0.04,
+          "byClass": {
+            "argument": 2
+          },
+          "byTool": {
+            "set_drum": 2
+          },
+          "retries": 1,
+          "images": 0
+        },
+        "latencyMs": {
+          "includesPermissionPrompts": false,
+          "slow": {
+            "render_preview": {
+              "n": 4,
+              "mean": 94441,
+              "p50": 71862,
+              "p95": 157929,
+              "max": 157929
+            },
+            "match_loudness": {
+              "n": 1,
+              "mean": 495367,
+              "p50": 495367,
+              "p95": 495367,
+              "max": 495367
+            }
+          },
+          "otherMeloduo": {
+            "n": 45,
+            "mean": 1261,
+            "p50": 1015,
+            "p95": 3047,
+            "max": 3809
+          },
+          "byTool": {
+            "list_tabs": {
+              "n": 1,
+              "mean": 767,
+              "p50": 767,
+              "p95": 767,
+              "max": 767
+            },
+            "get_project_state": {
+              "n": 3,
+              "mean": 875,
+              "p50": 838,
+              "p95": 1038,
+              "max": 1038
+            },
+            "set_effect": {
+              "n": 7,
+              "mean": 2092,
+              "p50": 2309,
+              "p95": 3809,
+              "max": 3809
+            },
+            "add_effect": {
+              "n": 2,
+              "mean": 1130,
+              "p50": 648,
+              "p95": 1612,
+              "max": 1612
+            },
+            "set_automation": {
+              "n": 3,
+              "mean": 983,
+              "p50": 820,
+              "p95": 1956,
+              "max": 1956
+            },
+            "render_preview": {
+              "n": 4,
+              "mean": 94441,
+              "p50": 71862,
+              "p95": 157929,
+              "max": 157929
+            },
+            "set_mix": {
+              "n": 2,
+              "mean": 1753,
+              "p50": 1326,
+              "p95": 2180,
+              "max": 2180
+            },
+            "transpose_notes": {
+              "n": 6,
+              "mean": 2074,
+              "p50": 1746,
+              "p95": 3047,
+              "max": 3047
+            },
+            "clone_pattern": {
+              "n": 3,
+              "mean": 720,
+              "p50": 951,
+              "p95": 1004,
+              "max": 1004
+            },
+            "set_channel": {
+              "n": 3,
+              "mean": 533,
+              "p50": 389,
+              "p95": 1015,
+              "max": 1015
+            },
+            "add_notes": {
+              "n": 3,
+              "mean": 1169,
+              "p50": 1340,
+              "p95": 1512,
+              "max": 1512
+            },
+            "edit_clips": {
+              "n": 4,
+              "mean": 1133,
+              "p50": 1011,
+              "p95": 1417,
+              "max": 1417
+            },
+            "get_notation": {
+              "n": 1,
+              "mean": 650,
+              "p50": 650,
+              "p95": 650,
+              "max": 650
+            },
+            "remove_notes": {
+              "n": 3,
+              "mean": 392,
+              "p50": 225,
+              "p95": 791,
+              "max": 791
+            },
+            "copy_notes": {
+              "n": 1,
+              "mean": 1495,
+              "p50": 1495,
+              "p95": 1495,
+              "max": 1495
+            },
+            "set_drum": {
+              "n": 2,
+              "mean": 612,
+              "p50": 412,
+              "p95": 811,
+              "max": 811
+            },
+            "remove_effect": {
+              "n": 1,
+              "mean": 1192,
+              "p50": 1192,
+              "p95": 1192,
+              "max": 1192
+            },
+            "match_loudness": {
+              "n": 1,
+              "mean": 495367,
+              "p50": 495367,
+              "p95": 495367,
+              "max": 495367
+            }
+          }
+        },
+        "resultChars": {
+          "list_tabs": {
+            "n": 1,
+            "mean": 174,
+            "p50": 174,
+            "p95": 174,
+            "max": 174
+          },
+          "get_project_state": {
+            "n": 3,
+            "mean": 29150,
+            "p50": 29053,
+            "p95": 29916,
+            "max": 29916
+          },
+          "set_effect": {
+            "n": 7,
+            "mean": 198,
+            "p50": 182,
+            "p95": 256,
+            "max": 256
+          },
+          "add_effect": {
+            "n": 2,
+            "mean": 205,
+            "p50": 177,
+            "p95": 233,
+            "max": 233
+          },
+          "set_automation": {
+            "n": 3,
+            "mean": 138,
+            "p50": 105,
+            "p95": 203,
+            "max": 203
+          },
+          "render_preview": {
+            "n": 4,
+            "mean": 4912,
+            "p50": 4927,
+            "p95": 6240,
+            "max": 6240
+          },
+          "set_mix": {
+            "n": 2,
+            "mean": 59,
+            "p50": 58,
+            "p95": 60,
+            "max": 60
+          },
+          "transpose_notes": {
+            "n": 6,
+            "mean": 26,
+            "p50": 26,
+            "p95": 26,
+            "max": 26
+          },
+          "clone_pattern": {
+            "n": 3,
+            "mean": 36,
+            "p50": 36,
+            "p95": 36,
+            "max": 36
+          },
+          "set_channel": {
+            "n": 3,
+            "mean": 16,
+            "p50": 16,
+            "p95": 16,
+            "max": 16
+          },
+          "add_notes": {
+            "n": 3,
+            "mean": 186,
+            "p50": 265,
+            "p95": 266,
+            "max": 266
+          },
+          "edit_clips": {
+            "n": 4,
+            "mean": 40,
+            "p50": 40,
+            "p95": 40,
+            "max": 40
+          },
+          "get_notation": {
+            "n": 1,
+            "mean": 467,
+            "p50": 467,
+            "p95": 467,
+            "max": 467
+          },
+          "remove_notes": {
+            "n": 3,
+            "mean": 28,
+            "p50": 28,
+            "p95": 28,
+            "max": 28
+          },
+          "copy_notes": {
+            "n": 1,
+            "mean": 40,
+            "p50": 40,
+            "p95": 40,
+            "max": 40
+          },
+          "set_drum": {
+            "n": 2,
+            "mean": 26,
+            "p50": 26,
+            "p95": 26,
+            "max": 26
+          },
+          "remove_effect": {
+            "n": 1,
+            "mean": 16,
+            "p50": 16,
+            "p95": 16,
+            "max": 16
+          },
+          "match_loudness": {
+            "n": 1,
+            "mean": 1307,
+            "p50": 1307,
+            "p95": 1307,
+            "max": 1307
+          }
+        }
+      }
+    ],
+    "totals": {
+      "agents": 9,
+      "requests": 164,
+      "outputTokens": 204465,
+      "cacheRead": 27128532,
+      "cacheHitRate": 0.9544,
+      "costUsd": 12.3344,
+      "meloduoCalls": 253,
+      "meloduoErrors": 4
+    }
+  },
+  {
+    "label": "pop-rap",
+    "date": "2026-12-11",
+    "main": {
+      "role": "main",
+      "agentType": "other",
+      "modelAlias": "other",
+      "requests": 53,
+      "models": {
+        "claude-opus-5-5": 53
+      },
+      "tokens": {
+        "input": 112,
+        "output": 37137,
+        "cache_read": 9698020,
+        "cache_write_5m": 0,
+        "cache_write_1h": 233932
+      },
+      "cacheHitRate": 0.9764,
+      "costUsd": 4.5542,
+      "unpricedModels": [],
+      "wallMs": 664446,
+      "firstDate": "2026-12-11",
+      "toolCalls": {
+        "meloduoTotal": 72,
+        "byKind": {
+          "read": 12,
+          "analysis": 12,
+          "edit": 48
+        },
+        "byTool": {
+          "list_tabs": 1,
+          "new_project": 1,
+          "get_guide": 3,
+          "get_project_state": 2,
+          "get_notation": 1,
+          "set_tempo": 1,
+          "set_scale": 1,
+          "set_project_info": 2,
+          "add_kit": 1,
+          "add_channel": 2,
+          "add_pattern": 2,
+          "add_notes": 4,
+          "clone_pattern": 2,
+          "check_melody": 2,
+          "delete_pattern": 2,
+          "get_808": 1,
+          "compare_sounds": 5,
+          "set_808": 1,
+          "get_synth": 1,
+          "set_synth": 3,
+          "get_guitar": 1,
+          "set_guitar": 1,
+          "transpose_notes": 1,
+          "get_drum": 1,
+          "set_drum": 2,
+          "add_track": 1,
+          "rename": 1,
+          "place_patterns": 1,
+          "edit_clips": 1,
+          "get_effect": 1,
+          "add_bus": 1,
+          "remove_effect": 3,
+          "add_effect": 2,
+          "set_mix": 5,
+          "humanize_notes": 1,
+          "render_preview": 4,
+          "set_effect": 3,
+          "set_automation": 2,
+          "place_pattern": 1,
+          "match_loudness": 1
+        },
+        "otherClientTools": 6,
+        "toolSearch": 2
+      },
+      "errors": {
+        "meloduoErrors": 1,
+        "meloduoErrorRate": 0.0139,
+        "byClass": {
+          "argument": 1
+        },
+        "byTool": {
+          "set_effect": 1
+        },
+        "retries": 1,
+        "images": 0
+      },
+      "latencyMs": {
+        "includesPermissionPrompts": true,
+        "slow": {
+          "compare_sounds": {
+            "n": 5,
+            "mean": 3143,
+            "p50": 3129,
+            "p95": 4485,
+            "max": 4485
+          },
+          "render_preview": {
+            "n": 4,
+            "mean": 46849,
+            "p50": 36153,
+            "p95": 72545,
+            "max": 72545
+          },
+          "match_loudness": {
+            "n": 1,
+            "mean": 95943,
+            "p50": 95943,
+            "p95": 95943,
+            "max": 95943
+          }
+        },
+        "otherMeloduo": {
+          "n": 62,
+          "mean": 719,
+          "p50": 168,
+          "p95": 2335,
+          "max": 8433
+        },
+        "byTool": {
+          "list_tabs": {
+            "n": 1,
+            "mean": 34,
+            "p50": 34,
+            "p95": 34,
+            "max": 34
+          },
+          "new_project": {
+            "n": 1,
+            "mean": 758,
+            "p50": 758,
+            "p95": 758,
+            "max": 758
+          },
+          "get_guide": {
+            "n": 3,
+            "mean": 80,
+            "p50": 40,
+            "p95": 162,
+            "max": 162
+          },
+          "get_project_state": {
+            "n": 2,
+            "mean": 130,
+            "p50": 124,
+            "p95": 136,
+            "max": 136
+          },
+          "get_notation": {
+            "n": 1,
+            "mean": 42,
+            "p50": 42,
+            "p95": 42,
+            "max": 42
+          },
+          "set_tempo": {
+            "n": 1,
+            "mean": 8433,
+            "p50": 8433,
+            "p95": 8433,
+            "max": 8433
+          },
+          "set_scale": {
+            "n": 1,
+            "mean": 7363,
+            "p50": 7363,
+            "p95": 7363,
+            "max": 7363
+          },
+          "set_project_info": {
+            "n": 2,
+            "mean": 84,
+            "p50": 67,
+            "p95": 101,
+            "max": 101
+          },
+          "add_kit": {
+            "n": 1,
+            "mean": 42,
+            "p50": 42,
+            "p95": 42,
+            "max": 42
+          },
+          "add_channel": {
+            "n": 2,
+            "mean": 211,
+            "p50": 196,
+            "p95": 225,
+            "max": 225
+          },
+          "add_pattern": {
+            "n": 2,
+            "mean": 80,
+            "p50": 62,
+            "p95": 98,
+            "max": 98
+          },
+          "add_notes": {
+            "n": 4,
+            "mean": 243,
+            "p50": 69,
+            "p95": 763,
+            "max": 763
+          },
+          "clone_pattern": {
+            "n": 2,
+            "mean": 393,
+            "p50": 125,
+            "p95": 661,
+            "max": 661
+          },
+          "check_melody": {
+            "n": 2,
+            "mean": 602,
+            "p50": 82,
+            "p95": 1121,
+            "max": 1121
+          },
+          "delete_pattern": {
+            "n": 2,
+            "mean": 411,
+            "p50": 227,
+            "p95": 594,
+            "max": 594
+          },
+          "get_808": {
+            "n": 1,
+            "mean": 56,
+            "p50": 56,
+            "p95": 56,
+            "max": 56
+          },
+          "compare_sounds": {
+            "n": 5,
+            "mean": 3143,
+            "p50": 3129,
+            "p95": 4485,
+            "max": 4485
+          },
+          "set_808": {
+            "n": 1,
+            "mean": 506,
+            "p50": 506,
+            "p95": 506,
+            "max": 506
+          },
+          "get_synth": {
+            "n": 1,
+            "mean": 123,
+            "p50": 123,
+            "p95": 123,
+            "max": 123
+          },
+          "set_synth": {
+            "n": 3,
+            "mean": 720,
+            "p50": 881,
+            "p95": 965,
+            "max": 965
+          },
+          "get_guitar": {
+            "n": 1,
+            "mean": 142,
+            "p50": 142,
+            "p95": 142,
+            "max": 142
+          },
+          "set_guitar": {
+            "n": 1,
+            "mean": 90,
+            "p50": 90,
+            "p95": 90,
+            "max": 90
+          },
+          "transpose_notes": {
+            "n": 1,
+            "mean": 145,
+            "p50": 145,
+            "p95": 145,
+            "max": 145
+          },
+          "get_drum": {
+            "n": 1,
+            "mean": 58,
+            "p50": 58,
+            "p95": 58,
+            "max": 58
+          },
+          "set_drum": {
+            "n": 2,
+            "mean": 1429,
+            "p50": 1035,
+            "p95": 1822,
+            "max": 1822
+          },
+          "add_track": {
+            "n": 1,
+            "mean": 1365,
+            "p50": 1365,
+            "p95": 1365,
+            "max": 1365
+          },
+          "rename": {
+            "n": 1,
+            "mean": 137,
+            "p50": 137,
+            "p95": 137,
+            "max": 137
+          },
+          "place_patterns": {
+            "n": 1,
+            "mean": 73,
+            "p50": 73,
+            "p95": 73,
+            "max": 73
+          },
+          "edit_clips": {
+            "n": 1,
+            "mean": 313,
+            "p50": 313,
+            "p95": 313,
+            "max": 313
+          },
+          "get_effect": {
+            "n": 1,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "add_bus": {
+            "n": 1,
+            "mean": 1912,
+            "p50": 1912,
+            "p95": 1912,
+            "max": 1912
+          },
+          "remove_effect": {
+            "n": 3,
+            "mean": 769,
+            "p50": 736,
+            "p95": 1245,
+            "max": 1245
+          },
+          "add_effect": {
+            "n": 2,
+            "mean": 199,
+            "p50": 92,
+            "p95": 306,
+            "max": 306
+          },
+          "set_mix": {
+            "n": 5,
+            "mean": 532,
+            "p50": 176,
+            "p95": 1359,
+            "max": 1359
+          },
+          "humanize_notes": {
+            "n": 1,
+            "mean": 168,
+            "p50": 168,
+            "p95": 168,
+            "max": 168
+          },
+          "render_preview": {
+            "n": 4,
+            "mean": 46849,
+            "p50": 36153,
+            "p95": 72545,
+            "max": 72545
+          },
+          "set_effect": {
+            "n": 3,
+            "mean": 888,
+            "p50": 233,
+            "p95": 2362,
+            "max": 2362
+          },
+          "set_automation": {
+            "n": 2,
+            "mean": 1671,
+            "p50": 1006,
+            "p95": 2335,
+            "max": 2335
+          },
+          "place_pattern": {
+            "n": 1,
+            "mean": 1323,
+            "p50": 1323,
+            "p95": 1323,
+            "max": 1323
+          },
+          "match_loudness": {
+            "n": 1,
+            "mean": 95943,
+            "p50": 95943,
+            "p95": 95943,
+            "max": 95943
+          }
+        }
+      },
+      "resultChars": {
+        "list_tabs": {
+          "n": 1,
+          "mean": 139,
+          "p50": 139,
+          "p95": 139,
+          "max": 139
+        },
+        "new_project": {
+          "n": 1,
+          "mean": 229,
+          "p50": 229,
+          "p95": 229,
+          "max": 229
+        },
+        "get_guide": {
+          "n": 3,
+          "mean": 17708,
+          "p50": 16356,
+          "p95": 34728,
+          "max": 34728
+        },
+        "get_project_state": {
+          "n": 2,
+          "mean": 2218,
+          "p50": 611,
+          "p95": 3824,
+          "max": 3824
+        },
+        "get_notation": {
+          "n": 1,
+          "mean": 8549,
+          "p50": 8549,
+          "p95": 8549,
+          "max": 8549
+        },
+        "set_tempo": {
+          "n": 1,
+          "mean": 65,
+          "p50": 65,
+          "p95": 65,
+          "max": 65
+        },
+        "set_scale": {
+          "n": 1,
+          "mean": 44,
+          "p50": 44,
+          "p95": 44,
+          "max": 44
+        },
+        "set_project_info": {
+          "n": 2,
+          "mean": 2036,
+          "p50": 1655,
+          "p95": 2417,
+          "max": 2417
+        },
+        "add_kit": {
+          "n": 1,
+          "mean": 478,
+          "p50": 478,
+          "p95": 478,
+          "max": 478
+        },
+        "add_channel": {
+          "n": 2,
+          "mean": 573,
+          "p50": 243,
+          "p95": 902,
+          "max": 902
+        },
+        "add_pattern": {
+          "n": 2,
+          "mean": 406,
+          "p50": 122,
+          "p95": 690,
+          "max": 690
+        },
+        "add_notes": {
+          "n": 4,
+          "mean": 190,
+          "p50": 101,
+          "p95": 502,
+          "max": 502
+        },
+        "clone_pattern": {
+          "n": 2,
+          "mean": 35,
+          "p50": 35,
+          "p95": 35,
+          "max": 35
+        },
+        "check_melody": {
+          "n": 2,
+          "mean": 3960,
+          "p50": 1371,
+          "p95": 6548,
+          "max": 6548
+        },
+        "delete_pattern": {
+          "n": 2,
+          "mean": 33,
+          "p50": 33,
+          "p95": 33,
+          "max": 33
+        },
+        "get_808": {
+          "n": 1,
+          "mean": 5732,
+          "p50": 5732,
+          "p95": 5732,
+          "max": 5732
+        },
+        "compare_sounds": {
+          "n": 5,
+          "mean": 1933,
+          "p50": 1984,
+          "p95": 2287,
+          "max": 2287
+        },
+        "set_808": {
+          "n": 1,
+          "mean": 224,
+          "p50": 224,
+          "p95": 224,
+          "max": 224
+        },
+        "get_synth": {
+          "n": 1,
+          "mean": 5828,
+          "p50": 5828,
+          "p95": 5828,
+          "max": 5828
+        },
+        "set_synth": {
+          "n": 3,
+          "mean": 910,
+          "p50": 884,
+          "p95": 1031,
+          "max": 1031
+        },
+        "get_guitar": {
+          "n": 1,
+          "mean": 4262,
+          "p50": 4262,
+          "p95": 4262,
+          "max": 4262
+        },
+        "set_guitar": {
+          "n": 1,
+          "mean": 514,
+          "p50": 514,
+          "p95": 514,
+          "max": 514
+        },
+        "transpose_notes": {
+          "n": 1,
+          "mean": 27,
+          "p50": 27,
+          "p95": 27,
+          "max": 27
+        },
+        "get_drum": {
+          "n": 1,
+          "mean": 3427,
+          "p50": 3427,
+          "p95": 3427,
+          "max": 3427
+        },
+        "set_drum": {
+          "n": 2,
+          "mean": 259,
+          "p50": 224,
+          "p95": 294,
+          "max": 294
+        },
+        "add_track": {
+          "n": 1,
+          "mean": 57,
+          "p50": 57,
+          "p95": 57,
+          "max": 57
+        },
+        "rename": {
+          "n": 1,
+          "mean": 28,
+          "p50": 28,
+          "p95": 28,
+          "max": 28
+        },
+        "place_patterns": {
+          "n": 1,
+          "mean": 1160,
+          "p50": 1160,
+          "p95": 1160,
+          "max": 1160
+        },
+        "edit_clips": {
+          "n": 1,
+          "mean": 40,
+          "p50": 40,
+          "p95": 40,
+          "max": 40
+        },
+        "get_effect": {
+          "n": 1,
+          "mean": 1117,
+          "p50": 1117,
+          "p95": 1117,
+          "max": 1117
+        },
+        "add_bus": {
+          "n": 1,
+          "mean": 31,
+          "p50": 31,
+          "p95": 31,
+          "max": 31
+        },
+        "remove_effect": {
+          "n": 3,
+          "mean": 16,
+          "p50": 16,
+          "p95": 16,
+          "max": 16
+        },
+        "add_effect": {
+          "n": 2,
+          "mean": 995,
+          "p50": 463,
+          "p95": 1526,
+          "max": 1526
+        },
+        "set_mix": {
+          "n": 5,
+          "mean": 93,
+          "p50": 16,
+          "p95": 258,
+          "max": 258
+        },
+        "humanize_notes": {
+          "n": 1,
+          "mean": 37,
+          "p50": 37,
+          "p95": 37,
+          "max": 37
+        },
+        "render_preview": {
+          "n": 4,
+          "mean": 5030,
+          "p50": 4605,
+          "p95": 5598,
+          "max": 5598
+        },
+        "set_effect": {
+          "n": 3,
+          "mean": 148,
+          "p50": 198,
+          "p95": 200,
+          "max": 200
+        },
+        "set_automation": {
+          "n": 2,
+          "mean": 160,
+          "p50": 117,
+          "p95": 203,
+          "max": 203
+        },
+        "place_pattern": {
+          "n": 1,
+          "mean": 32,
+          "p50": 32,
+          "p95": 32,
+          "max": 32
+        },
+        "match_loudness": {
+          "n": 1,
+          "mean": 932,
+          "p50": 932,
+          "p95": 932,
+          "max": 932
+        }
+      }
+    },
+    "subagents": [],
+    "totals": {
+      "agents": 1,
+      "requests": 53,
+      "outputTokens": 37137,
+      "cacheRead": 9698020,
+      "cacheHitRate": 0.9764,
+      "costUsd": 4.5542,
+      "meloduoCalls": 72,
+      "meloduoErrors": 1
+    }
+  }
+]

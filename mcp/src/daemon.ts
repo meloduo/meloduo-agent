@@ -1,9 +1,11 @@
-import { mkdirSync, readFileSync, watch, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { chmodSync, mkdirSync, readFileSync, renameSync, rmSync, watch, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, type WebSocket } from 'ws';
-import { GUIDE_TOOL, getGuide } from './guides.js';
+import { BRIDGE_TOOLS } from './bridge-tools.js';
+import { getGuide } from './guides.js';
+import { CACHE_DIR, tokenFile } from './token.js';
 
 // Never write to stdout: the proxies read this process's output; log to stderr.
 const log = (...a: unknown[]) => console.error('[bridge]', ...a);
@@ -19,10 +21,41 @@ const IDLE_MS = Number(process.env.MELODUO_IDLE_MS ?? 15 * 60_000);
 // No dev port by default: any other Vite project on 5173 would become a tab that answers the agent.
 const APP_ORIGINS = ['https://meloduo.github.io'];
 const TAB_ORIGINS = new Set([...APP_ORIGINS, ...(process.env.MELODUO_ORIGINS ?? '').split(',').filter(Boolean)]);
+// /agent also needs this per-run secret in x-meloduo-token (file mode 0o600 in the user's cache folder): other OS users and web pages cannot read it. The tab path has no token.
+const TOKEN = randomBytes(32).toString('hex');
+const TOKEN_BYTES = Buffer.from(TOKEN);
+// Compare bytes, not string length: a non-ASCII header is longer in bytes and timingSafeEqual would throw.
+const tokenOk = (h: unknown) => typeof h === 'string' && ((b) => b.length === TOKEN_BYTES.length && timingSafeEqual(b, TOKEN_BYTES))(Buffer.from(h));
+let lastRefusedLog = 0;
 const wss = new WebSocketServer({
   host: '127.0.0.1',
   port: PORT,
-  verifyClient: ({ origin, req }: { origin?: string; req: { url?: string } }) => (req.url === '/agent' ? !origin : !!origin && TAB_ORIGINS.has(origin)),
+  verifyClient: ({ origin, req }: { origin?: string; req: { url?: string; headers: Record<string, string | string[] | undefined> } }) => {
+    try {
+      if (req.url !== '/agent') return !!origin && TAB_ORIGINS.has(origin);
+      const ok = !origin && tokenOk(req.headers['x-meloduo-token']);
+      if (!ok && !origin && Date.now() - lastRefusedLog > 60_000) {
+        lastRefusedLog = Date.now();
+        log('agent connection refused: missing or wrong token (a proxy older than this bridge? update @meloduo/mcp and restart the session)');
+      }
+      return ok;
+    } catch {
+      return false;
+    }
+  },
+});
+// Written only once the port is ours: a second daemon on a busy port must not replace the token of the running one.
+wss.on('listening', () => {
+  try {
+    mkdirSync(CACHE_DIR, { recursive: true, mode: 0o700 });
+    try { chmodSync(CACHE_DIR, 0o700); } catch {}
+    rmSync(`${tokenFile(PORT)}.tmp`, { force: true });
+    writeFileSync(`${tokenFile(PORT)}.tmp`, TOKEN, { mode: 0o600, flag: 'wx' });
+    renameSync(`${tokenFile(PORT)}.tmp`, tokenFile(PORT));
+  } catch (e) {
+    log('cannot write the token file, closing', e);
+    process.exit(1);
+  }
 });
 
 // Without a handler a busy port prints a stack. A second bridge (two sessions started at once) exits quietly.
@@ -36,7 +69,8 @@ type Client = { name: string; version: string };
 type Agent = { client: Client | null; pick?: string; sid: string };
 const agents = new Map<WebSocket, Agent>();
 
-type ToolDef = { name: string; description?: string; inputSchema: object };
+type Hints = { readOnlyHint?: boolean; destructiveHint?: boolean; openWorldHint?: boolean };
+type ToolDef = { name: string; description?: string; inputSchema: object; title?: string; annotations?: Hints };
 type Tab = { ws: WebSocket; name: string; activeAt?: number; reported?: number; project?: { id: string | null; name: string }; readOnly?: boolean; tools?: ToolDef[] };
 const tabs: Tab[] = [];
 let nextTab = 1;
@@ -62,21 +96,6 @@ const tabView = (pick?: string) => {
     ...(openTabs().length ? {} : { hint: 'No Meloduo tab is connected to the bridge. Ask the user to open Meloduo in the browser (or reload the open tab: a tab opened before the bridge started reconnects on reload), then call list_tabs again.' }),
   };
 };
-const BRIDGE_TOOLS = [
-  {
-    name: 'list_tabs',
-    description:
-      'List the open Meloduo tabs: tab, projectId, project (name), readOnly (another tab edits this project), latest (the last opened tab), yours (where your calls go). Without use_tab, calls go to the last opened tab. Call it when the user talks about another project or your edits land in the wrong place.',
-    inputSchema: { type: 'object', properties: {} },
-  },
-  {
-    name: 'use_tab',
-    description:
-      'Pick the project for this session: all later calls go to the tab with this project, also after it reloads. Take projectId from list_tabs. Without projectId the session follows the last opened tab again. Call get_project_state after the pick.',
-    inputSchema: { type: 'object', properties: { projectId: { type: 'string', description: 'Project id from list_tabs; empty means the last opened tab.' } } },
-  },
-  GUIDE_TOOL,
-];
 
 type Reply = { id: number; result?: unknown; error?: string };
 let nextCall = 1;
@@ -99,7 +118,7 @@ async function callTab(tool: string, args: unknown, session: number, signal: Abo
   return new Promise((resolve, reject) => {
     running++;
     // The tab must drop the call, or the render goes on, a retry starts a second one and the tab swells.
-    const timer = setTimeout(() => done(() => (ws.send(JSON.stringify({ type: 'cancel', id })), reject(new Error('Tab did not answer in time. The call was cancelled: retry it with fromBar and toBar (a part of the song), stems false and no spectrum to make it faster.')))), timeoutOf(tool));
+    const timer = setTimeout(() => done(() => (ws.send(JSON.stringify({ type: 'cancel', id })), reject(new Error('Tab did not answer in time. The call was cancelled: retry it with fromBar and toBar (a part of the song), stems false and no spectrum to make it faster, or wait: other renders in this tab may run first.')))), timeoutOf(tool));
     const onMessage = (raw: Buffer) => {
       let msg: Reply;
       try {
@@ -129,14 +148,12 @@ async function callTab(tool: string, args: unknown, session: number, signal: Abo
 }
 
 // The tab owns the tools and sends their JSON Schema. The cache lets a session that starts before the tab see the full list.
-// A per-user folder, not the temp folder: on Linux /tmp is shared, and a file or symlink planted there by another user would reach the agent.
-const CACHE_DIR = join(homedir(), '.cache', 'meloduo');
 const CACHE = join(CACHE_DIR, `tools-${PORT}.json`);
 let cached: ToolDef[] = [];
 const readCache = () => {
   try {
     const list: unknown = JSON.parse(readFileSync(CACHE, 'utf8'));
-    if (validTools(list)) cached = list;
+    if (validTools(list)) cached = clean(list);
   } catch {}
 };
 const tabTools = () => openTabs().filter((t) => t.tools).at(-1)?.tools ?? cached;
@@ -155,17 +172,31 @@ const isTool = (t: unknown) =>
   (t as ToolDef).inputSchema !== null &&
   JSON.stringify((t as ToolDef).inputSchema).length <= 50_000;
 const validTools = (list: unknown): list is ToolDef[] => Array.isArray(list) && list.length <= 200 && list.every(isTool);
+// Only name, description, schema, three boolean hints and a short plain title: other keys would be more unchecked text in front of the agent.
+const clean = (list: ToolDef[]): ToolDef[] =>
+  list.map(({ name, description, inputSchema, title, annotations }) => {
+    const hints: Hints = {};
+    for (const k of ['readOnlyHint', 'destructiveHint', 'openWorldHint'] as const) if (typeof annotations?.[k] === 'boolean') hints[k] = annotations[k];
+    return {
+      name,
+      description,
+      inputSchema,
+      ...(typeof title === 'string' && title.length <= 40 && /^[A-Za-z0-9 ,'&()-]+$/.test(title) ? { title } : {}),
+      ...(Object.keys(hints).length ? { annotations: hints } : {}),
+    };
+  });
 readCache();
 const takeTools = (tab: Tab, list: unknown) => {
   if (!validTools(list)) return log('tab sent an invalid tool list, ignored');
   const before = JSON.stringify(tabTools());
-  // Only the three fields the agent needs: extra keys (title, annotations) would be more unchecked text in front of it.
-  tab.tools = (list as ToolDef[]).map(({ name, description, inputSchema }) => ({ name, description, inputSchema }));
+  tab.tools = clean(list);
   if (JSON.stringify(tabTools()) === before) return;
   cached = tabTools();
   try {
     mkdirSync(CACHE_DIR, { recursive: true, mode: 0o700 });
-    writeFileSync(CACHE, JSON.stringify(cached));
+    try { chmodSync(CACHE_DIR, 0o700); } catch {}
+    writeFileSync(CACHE, JSON.stringify(cached), { mode: 0o600 });
+    try { chmodSync(CACHE, 0o600); } catch {}
   } catch {}
   tellAgents();
 };
@@ -270,7 +301,7 @@ wss.on('connection', (ws, req) => {
 if (!process.env.MELODUO_NO_WATCH && import.meta.url.endsWith('.ts')) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   watch(fileURLToPath(new URL('.', import.meta.url)), { recursive: true }, (_e, file) => {
-    if (!file || !/\.ts$/.test(file) || /\.test\.ts$|smoke\.ts$|check-guides\.ts$/.test(file)) return;
+    if (!file || !/\.ts$/.test(file) || /\.test\.ts$|smoke\.ts$|check-(guides|evals)\.ts$|measure\.ts$|session-stats\.ts$/.test(file)) return;
     clearTimeout(timer);
     // A restart fails the calls in flight (a match_loudness takes minutes): wait for them.
     const restart = () => (running ? (timer = setTimeout(restart, 1000)) : (log(`${file} changed, restarting`), process.exit(0)));

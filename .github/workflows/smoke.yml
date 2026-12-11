@@ -28,3 +28,5 @@ jobs:
       - run: pnpm build
       - run: pnpm smoke
       - run: pnpm check-guides
+      - run: pnpm check-evals
+      - run: pnpm measure --check

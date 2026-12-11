@@ -1,0 +1,22 @@
+{
+  "unit": "USD per 1,000,000 tokens",
+  "label": "API list-price equivalent. The recorded sessions ran in Claude Code, not on the API.",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing (section Model pricing, plus Prompt caching and Long context pricing)",
+  "dateRead": "2026-12-11",
+  "notes": [
+    "Cache write: cache_write_5m is 1.25x and cache_write_1h is 2x base input. Cache read is 0.025x (Fable 5.2), 0.05x (Opus 5.5, Sonnet 5.5), 0.1x (Haiku 5.5 base tier).",
+    "Haiku 5.5 is priced per request by prompt length: input + cache read + cache write over longPromptThresholdTokens uses the over100kPrompt prices.",
+    "Not included: batch discount, fast mode, inference_geo 1.1x, web search ($10 per 1,000 searches), session runtime. Standard speed and global routing assumed; the transcripts do not say otherwise.",
+    "Models missing here get cost null in session-stats output and are listed in unpricedModels. Do not guess a price."
+  ],
+  "models": {
+    "claude-fable-5-2": { "input": 8, "cache_write_5m": 10, "cache_write_1h": 16, "cache_read": 0.2, "output": 40 },
+    "claude-opus-5-5": { "input": 4, "cache_write_5m": 5, "cache_write_1h": 8, "cache_read": 0.2, "output": 20 },
+    "claude-sonnet-5-5": { "input": 2, "cache_write_5m": 2.5, "cache_write_1h": 4, "cache_read": 0.1, "output": 10 },
+    "claude-haiku-5-5": {
+      "input": 0.1, "cache_write_5m": 0.125, "cache_write_1h": 0.2, "cache_read": 0.01, "output": 0.5,
+      "longPromptThresholdTokens": 100000,
+      "over100kPrompt": { "input": 0.5, "cache_write_5m": 0.625, "cache_write_1h": 1, "cache_read": 0.05, "output": 2.5 }
+    }
+  }
+}

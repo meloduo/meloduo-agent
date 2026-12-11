@@ -4,13 +4,13 @@
     "name": "Meloduo"
   },
   "metadata": {
-    "description": "Meloduo: skills, commands and reviewer subagents for producing music in the Meloduo browser DAW over MCP."
+    "description": "Skills, commands and reviewer agents for Meloduo, a free browser DAW you share with your AI agent."
   },
   "plugins": [
     {
       "name": "meloduo",
       "source": "./",
-      "description": "Skills, commands and reviewer subagents for producing tracks in the Meloduo browser DAW over MCP."
+      "description": "Skills, commands and reviewer agents for Meloduo, a free browser DAW you share with your AI agent."
     }
   ]
 }

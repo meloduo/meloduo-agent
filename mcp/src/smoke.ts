@@ -3,12 +3,15 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { ToolListChangedNotificationSchema } from '@modelcontextprotocol/sdk/types.js';
 import assert from 'node:assert/strict';
 import { rmSync } from 'node:fs';
+import { connect } from 'node:net';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { WebSocket } from 'ws';
+import { readToken, tokenFile } from './token.js';
 
 const PORT = '8788'; // not 8787: a live bridge may run there
 rmSync(join(homedir(), '.cache', 'meloduo', `tools-${PORT}.json`), { force: true });
+rmSync(tokenFile(PORT), { force: true });
 const env = { ...(process.env as Record<string, string>), MELODUO_PORT: PORT, MELODUO_NO_WATCH: '1' };
 const connectClient = async (name: string) => {
   const c = new Client({ name, version: '0.0.0' });
@@ -22,6 +25,23 @@ const names = async (c: Client) => (await c.listTools()).tools.map((t) => t.name
 assert.deepEqual(await names(client), ['get_guide', 'list_tabs', 'use_tab'], 'no tab and no cache: only the bridge tools');
 for (const origin of [undefined, 'https://evil.example'])
   assert.equal(await new Promise((done) => { const s = new WebSocket(`ws://127.0.0.1:${PORT}`, { origin }); s.on('open', () => (s.close(), done('open'))); s.on('error', () => done('refused')); }), 'refused', `a tab with Origin ${origin} is refused`);
+
+const agentWs = (token?: string) => new WebSocket(`ws://127.0.0.1:${PORT}/agent`, token === undefined ? undefined : { headers: { 'x-meloduo-token': token } });
+const opens = (s: WebSocket) => new Promise((done) => { s.on('open', () => (s.close(), done('open'))); s.on('error', () => done('refused')); });
+assert.equal(await opens(agentWs()), 'refused', '/agent without a token is refused');
+assert.equal(await opens(agentWs('0'.repeat(64))), 'refused', '/agent with a wrong token is refused');
+assert.equal(await opens(agentWs('short')), 'refused', '/agent with a token of the wrong length is refused');
+// A header of 64 characters that is 65 bytes must be refused without killing the daemon.
+const raw = await new Promise<string>((done) => {
+  const sock = connect(Number(PORT), '127.0.0.1', () => sock.write(Buffer.concat([Buffer.from(`GET /agent HTTP/1.1\r\nHost: x\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nx-meloduo-token: ${'a'.repeat(63)}`), Buffer.from([0xe9]), Buffer.from('\r\n\r\n')])));
+  let out = '';
+  sock.on('data', (d) => (out += d)).on('close', () => done(out)).on('error', () => done(out));
+  setTimeout(() => (sock.destroy(), done(out)), 2000);
+});
+assert.match(raw, /^HTTP\/1.1 401/, 'a non-ASCII token header is refused');
+assert.equal(await opens(agentWs(readToken(PORT))), 'open', 'the daemon survives a non-ASCII token header');
+assert.match(readToken(PORT) ?? '', /^[0-9a-f]{64}$/, 'the daemon wrote its token file');
+assert.equal(await opens(agentWs(readToken(PORT))), 'open', '/agent with the right token is accepted');
 
 // A fake tab: the bridge knows nothing about the tools, the tab sends them and checks the arguments.
 const TOOLS = [
@@ -139,7 +159,7 @@ const missing = await client.callTool({ name: 'use_tab', arguments: { projectId:
 assert.equal(missing.isError, true);
 assert.match(text(missing), /list_tabs/);
 
-const quit = new WebSocket(`ws://127.0.0.1:${PORT}/agent`);
+const quit = agentWs(readToken(PORT));
 await new Promise((r) => quit.on('open', r));
 quit.send(JSON.stringify({ type: 'quit' }));
 await new Promise((r) => setTimeout(r, 300));
@@ -153,6 +173,18 @@ await until(() => thirdChanged > 0);
 assert.ok(thirdChanged > 0, 'a newer tab list: list_changed reaches a session that started from the cache');
 assert.ok((await names(third)).includes('add_effect'), 'the session lists the newer tool');
 newer.close();
+// Hints: valid ones pass; a non-boolean hint, an unknown annotation key and a long title are dropped.
+const n = thirdChanged;
+const hinted = await openTab({ bpm: 1 }, { id: 'ph', name: 'Hints' }, () => {}, false, [
+  { name: 'ok_tool', description: 'x', inputSchema: { type: 'object', properties: {} }, title: 'Ok tool', annotations: { readOnlyHint: true, destructiveHint: 'yes', openWorldHint: false, idempotentHint: true } },
+  { name: 'long_title', description: 'x', inputSchema: { type: 'object', properties: {} }, title: 'x'.repeat(60) },
+]);
+await until(() => thirdChanged > n);
+const hintList = (await third.listTools()).tools;
+const okTool = hintList.find((t) => t.name === 'ok_tool');
+assert.deepEqual([okTool?.title, okTool?.annotations], ['Ok tool', { readOnlyHint: true, openWorldHint: false }], 'valid hints pass, bad ones are dropped');
+assert.deepEqual([hintList.find((t) => t.name === 'long_title')?.title, hintList.find((t) => t.name === 'long_title')?.annotations], [undefined, undefined], 'a 60-char title is dropped');
+hinted.close();
 await third.close();
 ws = await openTab(a, { id: 'pa', name: 'Song A' });
 const tabB2 = await openTab(b, { id: 'pb', name: 'Song B' }, (c) => void (seenB = c));
@@ -186,9 +218,10 @@ assert.match(text(offline), /No Meloduo tab is open/);
 // Close the session first: a live proxy would restart the bridge after quit.
 await client.close();
 await new Promise((r) => setTimeout(r, 400));
-const stop = new WebSocket(`ws://127.0.0.1:${PORT}/agent`);
+const stop = agentWs(readToken(PORT));
 await new Promise((r) => stop.on('open', r));
 stop.send(JSON.stringify({ type: 'quit' }));
 rmSync(join(homedir(), '.cache', 'meloduo', `tools-${PORT}.json`), { force: true });
+rmSync(tokenFile(PORT), { force: true });
 console.log('smoke ok');
 process.exit(0);

@@ -1,37 +1,81 @@
-# meloduo-agent
+# Meloduo agent bridge and skills
 
-Let an AI agent edit the project open in Meloduo, a browser DAW. You see every edit in your tab, and one button undoes the agent's whole turn.
+A free browser DAW you share with your AI agent. One click undoes its whole turn.
+
+[![Meloduo: notes written by an AI agent, the reason for each edit and an Undo turn button](https://meloduo.github.io/og.png)](https://meloduo.github.io)
+
+[Open the app](https://meloduo.github.io/app/) · [Website and demo](https://meloduo.github.io) · [npm](https://www.npmjs.com/package/@meloduo/mcp) · [Changelog](CHANGELOG.md)
+
+## What it is
+
+- [Meloduo](https://meloduo.github.io) is a music studio in your browser: channel rack, piano roll, playlist and mixer. Free, no account.
+- This repository connects your AI app to it over MCP. The agent edits the project open in your tab, and you see each edit with its reason.
+- It also holds producer skills and more than 100 short guides, so the agent works like a producer.
+
+## Quick start
+
+You need Node.js 20 or newer, Chrome or Edge on a computer, and an MCP client.
+
+1. Add the bridge to your client, then start a new session:
+   ```
+   claude mcp add meloduo -- npx -y @meloduo/mcp
+   ```
+   Other clients: see [Clients](#clients). The first start downloads the package and can take a minute.
+2. Open [meloduo.github.io/app](https://meloduo.github.io/app/) and click **Connect an AI** in the agent panel on the right, then pick your app (for example Claude Code). If the browser asks to access devices on your local network, click **Allow**: the bridge runs on your computer. Then click once anywhere in the tab, so the browser allows sound.
+3. Ask your agent "What is in my project?", then "Make a four-bar drum loop." The notes appear in your tab, each edit with its reason.
+
+No MCP client? The app has its own chat: use your key from OpenRouter, Anthropic, OpenAI or Google, or a local model in Ollama.
+
+## Clients
+
+| Client | Status | Setup |
+|---|---|---|
+| Claude Code | tested | `claude mcp add meloduo -- npx -y @meloduo/mcp` |
+| Cline | tested | `cline_mcp_settings.json`: `{ "mcpServers": { "meloduo": { "command": "npx", "args": ["-y", "@meloduo/mcp"] } } }` |
+| Cursor | untested | `~/.cursor/mcp.json`: same as Cline |
+| VS Code | untested | `.vscode/mcp.json`: `{ "servers": { "meloduo": { "type": "stdio", "command": "npx", "args": ["-y", "@meloduo/mcp"] } } }` |
+| Codex | untested | `~/.codex/config.toml`: `[mcp_servers.meloduo]`, `command = "npx"`, `args = ["-y", "@meloduo/mcp"]` |
+
+On native Windows, if the client cannot start the server, use `cmd /c npx -y @meloduo/mcp`.
+
+## What the agent can do
+
+- Write and edit notes, patterns, drums, chords and the arrangement.
+- Design sounds: synth, 808, guitar, drums, sampler and effects.
+- Mix and master: levels, EQ, compression, buses, automation, loudness.
+- Listen by numbers: it renders the track and reads loudness, peaks, spectrum and warnings.
+
+The agent gets more than 60 tools. The tool list comes from the open tab, so it always matches your app version.
+
+## Measured
+
+- The 67 app tools take 69,516 characters (a test in the app fails above 70,000); the bridge adds 3 tools (71,329 in all, ≈17,800 tokens, estimate). `MELODUO_TOOLS=compact` takes 39,050. Characters count name, description and input schema; annotations and titles add about 5,500.
+- A lean-schema change cut the list by 20.1 % (87,025 to 69,516 characters) with no description changed.
+- 132 guides (466,491 characters) stay out of the context until the agent asks for them, up to 10 per call.
+- In 4 recorded sessions (one run each, anecdotal) the cache hit rate was 95 to 98 % and 72 to 253 Meloduo tool calls per session.
+
+Method, per-tool sizes, errors, limits and what is not measured: [evals/BENCHMARKS.md](evals/BENCHMARKS.md). Design decisions and rejected options: [docs/DESIGN.md](docs/DESIGN.md).
+
+## Safety
+
+- **Undo turn** on the agent's card undoes the agent's whole turn. **Redo turn** brings it back. Ctrl+Z undoes one call.
+- If you edit while the agent works, it sees your change and keeps it.
+- The bridge listens only on `127.0.0.1`, accepts tabs only from the Meloduo app's origin, holds no project data and sends nothing anywhere else. Projects stay in your browser.
+
+## What is in this repository
 
 - `mcp/`: the MCP bridge (`@meloduo/mcp` on npm).
 - `skills/`: four agent skills in the `SKILL.md` format. `meloduo` is the entry point and routes a request; `meloduo-produce` takes an idea to a mastered track in ten stages; `meloduo-sound-design` designs sounds instead of trusting presets; `meloduo-mix` mixes and masters.
 - `guides/`: over 100 short producer guides on stages, sound roles, genres, studio tools and craft. The skills load them one topic at a time.
+- `agents/`, `commands/`: reviewer agents and commands of the Claude Code plugin.
+- `evals/`: checks for the skills.
 
-## Getting started
+## Troubleshooting
 
-You need Node.js 20 or newer, a desktop browser and an MCP client (an AI app that can call tools). We test with Claude Code, which runs in a terminal, and Cline, a VS Code extension. Cursor, VS Code and Codex take the same command but are untested; their setup is in `mcp/README.md` and at https://meloduo.github.io/#setup.
-
-1. Add the bridge to your client.
-   - Claude Code:
-     ```
-     claude mcp add meloduo -- npx -y @meloduo/mcp
-     ```
-   - Cline: in the MCP Servers panel, choose Configure MCP Servers, add this to `cline_mcp_settings.json` and save:
-     ```json
-     { "mcpServers": { "meloduo": { "command": "npx", "args": ["-y", "@meloduo/mcp"] } } }
-     ```
-   - On native Windows, if the client cannot start the server, use `cmd /c npx` instead of `npx`: `claude mcp add meloduo -- cmd /c npx -y @meloduo/mcp`, or in Cline `"command": "cmd", "args": ["/c", "npx", "-y", "@meloduo/mcp"]`.
-2. Start a new session in your client (in Claude Code, quit and run `claude` again). The client starts the bridge. The first start downloads the package and can take a minute.
-3. Open [meloduo.github.io/app](https://meloduo.github.io/app/) and click **Connect agent** in the agent panel on the right, or on the start screen. The panel goes from "Bridge offline" to "No agent connected" to "Connected" within a few seconds.
-4. Click once anywhere in the tab. The browser blocks sound until you do.
-5. Ask your agent "What is in my project?". It should name your tempo and channels. Then ask for a four-bar drum loop: the notes appear in your project, each edit with its reason.
-
-**Undo turn** on the agent's card in the panel undoes its whole turn. Ctrl+Z undoes one call.
-
-### Troubleshooting
-
+- The panel stays on "Bridge offline" although the bridge runs: the browser may have blocked access to your local network. Open the site settings of the page (the icon left of the address), allow the local network permission, and reload.
 - "Bridge offline": the bridge is not running. Start a new client session and check that the client lists the `meloduo` server (Claude Code: `claude mcp list`).
 - "No agent connected": the bridge runs, but no client session is attached. Start a new session.
-- "No Meloduo tab is open": open the app and click **Connect agent**.
+- "No Meloduo tab is open": open the app, click **Connect an AI** and pick your app.
 - "Tab did not answer in time": keep the tab open and visible, and ask the agent to retry with a shorter bar range.
 - Port 8787 is busy: set `MELODUO_PORT` for the server (Claude Code: `claude mcp add meloduo -e MELODUO_PORT=8788 -- npx -y @meloduo/mcp`; Cline: add `"env": { "MELODUO_PORT": "8788" }` to the server), set the same port in the app's Settings, and start a new session.
 - Two Meloduo tabs are open: the agent works on the latest one. Close the others, or ask the agent to use `list_tabs` and `use_tab`.

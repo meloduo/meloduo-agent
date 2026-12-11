@@ -69,7 +69,7 @@ export function getGuide(args: unknown): { result?: unknown; error?: string } {
     return { result: { libraryVersion: VERSION, stages: 'A whole track goes stage-brief, stage-track-card, stage-groove-harmony, stage-hook, stage-full-drop, stage-form, stage-variations-transitions, stage-fx-movement, stage-balance, stage-master (stage 10, the last: master chain, loudness, delivery).', guides: [...all.values()].map((g) => ({ id: g.id, axis: g.axis, description: g.description, bytes: bytes(g.text) })) } };
   if (!Array.isArray(a.topics) || !a.topics.every((t) => typeof t === 'string')) return { error: 'topics must be a list of guide ids. Call get_guide with no arguments for the index.' };
   if (a.topics.length > MAX_TOPICS) return { error: `At most ${MAX_TOPICS} topics per call. Split the call.` };
-  if (a.section !== undefined && typeof a.section !== 'string') return { error: 'section must be a heading text, for example "Check".' };
+  if (a.section !== undefined && typeof a.section !== 'string') return { error: 'section must be a heading text. detail "summary" lists the headings.' };
   if (a.detail !== undefined && a.detail !== 'full' && a.detail !== 'summary') return { error: 'detail is "full" or "summary".' };
   const guides: object[] = [];
   const missing: { id: string; suggest: string[] }[] = [];
@@ -109,7 +109,8 @@ export function getGuide(args: unknown): { result?: unknown; error?: string } {
 export const GUIDE_TOOL = {
   name: 'get_guide',
   description:
-    'Producer guides for working in Meloduo: stages of a track, sound roles, genres, studio tools and craft. Read-only. Without arguments: the index (id, description). With topics (1–10 ids, or words such as "gated reverb"): the guide texts and related ids; an unknown id comes back in missing with suggestions. section returns one heading only ("Check"); detail "summary" returns the description and headings. The ten stage guides fit one call; load the genre guide once per track and at most 4 other guides per step.',
+    'Producer guides for working in Meloduo: stages of a track, sound roles, genres, studio tools and craft. Read-only. Without arguments: the index (id, description). With topics (1–10 ids, or words such as "gated reverb"): the guide texts and related ids; an unknown id comes back in missing with suggestions. section returns one heading only; detail "summary" lists the description and the headings (use it first). The ten stage guides fit one call; load the genre guide once per track and at most 4 other guides per step.',
+  annotations: { readOnlyHint: true, openWorldHint: false },
   inputSchema: {
     type: 'object',
     properties: {
