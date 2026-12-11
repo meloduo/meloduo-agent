@@ -150,7 +150,7 @@
   {
     "id": "r12",
     "request": "Make the chorus hit harder",
-    "skill": "meloduo-produce",
+    "skill": "meloduo",
     "cues": [
       "chorus"
     ],
@@ -280,7 +280,7 @@
   {
     "id": "r22",
     "request": "Write a catchy hook for a pop song",
-    "skill": "meloduo-produce",
+    "skill": "meloduo",
     "cues": [
       "hook",
       "pop",
@@ -297,7 +297,7 @@
   {
     "id": "r23",
     "request": "The groove sounds robotic, add some swing",
-    "skill": "meloduo-produce",
+    "skill": "meloduo",
     "cues": [
       "groove",
       "robotic",
@@ -311,7 +311,7 @@
   {
     "id": "r24",
     "request": "Write a countermelody that answers the hook",
-    "skill": "meloduo-produce",
+    "skill": "meloduo",
     "cues": [
       "countermelody",
       "hook"
@@ -324,7 +324,7 @@
   {
     "id": "r25",
     "request": "Write a sad chord progression for a lofi beat",
-    "skill": "meloduo-produce",
+    "skill": "meloduo",
     "cues": [
       "chord",
       "lofi",
@@ -364,7 +364,7 @@
   {
     "id": "r28",
     "request": "My song is boring and repetitive",
-    "skill": "meloduo-produce",
+    "skill": "meloduo",
     "cues": [
       "boring",
       "repetitive",
@@ -462,7 +462,7 @@
   {
     "id": "r35",
     "request": "Add a vocal line, I have no singer",
-    "skill": "meloduo-produce",
+    "skill": "meloduo",
     "cues": [
       "vocal"
     ],
@@ -487,7 +487,7 @@
   {
     "id": "r37",
     "request": "Make my sketch better, I don't know what is wrong",
-    "skill": "meloduo-produce",
+    "skill": "meloduo",
     "cues": [
       "sketch",
       "better"
@@ -524,22 +524,11 @@
       "craft-gain-staging-balance"
     ]
   },
-  {
-    "id": "r40",
-    "request": "All the sections are equally loud",
-    "skill": "meloduo-mix",
-    "cues": [
-      "sections"
-    ],
-    "guides": [
-      "craft-section-contrast",
-      "craft-loudness-lufs"
-    ]
-  },
+  {"id": "r40", "request": "All the sections are equally loud", "skill": "meloduo", "cues": ["loud"], "guides": ["craft-section-contrast"]},
   {
     "id": "r41",
     "request": "Write a lead guitar riff in a metal track",
-    "skill": "meloduo-produce",
+    "skill": "meloduo",
     "cues": [
       "metal",
       "guitar",
@@ -579,7 +568,7 @@
   {
     "id": "r44",
     "request": "Teach me how sidechain works while you build the beat",
-    "skill": "meloduo",
+    "skill": "meloduo-produce",
     "cues": [
       "teach"
     ],
@@ -617,7 +606,7 @@
   {
     "id": "r47",
     "request": "Copy this track 1:1 so I can learn how it is made",
-    "skill": "meloduo",
+    "skill": "meloduo-produce",
     "cues": [
       "1:1"
     ],
@@ -700,7 +689,7 @@
   {
     "id": "r-ott",
     "request": "Add some OTT to my synth lead, it needs to sound denser",
-    "skill": "meloduo-mix",
+    "skill": "meloduo-sound-design",
     "cues": [
       "ott"
     ],
