@@ -2,6 +2,18 @@
 
 `routing.json` holds realistic user requests. Each has the expected entry skill (`skill`), `cues` (words of the request a router keys on), and the guide ids (`guides`) a good agent loads.
 
+## Label rule
+
+`skill` is the skill whose body does the work, as the skill texts define it:
+
+- One part of an existing track (a section, a line, a groove, chords, "make it better", sections that are equally loud): `meloduo`, the router's help mode.
+- A whole track, new or finished, or a remix of the user's track into a new one: `meloduo-produce`.
+- One sound, also inside a track (an 808, a lead, a riser, OTT on one synth): `meloduo-sound-design`.
+- The whole mix, a bus or the master: `meloduo-mix`.
+- A mode that ends in a whole track (teach while making, a study copy, a genre fusion): `meloduo-produce`. A mode that ends in an answer (explain, find references): `meloduo`.
+
+The rule was written on 2026-12-12 after the first live run, from the router and skill texts as they were before that run. Labels changed by it are listed in [BENCHMARKS.md](BENCHMARKS.md). The holdout set `routing-holdout.json` (v1) stays frozen; rows written after the rule go to `routing-holdout-v2.json`.
+
 Measured sizes and recorded sessions are in [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Static check
