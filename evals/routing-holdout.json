@@ -1,0 +1,22 @@
+[
+  {"id":"h01","request":"make me a dark phonk beat for a drift edit, around 140, cowbell melody and a nasty 808","skill":"meloduo-produce","cues":[],"guides":["genre-phonk","stage-brief","role-808"]},
+  {"id":"h02","request":"I have an 8 bar chord loop in the project and no idea how to turn it into an actual song. can you build the whole thing out and master it","skill":"meloduo-produce","cues":[],"guides":["craft-loop-to-song","stage-form","stage-master"]},
+  {"id":"h03","request":"Write a chill lofi track to study to, jazzy keys, dusty drums, about 2 minutes","skill":"meloduo-produce","cues":[],"guides":["genre-lofi","role-keys","stage-track-card"]},
+  {"id":"h04","request":"need a cinematic trailer cue, builds from quiet strings to a huge hit. full track pls","skill":"meloduo-produce","cues":[],"guides":["genre-cinematic","stage-form","craft-transitions"]},
+  {"id":"h05","request":"can u produce a pop punk song, fast, power chords, doubled guitars, the whole thing start to finish","skill":"meloduo-produce","cues":[],"guides":["genre-pop-punk","tool-guitar","stage-groove-harmony"]},
+  {"id":"h06","request":"Remix what's in my project into a 128 bpm house track. keep the hook and the main chord","skill":"meloduo-produce","cues":[],"guides":["craft-remix","genre-house","craft-melody-motif"]},
+  {"id":"h07","request":"loop for my platformer level 1, chiptune, has to repeat forever without a click, finished and exported","skill":"meloduo-produce","cues":[],"guides":["genre-chiptune","craft-game-loop","craft-game-delivery"]},
+  {"id":"h08","request":"my track sounds muddy, the low mids are a mess and I can't hear the guitars","skill":"meloduo-mix","cues":[],"guides":["craft-frequency-slots","craft-mix-diagnosis","tool-eq"]},
+  {"id":"h09","request":"its way too quiet compared to other stuff on spotify, get it to streaming loudness without killing the drums","skill":"meloduo-mix","cues":[],"guides":["craft-loudness-lufs","tool-master-loudness","stage-master"]},
+  {"id":"h10","request":"the vocals-less lead is drowning in reverb, everything feels like its in a cave. dry it up","skill":"meloduo-mix","cues":[],"guides":["craft-space-depth","tool-reverb","tool-buses-sends"]},
+  {"id":"h11","request":"kick and bass fight each other every time they hit together, mix sounds boomy on laptop speakers","skill":"meloduo-mix","cues":[],"guides":["craft-kick-bass","tool-sidechain-duck","craft-low-end-mono"]},
+  {"id":"h12","request":"hats and synth are harsh and piercing, ears hurt after a minute. also the master clips a bit - fix the harshness first","skill":"meloduo-mix","cues":[],"guides":["craft-mix-diagnosis","tool-eq","tool-master-loudness"]},
+  {"id":"h13","request":"my 808 is just a thin click on my phone, no bass at all. make a better one for my trap beat","skill":"meloduo-sound-design","cues":[],"guides":["role-808","craft-808-phone","tool-808"]},
+  {"id":"h14","request":"I need a riser and a big impact to go into the drop of my dnb track, the preset ones are boring","skill":"meloduo-sound-design","cues":[],"guides":["role-riser-impact","tool-synth-modulation","craft-transitions"]},
+  {"id":"h15","request":"the snare sounds like a toy. give it some body and crack, maybe layer it","skill":"meloduo-sound-design","cues":[],"guides":["role-snare-clap","craft-sound-layering","tool-drums"]},
+  {"id":"h16","request":"Make a wobbly growling bass for my dubstep drop, nothing generic","skill":"meloduo-sound-design","cues":[],"guides":["role-mid-bass","genre-dubstep","tool-synth-modulation"]},
+  {"id":"h17","request":"I'm new to this. can you explain what sidechain compression is and show me on my own track?","skill":"meloduo","cues":[],"guides":["craft-teach","tool-sidechain-duck","tool-compressor"]},
+  {"id":"h18","request":"find me a few reference tracks for a moody late night synthwave thing, i dont have a specific song","skill":"meloduo","cues":[],"guides":["craft-reference-finder","genre-synthwave"]},
+  {"id":"h19","request":"I want to learn how the Molchat Doma song 'Sudno' is built, copy it note for note so I can study it","skill":"meloduo","cues":[],"guides":["craft-reference-analysis","genre-post-punk","craft-artist-core"]},
+  {"id":"h20","request":"what if amapiano met metal? try fusing those two","skill":"meloduo","cues":[],"guides":["craft-genre-fusion","genre-afrobeats","genre-metal"]}
+]

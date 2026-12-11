@@ -52,6 +52,7 @@ The agent gets more than 60 tools. The tool list comes from the open tab, so it 
 - The 67 app tools take 69,516 characters (a test in the app fails above 70,000); the bridge adds 3 tools (71,329 in all, ≈17,800 tokens, estimate). `MELODUO_TOOLS=compact` takes 39,050. Characters count name, description and input schema; annotations and titles add about 5,500.
 - A lean-schema change cut the list by 20.1 % (87,025 to 69,516 characters) with no description changed.
 - 132 guides (466,491 characters) stay out of the context until the agent asks for them, up to 10 per call.
+- A live routing eval (78 requests, 3 repeats, Haiku, Sonnet and Opus) picks the expected skill in 71 to 85 % of cases; the three models make the same errors, which points at the skill texts. Guide recall is 0.83 to 0.92.
 - In 4 recorded sessions (one run each, anecdotal) the cache hit rate was 95 to 98 % and 72 to 253 Meloduo tool calls per session.
 
 Method, per-tool sizes, errors, limits and what is not measured: [evals/BENCHMARKS.md](evals/BENCHMARKS.md). Design decisions and rejected options: [docs/DESIGN.md](docs/DESIGN.md).

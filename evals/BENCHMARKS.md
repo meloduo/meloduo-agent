@@ -94,10 +94,31 @@ This is **not a controlled A/B**. The runs had a different brief, different mode
 4. Parallel renders failed with a busy error (35 times, reference-study).
 5. A few argument errors per session remain; the error text names the allowed values, and the agent called the tool again in most cases.
 
+## Routing with a live model
+
+`pnpm eval-routing` (method and limits in [README.md](README.md)). Claude Code CLI 2.1.310, k = 3 repeats, 2026-12-12, 1,772 calls, no failures. Raw rows: [data/routing-results.json](data/routing-results.json). Dev = 58 requests in `routing.json`; holdout = 20 requests written without sight of the skill texts.
+
+| Model | Set | Skill accuracy | Majority (95 % CI) | Router first | Guide recall | Guide precision | Skill unstable |
+|---|---|---|---|---|---|---|---|
+| Haiku 5.5 | dev | 0.72 | 0.72 (0.60–0.82) | 0.53 | 0.83 | 0.46 | 8 / 58 |
+| Sonnet 5.5 | dev | 0.71 | 0.71 (0.58–0.81) | 0.66 | 0.92 | 0.40 | 6 / 58 |
+| Opus 5.5 | dev | 0.72 | 0.72 (0.60–0.82) | 0.60 | 0.91 | 0.36 | 3 / 58 |
+| Haiku 5.5 | holdout | 0.83 | 0.85 (0.64–0.95) | 0.40 | 0.84 | 0.49 | 1 / 20 |
+| Sonnet 5.5 | holdout | 0.80 | 0.80 (0.58–0.92) | 0.50 | 0.88 | 0.45 | 0 / 20 |
+| Opus 5.5 | holdout | 0.83 | 0.85 (0.64–0.95) | 0.40 | 0.89 | 0.37 | 1 / 20 |
+
+What it shows:
+
+1. The three models make the same skill errors, so the errors come from the skill texts and labels, not from model size. The intervals overlap; no model is better at picking the skill.
+2. Most dev misses are requests about one part of an existing track ("make the chorus hit harder", "add some swing"). The router keeps them in its own "help on the user's track" mode, while the labels expect `meloduo-produce`. Either the router or the labels must change.
+3. With a forced choice among the four Meloduo skills, "Write a pop-punk song" and "Write a catchy hook" got `none` in most repeats: without the word Meloduo or a DAW cue the models do not take a Meloduo skill.
+4. Larger models load more of the expected guides (recall 0.83 to 0.91) and more extra ones (precision 0.46 to 0.36).
+5. Holdout accuracy is not lower than dev, so the skill texts are not fitted to the dev requests. n = 20 is small: the interval is wide.
+
 ## Not measured
 
 - Musical quality. No number here says a track is good.
-- Routing with a live model. `pnpm check-evals` is a static text check; see [README.md](README.md).
+- Routing in a real client session with many skills installed; the eval forces a choice among the four Meloduo skills.
 - Clients other than Claude Code.
 - Real token counts of the tool list (`measure --count` not run).
 - Variance. Every session row is n = 1.
@@ -111,6 +132,7 @@ pnpm measure --check         # checks the committed snapshot data/tools.json, no
 pnpm measure --count         # real token counts, needs ANTHROPIC_API_KEY
 pnpm session-stats <exported transcript folder> --label my-run
 pnpm session-stats --self-check
+pnpm eval-routing --models haiku,sonnet,opus --k 3 --set all   # live routing eval, needs a signed-in claude CLI
 ```
 
 `session-stats` reads one exported Claude Code session folder (the main `.jsonl` and `<id>/subagents/agent-*.jsonl`) and prints an allow-listed JSON object: counts, token sums, latency and size statistics, error classes, and tool names that start with `mcp__meloduo__`. It copies no other string from the transcript except model ids and agent types. Run it on your own exports.

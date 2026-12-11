@@ -1,0 +1,2099 @@
+{
+  "haiku/dev": {
+    "model": "haiku",
+    "set": "dev",
+    "k": 3,
+    "complete": true,
+    "n": 58,
+    "scored": 58,
+    "failed": 0,
+    "skillAccuracy": 0.718,
+    "majoritySkillAccuracy": 0.724,
+    "majorityCI95": [
+      0.598,
+      0.822
+    ],
+    "routerFirstRate": 0.529,
+    "directHit": 0.5,
+    "guideRecall": 0.833,
+    "guidePrecision": 0.455,
+    "noGuidePicks": 11,
+    "unknownIds": 0,
+    "unstable": [
+      "r-ott",
+      "r-sauce",
+      "r02",
+      "r03",
+      "r04",
+      "r05",
+      "r06",
+      "r09",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "r15",
+      "r16",
+      "r17",
+      "r18",
+      "r19",
+      "r20",
+      "r21",
+      "r23",
+      "r24",
+      "r26",
+      "r27",
+      "r28",
+      "r29",
+      "r30",
+      "r31",
+      "r32",
+      "r34",
+      "r35",
+      "r36",
+      "r38",
+      "r39",
+      "r40",
+      "r41",
+      "r42",
+      "r43",
+      "r44",
+      "r45",
+      "r46",
+      "r47",
+      "r48",
+      "r50",
+      "r67",
+      "r69",
+      "r73",
+      "r74"
+    ],
+    "unstableSkill": [
+      "r-ott",
+      "r-sauce",
+      "r20",
+      "r31",
+      "r35",
+      "r36",
+      "r50",
+      "r73"
+    ],
+    "confusion": {
+      "meloduo-mix->meloduo-sound-design": 2,
+      "meloduo-mix->meloduo": 1,
+      "meloduo-produce->none": 11,
+      "meloduo-produce->meloduo": 18,
+      "meloduo-produce->meloduo-sound-design": 2,
+      "meloduo->meloduo-sound-design": 4,
+      "meloduo->meloduo-produce": 8,
+      "meloduo->meloduo-mix": 3
+    },
+    "misses": [
+      {
+        "id": "r-ott",
+        "rep": 0,
+        "expected": "meloduo-mix",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r-ott",
+        "rep": 2,
+        "expected": "meloduo-mix",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r-sauce",
+        "rep": 2,
+        "expected": "meloduo-mix",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r01",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "stage-groove-harmony",
+          "craft-drum-programming"
+        ]
+      },
+      {
+        "id": "r01",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "stage-groove-harmony",
+          "craft-drum-programming"
+        ]
+      },
+      {
+        "id": "r01",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "stage-groove-harmony",
+          "craft-drum-programming"
+        ]
+      },
+      {
+        "id": "r04",
+        "rep": 2,
+        "expected": "meloduo-sound-design",
+        "got": "meloduo-sound-design",
+        "missing": [
+          "craft-transitions"
+        ]
+      },
+      {
+        "id": "r07",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "genre-pop-punk"
+        ]
+      },
+      {
+        "id": "r07",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "genre-pop-punk"
+        ]
+      },
+      {
+        "id": "r07",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "genre-pop-punk"
+        ]
+      },
+      {
+        "id": "r09",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-bassline-writing",
+          "role-mid-bass"
+        ]
+      },
+      {
+        "id": "r09",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-bassline-writing",
+          "role-mid-bass"
+        ]
+      },
+      {
+        "id": "r10",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-groove-swing"
+        ]
+      },
+      {
+        "id": "r10",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-groove-swing"
+        ]
+      },
+      {
+        "id": "r10",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-groove-swing"
+        ]
+      },
+      {
+        "id": "r12",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-form"
+        ]
+      },
+      {
+        "id": "r12",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-form"
+        ]
+      },
+      {
+        "id": "r12",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-form"
+        ]
+      },
+      {
+        "id": "r17",
+        "rep": 0,
+        "expected": "meloduo-mix",
+        "got": "meloduo-mix",
+        "missing": [
+          "tool-render-preview"
+        ]
+      },
+      {
+        "id": "r17",
+        "rep": 2,
+        "expected": "meloduo-mix",
+        "got": "meloduo-mix",
+        "missing": [
+          "tool-render-preview"
+        ]
+      },
+      {
+        "id": "r19",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-section-contrast"
+        ]
+      },
+      {
+        "id": "r19",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "stage-form",
+          "craft-section-contrast"
+        ]
+      },
+      {
+        "id": "r20",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r20",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r21",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-vocal-substitute"
+        ]
+      },
+      {
+        "id": "r22",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "stage-hook",
+          "craft-melody-motif",
+          "craft-candidates",
+          "tool-check-melody",
+          "genre-pop"
+        ]
+      },
+      {
+        "id": "r22",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "stage-hook",
+          "craft-melody-motif",
+          "craft-candidates",
+          "tool-check-melody",
+          "genre-pop"
+        ]
+      },
+      {
+        "id": "r22",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "stage-hook",
+          "craft-melody-motif",
+          "craft-candidates",
+          "tool-check-melody",
+          "genre-pop"
+        ]
+      },
+      {
+        "id": "r23",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r23",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r23",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r24",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-hook"
+        ]
+      },
+      {
+        "id": "r24",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-hook"
+        ]
+      },
+      {
+        "id": "r24",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-hook"
+        ]
+      },
+      {
+        "id": "r25",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "craft-harmony-voicing",
+          "genre-lofi"
+        ]
+      },
+      {
+        "id": "r25",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "craft-harmony-voicing",
+          "genre-lofi"
+        ]
+      },
+      {
+        "id": "r25",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "craft-harmony-voicing",
+          "genre-lofi"
+        ]
+      },
+      {
+        "id": "r26",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-keys"
+        ]
+      },
+      {
+        "id": "r26",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-keys"
+        ]
+      },
+      {
+        "id": "r26",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-keys"
+        ]
+      },
+      {
+        "id": "r27",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-transitions"
+        ]
+      },
+      {
+        "id": "r27",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-transitions"
+        ]
+      },
+      {
+        "id": "r28",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r28",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r28",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r30",
+        "rep": 2,
+        "expected": "meloduo-sound-design",
+        "got": "meloduo-sound-design",
+        "missing": [
+          "tool-wavetable"
+        ]
+      },
+      {
+        "id": "r31",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-lead-guitar",
+          "role-rhythm-guitar",
+          "tool-guitar"
+        ]
+      },
+      {
+        "id": "r31",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "genre-rock",
+          "role-lead-guitar",
+          "role-rhythm-guitar",
+          "tool-guitar"
+        ]
+      },
+      {
+        "id": "r31",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "genre-rock",
+          "role-lead-guitar",
+          "role-rhythm-guitar",
+          "tool-guitar"
+        ]
+      },
+      {
+        "id": "r33",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "stage-groove-harmony",
+          "craft-drum-programming"
+        ]
+      },
+      {
+        "id": "r33",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "stage-groove-harmony",
+          "craft-drum-programming"
+        ]
+      },
+      {
+        "id": "r33",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "stage-groove-harmony",
+          "craft-drum-programming"
+        ]
+      },
+      {
+        "id": "r35",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r35",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r35",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r36",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r37",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r37",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r37",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r38",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-texture",
+          "tool-synth-modulation"
+        ]
+      },
+      {
+        "id": "r43",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-lead"
+        ]
+      },
+      {
+        "id": "r44",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r44",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r44",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r45",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo",
+        "missing": [
+          "craft-reference-analysis"
+        ]
+      },
+      {
+        "id": "r47",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-artist-core"
+        ]
+      },
+      {
+        "id": "r47",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r47",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r48",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r48",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r48",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r50",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r50",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo",
+        "missing": [
+          "craft-teach"
+        ]
+      },
+      {
+        "id": "r73",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r74",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-mix",
+        "missing": []
+      },
+      {
+        "id": "r74",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-mix",
+        "missing": []
+      },
+      {
+        "id": "r74",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-mix",
+        "missing": []
+      }
+    ],
+    "resolvedModels": [
+      "claude-haiku-5-5"
+    ],
+    "calls": 0,
+    "cached": 429,
+    "wallSeconds": 0,
+    "cliVersion": "2.1.310 (Claude Code)",
+    "contentHash": "2041c049e57f",
+    "date": "2026-12-11"
+  },
+  "haiku/holdout": {
+    "model": "haiku",
+    "set": "holdout",
+    "k": 3,
+    "complete": true,
+    "n": 20,
+    "scored": 20,
+    "failed": 0,
+    "skillAccuracy": 0.833,
+    "majoritySkillAccuracy": 0.85,
+    "majorityCI95": [
+      0.64,
+      0.948
+    ],
+    "routerFirstRate": 0.4,
+    "directHit": 0.8,
+    "guideRecall": 0.839,
+    "guidePrecision": 0.487,
+    "noGuidePicks": 0,
+    "unknownIds": 0,
+    "unstable": [
+      "h01",
+      "h02",
+      "h05",
+      "h06",
+      "h07",
+      "h08",
+      "h09",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "h15",
+      "h16",
+      "h18",
+      "h19",
+      "h20"
+    ],
+    "unstableSkill": [
+      "h06"
+    ],
+    "resolvedModels": [
+      "claude-haiku-5-5"
+    ],
+    "calls": 0,
+    "cached": 144,
+    "wallSeconds": 0,
+    "cliVersion": "2.1.310 (Claude Code)",
+    "contentHash": "2041c049e57f",
+    "date": "2026-12-11"
+  },
+  "sonnet/dev": {
+    "model": "sonnet",
+    "set": "dev",
+    "k": 3,
+    "complete": true,
+    "n": 58,
+    "scored": 58,
+    "failed": 0,
+    "skillAccuracy": 0.707,
+    "majoritySkillAccuracy": 0.707,
+    "majorityCI95": [
+      0.58,
+      0.808
+    ],
+    "routerFirstRate": 0.661,
+    "directHit": 0.425,
+    "guideRecall": 0.917,
+    "guidePrecision": 0.396,
+    "noGuidePicks": 3,
+    "unknownIds": 0,
+    "unstable": [
+      "r-sauce",
+      "r01",
+      "r03",
+      "r04",
+      "r05",
+      "r07",
+      "r08",
+      "r09",
+      "r10",
+      "r12",
+      "r15",
+      "r16",
+      "r19",
+      "r20",
+      "r21",
+      "r24",
+      "r25",
+      "r26",
+      "r29",
+      "r31",
+      "r32",
+      "r35",
+      "r36",
+      "r38",
+      "r39",
+      "r40",
+      "r41",
+      "r43",
+      "r44",
+      "r46",
+      "r47",
+      "r48",
+      "r50",
+      "r67",
+      "r68",
+      "r69",
+      "r73",
+      "r74"
+    ],
+    "unstableSkill": [
+      "r-sauce",
+      "r19",
+      "r40",
+      "r41",
+      "r73",
+      "r74"
+    ],
+    "confusion": {
+      "meloduo-mix->meloduo-sound-design": 3,
+      "meloduo-mix->meloduo": 3,
+      "meloduo-produce->meloduo": 27,
+      "meloduo-produce->none": 3,
+      "meloduo->meloduo-produce": 10,
+      "meloduo->meloduo-sound-design": 3,
+      "meloduo->meloduo-mix": 2
+    },
+    "misses": [
+      {
+        "id": "r-ott",
+        "rep": 0,
+        "expected": "meloduo-mix",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r-ott",
+        "rep": 1,
+        "expected": "meloduo-mix",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r-ott",
+        "rep": 2,
+        "expected": "meloduo-mix",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r-sauce",
+        "rep": 2,
+        "expected": "meloduo-mix",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r01",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-drum-programming"
+        ]
+      },
+      {
+        "id": "r01",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-drum-programming"
+        ]
+      },
+      {
+        "id": "r09",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-bassline-writing",
+          "role-mid-bass"
+        ]
+      },
+      {
+        "id": "r09",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-bassline-writing",
+          "role-mid-bass"
+        ]
+      },
+      {
+        "id": "r10",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-groove-swing"
+        ]
+      },
+      {
+        "id": "r10",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-groove-swing"
+        ]
+      },
+      {
+        "id": "r12",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-form"
+        ]
+      },
+      {
+        "id": "r12",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-form"
+        ]
+      },
+      {
+        "id": "r12",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r19",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r20",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r20",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r20",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r22",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "stage-hook",
+          "craft-melody-motif",
+          "craft-candidates",
+          "tool-check-melody",
+          "genre-pop"
+        ]
+      },
+      {
+        "id": "r22",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "stage-hook",
+          "craft-melody-motif",
+          "craft-candidates",
+          "tool-check-melody",
+          "genre-pop"
+        ]
+      },
+      {
+        "id": "r22",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "stage-hook",
+          "craft-melody-motif",
+          "craft-candidates",
+          "tool-check-melody",
+          "genre-pop"
+        ]
+      },
+      {
+        "id": "r23",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r23",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r23",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r24",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-hook"
+        ]
+      },
+      {
+        "id": "r24",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-hook"
+        ]
+      },
+      {
+        "id": "r24",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-hook"
+        ]
+      },
+      {
+        "id": "r25",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r25",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r25",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r26",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-keys"
+        ]
+      },
+      {
+        "id": "r26",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-keys"
+        ]
+      },
+      {
+        "id": "r27",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-transitions"
+        ]
+      },
+      {
+        "id": "r27",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-transitions"
+        ]
+      },
+      {
+        "id": "r27",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-transitions"
+        ]
+      },
+      {
+        "id": "r28",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r28",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r28",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r31",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "tool-guitar"
+        ]
+      },
+      {
+        "id": "r35",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r35",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r35",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r37",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r37",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r37",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r38",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-texture",
+          "tool-synth-modulation"
+        ]
+      },
+      {
+        "id": "r40",
+        "rep": 0,
+        "expected": "meloduo-mix",
+        "got": "meloduo",
+        "missing": [
+          "craft-loudness-lufs"
+        ]
+      },
+      {
+        "id": "r40",
+        "rep": 2,
+        "expected": "meloduo-mix",
+        "got": "meloduo",
+        "missing": [
+          "craft-loudness-lufs"
+        ]
+      },
+      {
+        "id": "r41",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r41",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r43",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-lead"
+        ]
+      },
+      {
+        "id": "r43",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-lead"
+        ]
+      },
+      {
+        "id": "r43",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-lead"
+        ]
+      },
+      {
+        "id": "r44",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r44",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r44",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r47",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r47",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r47",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r48",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r48",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r48",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r50",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r50",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r50",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r73",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r74",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-mix",
+        "missing": []
+      },
+      {
+        "id": "r74",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-mix",
+        "missing": []
+      }
+    ],
+    "resolvedModels": [
+      "claude-sonnet-5-5"
+    ],
+    "calls": 0,
+    "cached": 460,
+    "wallSeconds": 0,
+    "cliVersion": "2.1.310 (Claude Code)",
+    "contentHash": "2041c049e57f",
+    "date": "2026-12-11"
+  },
+  "opus/dev": {
+    "model": "opus",
+    "set": "dev",
+    "k": 3,
+    "complete": true,
+    "n": 58,
+    "scored": 58,
+    "failed": 0,
+    "skillAccuracy": 0.724,
+    "majoritySkillAccuracy": 0.724,
+    "majorityCI95": [
+      0.598,
+      0.822
+    ],
+    "routerFirstRate": 0.598,
+    "directHit": 0.471,
+    "guideRecall": 0.911,
+    "guidePrecision": 0.357,
+    "noGuidePicks": 7,
+    "unknownIds": 0,
+    "unstable": [
+      "r-ott",
+      "r-sauce",
+      "r01",
+      "r03",
+      "r04",
+      "r08",
+      "r09",
+      "r10",
+      "r12",
+      "r15",
+      "r18",
+      "r19",
+      "r23",
+      "r24",
+      "r25",
+      "r27",
+      "r28",
+      "r29",
+      "r31",
+      "r32",
+      "r35",
+      "r37",
+      "r38",
+      "r39",
+      "r40",
+      "r41",
+      "r42",
+      "r43",
+      "r44",
+      "r46",
+      "r47",
+      "r48",
+      "r49",
+      "r50",
+      "r68",
+      "r74"
+    ],
+    "unstableSkill": [
+      "r25",
+      "r47",
+      "r48"
+    ],
+    "confusion": {
+      "meloduo-mix->meloduo-sound-design": 3,
+      "meloduo-produce->none": 7,
+      "meloduo-produce->meloduo": 26,
+      "meloduo-mix->meloduo": 3,
+      "meloduo->meloduo-produce": 8,
+      "meloduo->meloduo-sound-design": 1
+    },
+    "misses": [
+      {
+        "id": "r-ott",
+        "rep": 0,
+        "expected": "meloduo-mix",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r-ott",
+        "rep": 1,
+        "expected": "meloduo-mix",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r-ott",
+        "rep": 2,
+        "expected": "meloduo-mix",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r01",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-drum-programming"
+        ]
+      },
+      {
+        "id": "r07",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "genre-pop-punk"
+        ]
+      },
+      {
+        "id": "r07",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "genre-pop-punk"
+        ]
+      },
+      {
+        "id": "r07",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "genre-pop-punk"
+        ]
+      },
+      {
+        "id": "r10",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-groove-swing"
+        ]
+      },
+      {
+        "id": "r12",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r12",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r12",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r20",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r20",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r20",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r22",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "stage-hook",
+          "craft-melody-motif",
+          "craft-candidates",
+          "tool-check-melody",
+          "genre-pop"
+        ]
+      },
+      {
+        "id": "r22",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "stage-hook",
+          "craft-melody-motif",
+          "craft-candidates",
+          "tool-check-melody",
+          "genre-pop"
+        ]
+      },
+      {
+        "id": "r22",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "stage-hook",
+          "craft-melody-motif",
+          "craft-candidates",
+          "tool-check-melody",
+          "genre-pop"
+        ]
+      },
+      {
+        "id": "r23",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r23",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r23",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r24",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-hook"
+        ]
+      },
+      {
+        "id": "r24",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-hook"
+        ]
+      },
+      {
+        "id": "r24",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": [
+          "stage-hook"
+        ]
+      },
+      {
+        "id": "r25",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r25",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r25",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "none",
+        "missing": [
+          "craft-harmony-voicing",
+          "genre-lofi"
+        ]
+      },
+      {
+        "id": "r27",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-transitions"
+        ]
+      },
+      {
+        "id": "r27",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-transitions"
+        ]
+      },
+      {
+        "id": "r27",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "craft-transitions"
+        ]
+      },
+      {
+        "id": "r28",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r28",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r28",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r35",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r35",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r35",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r37",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r37",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r37",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r38",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "tool-synth-modulation"
+        ]
+      },
+      {
+        "id": "r38",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-texture",
+          "tool-synth-modulation"
+        ]
+      },
+      {
+        "id": "r38",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-texture",
+          "tool-synth-modulation"
+        ]
+      },
+      {
+        "id": "r40",
+        "rep": 0,
+        "expected": "meloduo-mix",
+        "got": "meloduo",
+        "missing": [
+          "craft-loudness-lufs"
+        ]
+      },
+      {
+        "id": "r40",
+        "rep": 1,
+        "expected": "meloduo-mix",
+        "got": "meloduo",
+        "missing": [
+          "craft-loudness-lufs"
+        ]
+      },
+      {
+        "id": "r40",
+        "rep": 2,
+        "expected": "meloduo-mix",
+        "got": "meloduo",
+        "missing": [
+          "craft-loudness-lufs"
+        ]
+      },
+      {
+        "id": "r41",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r41",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r41",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo",
+        "missing": []
+      },
+      {
+        "id": "r43",
+        "rep": 0,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-lead"
+        ]
+      },
+      {
+        "id": "r43",
+        "rep": 1,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-lead"
+        ]
+      },
+      {
+        "id": "r43",
+        "rep": 2,
+        "expected": "meloduo-produce",
+        "got": "meloduo-produce",
+        "missing": [
+          "role-lead"
+        ]
+      },
+      {
+        "id": "r44",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r44",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r44",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r47",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r47",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r48",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-sound-design",
+        "missing": []
+      },
+      {
+        "id": "r73",
+        "rep": 0,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r73",
+        "rep": 1,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      },
+      {
+        "id": "r73",
+        "rep": 2,
+        "expected": "meloduo",
+        "got": "meloduo-produce",
+        "missing": []
+      }
+    ],
+    "resolvedModels": [
+      "claude-opus-5-5"
+    ],
+    "calls": 0,
+    "cached": 445,
+    "wallSeconds": 0,
+    "cliVersion": "2.1.310 (Claude Code)",
+    "contentHash": "2041c049e57f",
+    "date": "2026-12-11"
+  },
+  "sonnet/holdout": {
+    "model": "sonnet",
+    "set": "holdout",
+    "k": 3,
+    "complete": true,
+    "n": 20,
+    "scored": 20,
+    "failed": 0,
+    "skillAccuracy": 0.8,
+    "majoritySkillAccuracy": 0.8,
+    "majorityCI95": [
+      0.584,
+      0.919
+    ],
+    "routerFirstRate": 0.5,
+    "directHit": 0.7,
+    "guideRecall": 0.878,
+    "guidePrecision": 0.45,
+    "noGuidePicks": 0,
+    "unknownIds": 0,
+    "unstable": [
+      "h02",
+      "h03",
+      "h04",
+      "h06",
+      "h09",
+      "h11",
+      "h12",
+      "h14",
+      "h17",
+      "h18",
+      "h19",
+      "h20"
+    ],
+    "unstableSkill": [],
+    "resolvedModels": [
+      "claude-sonnet-5-5"
+    ],
+    "calls": 0,
+    "cached": 150,
+    "wallSeconds": 0,
+    "cliVersion": "2.1.310 (Claude Code)",
+    "contentHash": "2041c049e57f",
+    "date": "2026-12-11"
+  },
+  "opus/holdout": {
+    "model": "opus",
+    "set": "holdout",
+    "k": 3,
+    "complete": true,
+    "n": 20,
+    "scored": 20,
+    "failed": 0,
+    "skillAccuracy": 0.833,
+    "majoritySkillAccuracy": 0.85,
+    "majorityCI95": [
+      0.64,
+      0.948
+    ],
+    "routerFirstRate": 0.4,
+    "directHit": 0.8,
+    "guideRecall": 0.889,
+    "guidePrecision": 0.371,
+    "noGuidePicks": 0,
+    "unknownIds": 0,
+    "unstable": [
+      "h01",
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h06",
+      "h08",
+      "h09",
+      "h11",
+      "h12",
+      "h14",
+      "h15",
+      "h16",
+      "h17",
+      "h19",
+      "h20"
+    ],
+    "unstableSkill": [
+      "h06"
+    ],
+    "resolvedModels": [
+      "claude-opus-5-5"
+    ],
+    "calls": 0,
+    "cached": 144,
+    "wallSeconds": 0,
+    "cliVersion": "2.1.310 (Claude Code)",
+    "contentHash": "2041c049e57f",
+    "date": "2026-12-11"
+  }
+}

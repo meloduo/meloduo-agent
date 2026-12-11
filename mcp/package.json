@@ -38,6 +38,7 @@
     "smoke": "tsx src/smoke.ts",
     "check-guides": "tsx src/check-guides.ts",
     "check-evals": "tsx src/check-evals.ts",
+    "eval-routing": "tsx src/eval-routing.ts",
     "measure": "tsx src/measure.ts",
     "session-stats": "tsx src/session-stats.ts",
     "typecheck": "tsc -p .",

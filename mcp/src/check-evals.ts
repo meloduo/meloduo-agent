@@ -49,6 +49,18 @@ for (const it of items) {
     else errors.push(`${it.id}: ${g} is in no task row or Genres line matching ${JSON.stringify(it.cues)} (request: ${it.request})`);
   }
 }
+// Holdout: structure only (no cue or coverage check), so it is never tuned to.
+if (existsSync(root + 'evals/routing-holdout.json')) {
+  const hold: Item[] = JSON.parse(read('evals/routing-holdout.json'));
+  const seen = new Set(ids);
+  for (const h of hold) {
+    if (seen.has(h.id)) errors.push(`${h.id}: id used twice across routing.json and routing-holdout.json`);
+    seen.add(h.id);
+    if (!existsSync(`${root}skills/${h.skill}/SKILL.md`)) errors.push(`${h.id}: holdout missing skill ${h.skill}`);
+    if (!Array.isArray(h.guides)) errors.push(`${h.id}: holdout item needs a guides list`);
+    for (const g of Array.isArray(h.guides) ? h.guides : []) if (!existsSync(`${root}guides/${g}.md`)) errors.push(`${h.id}: holdout missing guide ${g}`);
+  }
+}
 type Scenario = { id: string; setup: string; request: string; expect: string[] };
 const scenarios: Scenario[] = JSON.parse(read('evals/scenarios.json'));
 if (new Set(scenarios.map((s) => s.id)).size !== scenarios.length) errors.push('duplicate ids in evals/scenarios.json');
