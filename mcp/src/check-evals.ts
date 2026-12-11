@@ -49,12 +49,12 @@ for (const it of items) {
     else errors.push(`${it.id}: ${g} is in no task row or Genres line matching ${JSON.stringify(it.cues)} (request: ${it.request})`);
   }
 }
-// Holdout: structure only (no cue or coverage check), so it is never tuned to.
-if (existsSync(root + 'evals/routing-holdout.json')) {
-  const hold: Item[] = JSON.parse(read('evals/routing-holdout.json'));
-  const seen = new Set(ids);
-  for (const h of hold) {
-    if (seen.has(h.id)) errors.push(`${h.id}: id used twice across routing.json and routing-holdout.json`);
+// Holdouts: structure only (no cue or coverage check), so they are never tuned to.
+const seen = new Set(ids);
+for (const f of ['routing-holdout.json', 'routing-holdout-v2.json']) {
+  if (!existsSync(root + 'evals/' + f)) continue;
+  for (const h of JSON.parse(read('evals/' + f)) as Item[]) {
+    if (seen.has(h.id)) errors.push(`${h.id}: id used twice across the routing files (${f})`);
     seen.add(h.id);
     if (!existsSync(`${root}skills/${h.skill}/SKILL.md`)) errors.push(`${h.id}: holdout missing skill ${h.skill}`);
     if (!Array.isArray(h.guides)) errors.push(`${h.id}: holdout item needs a guides list`);

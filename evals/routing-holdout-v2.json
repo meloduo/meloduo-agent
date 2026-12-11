@@ -1,0 +1,17 @@
+[
+  {"id":"v01","request":"the second chorus feels the same as the first one, can you make it hit harder without changing the tune","skill":"meloduo","cues":[],"guides":["craft-section-contrast","craft-pattern-variation"]},
+  {"id":"v02","request":"my bassline is boring, it just sits on the root. open my project and give it some movement?","skill":"meloduo","cues":[],"guides":["craft-bassline-writing","craft-kick-bass"]},
+  {"id":"v03","request":"drums sound stiff like a robot. loosen the groove a bit","skill":"meloduo","cues":[],"guides":["craft-groove-swing","craft-drum-programming"]},
+  {"id":"v04","request":"these chords are kinda bland, anything fancier that still fits the key","skill":"meloduo","cues":[],"guides":["craft-harmony-voicing","role-keys"]},
+  {"id":"v05","request":"need a fill at the end of bar 8 into the drop, something that isnt just a snare roll","skill":"meloduo","cues":[],"guides":["craft-transitions","stage-variations-transitions"]},
+  {"id":"v06","request":"idk whats wrong with it, just make it better pls","skill":"meloduo","cues":[],"guides":["craft-fix-sketch","craft-stage-detect"]},
+  {"id":"v07","request":"take the loop I made and turn it into a full drum and bass track","skill":"meloduo-produce","cues":[],"guides":["genre-dnb","craft-loop-to-song","craft-remix"]},
+  {"id":"v08","request":"can you remix my song as a synthwave version? keep the main melody","skill":"meloduo-produce","cues":[],"guides":["craft-remix","genre-synthwave"]},
+  {"id":"v09","request":"I have 8 bars of piano in here. build a whole lofi tune out of it, intro to outro","skill":"meloduo-produce","cues":[],"guides":["genre-lofi","craft-loop-to-song","stage-form"]},
+  {"id":"v10","request":"the lead synth is too dynamic, squash it so it stays in your face","skill":"meloduo-sound-design","cues":[],"guides":["tool-compressor","role-lead"]},
+  {"id":"v11","request":"make the pad super wide and a bit dirty, just that one sound","skill":"meloduo-sound-design","cues":[],"guides":["tool-saturation-amp-width","role-pad"]},
+  {"id":"v12","request":"can u run OTT on my pluck only? want it brighter and more aggressive","skill":"meloduo-sound-design","cues":[],"guides":["tool-ott","role-pluck-arp"]},
+  {"id":"v13","request":"the vocal chop gets lost, everything sounds mushy and the whole thing is too quiet overall","skill":"meloduo-mix","cues":[],"guides":["craft-mix-diagnosis","craft-gain-staging-balance","stage-balance"]},
+  {"id":"v14","request":"glue the drums together on a bus, the kick is the main thing I care about","skill":"meloduo-mix","cues":[],"guides":["tool-buses-sends","tool-compressor"]},
+  {"id":"v15","request":"master is too quiet next to spotify songs, bass feels weak too","skill":"meloduo-mix","cues":[],"guides":["tool-master-loudness","craft-loudness-lufs","stage-master"]}
+]

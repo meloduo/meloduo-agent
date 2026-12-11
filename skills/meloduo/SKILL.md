@@ -25,7 +25,7 @@ Run these four steps on every user message, not once per session: a request to m
 | mix or master: muddy, harsh, quiet, loud, wet, narrow, Spotify, club, "clean mix", "bass level", "raise the level" | mix | `meloduo-mix` |
 | game music (level, menu, boss, adaptive, stinger) or a sound effect (SFX, UI, coin, laser, ambience) | game | music: `meloduo-produce` with the game rows below; a sound effect: `meloduo-sound-design` |
 
-Modes combine: "teach me while you make it" is produce plus teach; "a trap and flamenco track like Rosalía" is produce plus fusion plus find. Mix words inside a produce request ("clean mix", "for Spotify") load `meloduo-mix` at stages 9 and 10. Sound-design words ("sound design", "no presets") make every sound go through `meloduo-sound-design`. A sketch plus a new genre ("make my beat flamenco") is a remix (`craft-remix`), not fusion.
+Modes combine: "teach me while you make it" is produce plus teach; "a trap and flamenco track like Rosalía" is produce plus fusion plus find. Mix words inside a produce request ("clean mix", "for Spotify") load `meloduo-mix` at stages 9 and 10. Sound-design words ("sound design", "no presets") make every sound go through `meloduo-sound-design`. A sketch plus a new genre ("make my beat flamenco", "remix this into techno") is a remix: `craft-remix`, then `meloduo-produce`, not fusion.
 
 ### 2. Task
 
@@ -80,7 +80,7 @@ No guide, or a thin one: search the web (two or three sources) before you build,
 |---|---|
 | "make it better", improve the user's sketch, audit | `craft-fix-sketch`, `craft-mix-diagnosis` |
 | a note on a part or a time: "hit harder", "too loud at 0:40", "harsh", "empty" | `craft-feedback`, `craft-section-contrast` |
-| remix into another genre | `craft-remix`, `genre-<x>` |
+| remix into another genre | `craft-remix`, `genre-<x>`, then `meloduo-produce` |
 | "like artist X", a reference track, a remake, a 1:1 copy to learn from | `craft-artist-core`, `craft-reference-analysis` (mode incl. study copy, part map, timbre targets), `genre-<x>`, `role-vocal-substitute` if the voice is core |
 | what next, where are we, continue this track, "I'm back" | `craft-stage-detect`, `craft-checkpoint` |
 | beat only | `stage-groove-harmony`, `craft-drum-programming`, `genre-<x>` |

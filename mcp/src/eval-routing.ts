@@ -1,5 +1,5 @@
 // Live routing eval: asks a model (Claude Code CLI, headless) to pick the skill and the guides for each request of evals/routing*.json.
-//   tsx src/eval-routing.ts [--models haiku,sonnet] [--k 3] [--set dev|holdout|all] [--limit N] [--ids r01,r02] [--concurrency 3] [--dry-run] [--self-check]
+//   tsx src/eval-routing.ts [--models haiku,sonnet] [--k 3] [--set dev|holdout|holdout2|all] [--context] [--limit N] [--ids r01,r02] [--concurrency 3] [--dry-run] [--self-check]
 // Raw answers are cached in ~/.cache/meloduo/evals; aggregates go to evals/data/routing-results.json. Logs go to stderr.
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -107,8 +107,9 @@ const contentHash = createHash('sha256').update(JSON.stringify(skills)).update(i
 const SYS = 'You route a user request in a client that offers skills and guides. Answer only with the requested JSON.';
 const listing = skills.map((s) => `- ${s.name}: ${s.description}`).join('\n');
 const schema = (o: object) => JSON.stringify({ type: 'object', properties: o, required: Object.keys(o), additionalProperties: false });
+const CTX = 'The Meloduo MCP server is connected and the user\'s Meloduo project is open in the browser.';
 const stages = {
-  pick: (req: string) => ({ prompt: `Available skills:\n${listing}\n\nUser request:\n${req}\n\nWhich skill starts this task? Use "none" if no skill fits.`, schema: schema({ skill: { type: 'string', enum: [...names, 'none'] } }) }),
+  pick: (req: string) => ({ prompt: `${args.includes('--context') ? CTX + '\n\n' : ''}Available skills:\n${listing}\n\nUser request:\n${req}\n\nWhich skill starts this task? Use "none" if no skill fits.`, schema: schema({ skill: { type: 'string', enum: [...names, 'none'] } }) }),
   hop: (req: string) => ({ prompt: `You started the skill "meloduo". Its instructions:\n\n${skillBy('meloduo').body}\n\nUser request:\n${req}\n\nWhich other skill do you hand over to? Use "stay" to keep working from this skill.`, schema: schema({ next: { type: 'string', enum: [...names.filter((n) => n !== 'meloduo'), 'stay'] } }) }),
   guides: (req: string, skill: string, routed = false) => ({ prompt: `${routed ? `You started the router skill "meloduo". Its instructions:\n\n${skillBy('meloduo').body}\n\nIt handed you over.\n\n` : ''}You work from the skill "${skill}". Its instructions:\n\n${skillBy(skill).body}\n\nThe get_guide tool with no arguments returned this index:\n${index}\n\nUser request:\n${req}\n\nWhich guides do you load first (at most 10, ids from the index)?`, schema: schema({ guides: { type: 'array', items: { type: 'string' }, maxItems: 10 } }) }),
 };
@@ -222,9 +223,11 @@ const setArg = flag('--set') ?? 'dev';
 const ids = flag('--ids')?.split(',');
 const partial = !!ids || !!flag('--limit'); // a filtered run prints only: it must not overwrite a full row
 const loadSet = (f: string): Item[] => (existsSync(root + f) ? JSON.parse(read(f)) : []);
-const sets: Record<string, Item[]> = { dev: loadSet('evals/routing.json'), holdout: loadSet('evals/routing-holdout.json') };
-const wanted = setArg === 'all' ? ['dev', 'holdout'] : [setArg];
-if (!wanted.every((s) => s in sets) || !Number.isInteger(k) || k < 1 || !Number.isInteger(conc) || conc < 1) (console.error('usage: --set dev|holdout|all, --k and --concurrency positive integers'), process.exit(2));
+const files: Record<string, string> = { dev: 'evals/routing.json', holdout: 'evals/routing-holdout.json', holdout2: 'evals/routing-holdout-v2.json' };
+const sets: Record<string, Item[]> = Object.fromEntries(Object.entries(files).map(([n, f]) => [n, loadSet(f)]));
+const wanted = setArg === 'all' ? Object.keys(files) : [setArg];
+const context = args.includes('--context');
+if (!wanted.every((s) => s in sets) || !Number.isInteger(k) || k < 1 || !Number.isInteger(conc) || conc < 1) (console.error('usage: --set dev|holdout|holdout2|all, --k and --concurrency positive integers'), process.exit(2));
 
 const outFile = root + 'evals/data/routing-results.json';
 const results: Record<string, unknown> = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : {};
@@ -246,9 +249,10 @@ try {
           for (let j = jobs.shift(); j; j = jobs.shift()) recs.push(await runOne(model, j.it, j.rep));
         }));
       } catch (e) { jobs.length = 0; throw e; }
-      const a = aggregate(recs, { known: knownIds, holdout: set === 'holdout' });
-      const row = { model, set, k, complete: a.failed === 0, ...a, resolvedModels: [...resolvedSeen], calls: stats.calls - before[0], cached: stats.cached - before[1], wallSeconds: Math.round((Date.now() - t0) / 1000), cliVersion, contentHash, date: new Date().toISOString().slice(0, 10) };
-      if (!partial) (results[`${model}/${set}`] = row, (wrote = true));
+      const a = aggregate(recs, { known: knownIds, holdout: set !== 'dev' });
+      const labelsHash = createHash('sha256').update(read(files[set])).digest('hex').slice(0, 12);
+      const row = { model, set, context, labelsHash, k, complete: a.failed === 0, ...a, resolvedModels: [...resolvedSeen], calls: stats.calls - before[0], cached: stats.cached - before[1], wallSeconds: Math.round((Date.now() - t0) / 1000), cliVersion, contentHash, date: new Date().toISOString().slice(0, 10) };
+      if (!partial) (results[`${model}/${set}${context ? '/context' : ''}`] = row, (wrote = true));
       rows.push(`${model.padEnd(8)} ${set.padEnd(8)} n=${a.n} k=${k} skill=${a.skillAccuracy} majority=${a.majoritySkillAccuracy} ci95=${JSON.stringify(a.majorityCI95)} routerFirst=${a.routerFirstRate} direct=${a.directHit} recall=${a.guideRecall} precision=${a.guidePrecision} unknownIds=${a.unknownIds} failed=${a.failed} unstableSkill=${a.unstableSkill.length} unstableGuides=${a.unstable.length}${row.complete ? '' : ' INCOMPLETE'}`);
     }
   }

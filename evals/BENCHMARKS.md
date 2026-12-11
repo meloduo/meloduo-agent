@@ -96,7 +96,7 @@ This is **not a controlled A/B**. The runs had a different brief, different mode
 
 ## Routing with a live model
 
-`pnpm eval-routing` (method and limits in [README.md](README.md)). Claude Code CLI 2.1.310, k = 3 repeats, 2026-12-12, 1,772 calls, no failures. Raw rows: [data/routing-results.json](data/routing-results.json). Dev = 58 requests in `routing.json`; holdout = 20 requests written without sight of the skill texts.
+`pnpm eval-routing` (method and limits in [README.md](README.md)). Claude Code CLI 2.1.310, k = 3 repeats, 2026-12-12, no failed calls in any run. Raw rows: [data/routing-results.json](data/routing-results.json). Dev = 58 requests in `routing.json`; holdout = 20 requests written without sight of the skill texts.
 
 | Model | Set | Skill accuracy | Majority (95 % CI) | Router first | Guide recall | Guide precision | Skill unstable |
 |---|---|---|---|---|---|---|---|
@@ -107,13 +107,36 @@ This is **not a controlled A/B**. The runs had a different brief, different mode
 | Sonnet 5.5 | holdout | 0.80 | 0.80 (0.58–0.92) | 0.50 | 0.88 | 0.45 | 0 / 20 |
 | Opus 5.5 | holdout | 0.83 | 0.85 (0.64–0.95) | 0.40 | 0.89 | 0.37 | 1 / 20 |
 
+The table above is the first ("cold") run with the first labels. It stays as it was.
+
+What the first run showed: the three models made the same skill errors, so the errors came from the labels or the skill texts, not from model size. Most misses were edits of one part of an existing track ("make the chorus hit harder", "add some swing"): the router keeps them in its help mode, as its text said before the eval, while the labels expected `meloduo-produce`.
+
+### Second round: label rule, router sentence, context
+
+Steps, each measured alone (same cache, so unchanged prompts are not re-asked):
+
+1. A label rule, written from the skill texts and committed before any relabel ([README.md](README.md#label-rule)). 13 dev rows changed by it: r12, r22, r23, r24, r25, r28, r35, r37, r40, r41 from `meloduo-produce` (r40 from `meloduo-mix`) to `meloduo`; r44, r47 from `meloduo` to `meloduo-produce`; r-ott from `meloduo-mix` to `meloduo-sound-design`. r40 also lost the guide `craft-loudness-lufs`, which no skill links to a section request. The 20 holdout v1 rows are frozen; h20 (fusion, labelled `meloduo`) conflicts with the rule and is kept as written.
+2. One router sentence: a remix into a new genre hands off to `meloduo-produce`.
+3. `--context`: the skill pick starts with "The Meloduo MCP server is connected and the user's Meloduo project is open in the browser.", as in a real session. The rows without it stay the main figure.
+4. A second blind holdout, `routing-holdout-v2.json` (15 rows, written after the rule by an author who saw neither the skill texts nor the results), aimed at the cases the rule decides.
+
+Skill accuracy, mean over 3 repeats; brackets: Wilson 95 % interval of the per-request majority vote:
+
+| Model | Dev, cold | + labels | + router | + context | Holdout v1 (20) | Holdout v2 (15) |
+|---|---|---|---|---|---|---|
+| Haiku 5.5 | 0.72 | 0.82 | 0.82 (0.71–0.90) | 0.87 (0.75–0.93) | 0.87 | 0.82 |
+| Sonnet 5.5 | 0.71 | 0.89 | 0.92 (0.84–0.97) | 0.93 (0.86–0.98) | 0.85 | 0.91 |
+| Opus 5.5 | 0.72 | 0.91 | 0.92 (0.81–0.96) | 0.94 (0.84–0.97) | 0.85 | 0.89 |
+
+Holdout columns are without `--context`. Guide recall with the new router: 0.84 / 0.92 / 0.93 on dev (Haiku / Sonnet / Opus), precision 0.46 / 0.38 / 0.35.
+
 What it shows:
 
-1. The three models make the same skill errors, so the errors come from the skill texts and labels, not from model size. The intervals overlap; no model is better at picking the skill.
-2. Most dev misses are requests about one part of an existing track ("make the chorus hit harder", "add some swing"). The router keeps them in its own "help on the user's track" mode, while the labels expect `meloduo-produce`. Either the router or the labels must change.
-3. With a forced choice among the four Meloduo skills, "Write a pop-punk song" and "Write a catchy hook" got `none` in most repeats: without the word Meloduo or a DAW cue the models do not take a Meloduo skill.
-4. Larger models load more of the expected guides (recall 0.83 to 0.91) and more extra ones (precision 0.46 to 0.36).
-5. Holdout accuracy is not lower than dev, so the skill texts are not fitted to the dev requests. n = 20 is small: the interval is wide.
+1. Most of the gain is the label fix (+0.10 to +0.19). It is a correction of the test, not of the product. The router sentence adds about +0.01 to +0.03, the context sentence +0.01 to +0.05.
+2. With correct labels the models separate: Haiku trails Sonnet and Opus by about 0.10 on dev. On the holdouts (n = 15 and 20) the intervals overlap, so they do not confirm the gap.
+3. Holdout v2, written for the hard cases, lands at 0.82 to 0.91, close to dev: the rule and the router agree on unseen requests.
+4. Larger models load more expected guides and more extra ones (recall up, precision down).
+5. Skill instability is low: at most 6 of 58 dev requests change their skill between repeats.
 
 ## Not measured
 

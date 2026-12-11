@@ -4,6 +4,7 @@ Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list c
 
 ## Unreleased
 
+- Routing evals: a label rule; 13 dev labels corrected by it (labels, not the skills, caused most first-run misses); router hands a remix to `meloduo-produce`; `--context` run; a second blind holdout of 15 requests.
 - `pnpm eval-routing`: a live routing eval through the Claude Code CLI (skill pick, router hop, guide pick; accuracy, recall, precision). `check-evals` also checks the structure of `evals/routing-holdout.json` when it exists.
 - Security: `/agent` needs a per-run secret token. The daemon writes it to `~/.cache/meloduo/agent-<port>.token` (mode `0o600`); the proxy and `meloduo-mcp stop` send it in the `x-meloduo-token` header. The tool cache is written with mode `0o600`. Proxies older than this release cannot connect to a newer daemon. After updating, run `npx @meloduo/mcp stop` (the new `stop` also works on an old daemon), then start new sessions. A new proxy works with an old daemon, which keeps no token check until you stop it.
 - Spectrograms: the bridge passes the images of a result to the agent as MCP image content; new guide `tool-spectrogram`.
