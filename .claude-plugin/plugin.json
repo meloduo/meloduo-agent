@@ -1,7 +1,7 @@
 {
   "name": "meloduo",
   "description": "Skills, commands and reviewer agents for Meloduo, a free browser DAW you share with your AI agent.",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "author": { "name": "Meloduo" },
   "homepage": "https://meloduo.github.io/",
   "repository": "https://github.com/meloduo/meloduo-agent",

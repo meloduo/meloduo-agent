@@ -29,7 +29,7 @@ Modes combine: "teach me while you make it" is produce plus teach; "a trap and f
 
 ### 2. Task
 
-The task map below gives the guides. "Guides" says how many to load.
+The task map below gives the guides. "Guides" says how many to load. Load the row's guides with `get_guide` before the first edit in every mode, help included: a vague request ("make it better", "I don't know what is wrong") is the first row, not a reason to skip guides.
 
 ### 3. Level
 

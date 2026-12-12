@@ -12,7 +12,7 @@ import { readToken, tokenFile } from './token.js';
 const PORT = '8788'; // not 8787: a live bridge may run there
 rmSync(join(homedir(), '.cache', 'meloduo', `tools-${PORT}.json`), { force: true });
 rmSync(tokenFile(PORT), { force: true });
-const env = { ...(process.env as Record<string, string>), MELODUO_PORT: PORT, MELODUO_NO_WATCH: '1' };
+const env = { ...(process.env as Record<string, string>), MELODUO_PORT: PORT, MELODUO_NO_WATCH: '1', MELODUO_PIN_WAIT_MS: '2000' };
 const connectClient = async (name: string) => {
   const c = new Client({ name, version: '0.0.0' });
   await c.connect(new StdioClientTransport({ command: process.execPath, args: process.env.MELODUO_SMOKE_ENTRY ? [process.env.MELODUO_SMOKE_ENTRY] : ['--import', 'tsx', 'src/index.ts'], env }));
@@ -208,6 +208,14 @@ assert.equal((await json(client, 'use_tab')).using, 'latest', 'use_tab without p
 assert.ok(!(await client.callTool({ name: 'get_project_state', arguments: {} })).isError, 'client after the bridge restart');
 assert.ok(!(await second.callTool({ name: 'get_project_state', arguments: {} })).isError, 'second client after the bridge restart');
 await second.close();
+
+// Unpinned call right after a tab drop waits for the redial.
+ws.close();
+const quick = json(client, 'set_tempo', { bpm: 150, why: 'smoke' });
+await new Promise((r) => setTimeout(r, 600));
+ws = await openTab(a, { id: 'pa', name: 'Song A' });
+await quick;
+assert.equal(a.bpm, 150, 'an unpinned call waits for the reconnecting tab');
 
 ws.close();
 await new Promise((r) => setTimeout(r, 200));

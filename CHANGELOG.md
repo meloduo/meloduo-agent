@@ -2,8 +2,12 @@
 
 Changes of the `@meloduo/mcp` bridge, the guides and the skills. The tool list comes from the open Meloduo tab, so new studio features need no bridge update; their guides do.
 
-## Unreleased
+## 0.4.4 (2026-12-12)
 
+- Tab reconnect grace: any call within 10 s of a tab drop waits up to 5 s for the tab (not only a pinned one); the "No Meloduo tab is open" error now says the tab may be reloading.
+- Router: load the row's guides before the first edit in every mode, a vague request included; one new routing eval.
+- Guides `craft-remix`, `tool-sampler`, `craft-engine-limits`: detected tempo, key and first beat (`samples[].detected`) and the new warp default.
+- Plugin freshness: `check-guides` fails when the plugin and package versions differ; README gives the plugin update commands.
 - Routing evals: a label rule; 13 dev labels corrected by it (labels, not the skills, caused most first-run misses); router hands a remix to `meloduo-produce`; `--context` run; a second blind holdout of 15 requests.
 - `pnpm eval-routing`: a live routing eval through the Claude Code CLI (skill pick, router hop, guide pick; accuracy, recall, precision). `check-evals` also checks the structure of `evals/routing-holdout.json` when it exists.
 - Security: `/agent` needs a per-run secret token. The daemon writes it to `~/.cache/meloduo/agent-<port>.token` (mode `0o600`); the proxy and `meloduo-mcp stop` send it in the `x-meloduo-token` header. The tool cache is written with mode `0o600`. Proxies older than this release cannot connect to a newer daemon. After updating, run `npx @meloduo/mcp stop` (the new `stop` also works on an old daemon), then start new sessions. A new proxy works with an old daemon, which keeps no token check until you stop it.

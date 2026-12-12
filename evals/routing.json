@@ -744,5 +744,17 @@
       "craft-feedback",
       "craft-section-contrast"
     ]
+  },
+  {
+    "id": "r75",
+    "request": "I don't know what's wrong with the track, just make it better",
+    "skill": "meloduo",
+    "cues": [
+      "make it better"
+    ],
+    "guides": [
+      "craft-fix-sketch",
+      "craft-mix-diagnosis"
+    ]
   }
 ]

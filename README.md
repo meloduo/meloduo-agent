@@ -109,6 +109,8 @@ The plugin adds three commands and four reviewer agents to Claude Code. Add the 
 
 From a terminal: `claude plugin marketplace add meloduo/meloduo-agent`, then `claude plugin install meloduo@meloduo`.
 
+To update: `claude plugin marketplace update meloduo`, then `claude plugin update meloduo@meloduo` (restart Claude Code), or turn on auto-update in `/plugin` > Marketplaces. Use the plugin or a copied `skills/` folder, not both: both list, as `meloduo` and `meloduo:meloduo`.
+
 - `/meloduo:track <idea>` starts or continues a track with the `meloduo` skill.
 - `/meloduo:next` shows where the track stands and the next step. It edits nothing until you agree.
 - `/meloduo:review [roles]` runs the reviewers for the current stage, merges their notes and applies the ones you pick.

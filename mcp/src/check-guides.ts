@@ -53,6 +53,10 @@ for (const f of ['README.md', 'AGENTS.md', 'mcp/README.md']) {
   if (bad) errors.push(`${f}: private or non-English text "${bad[0]}"`);
 }
 
+const pluginVersion = JSON.parse(read(root + '.claude-plugin/plugin.json')).version;
+const pkgVersion = JSON.parse(read(root + 'mcp/package.json')).version;
+if (pluginVersion !== pkgVersion) errors.push(`.claude-plugin/plugin.json version ${pluginVersion} differs from mcp/package.json ${pkgVersion}`);
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

@@ -73,6 +73,7 @@ type Hints = { readOnlyHint?: boolean; destructiveHint?: boolean; openWorldHint?
 type ToolDef = { name: string; description?: string; inputSchema: object; title?: string; annotations?: Hints };
 type Tab = { ws: WebSocket; name: string; activeAt?: number; reported?: number; project?: { id: string | null; name: string }; readOnly?: boolean; tools?: ToolDef[] };
 const tabs: Tab[] = [];
+let tabLostAt = 0;
 let nextTab = 1;
 const openTabs = () => tabs.filter((t) => t.ws.readyState === t.ws.OPEN);
 // The tab the user touched last wins (activeAt; a tab without it counts by connection order); when it closes the previous one takes over. Of two tabs with the project, the one that may edit it.
@@ -103,17 +104,19 @@ let running = 0;
 let nextSession = 1;
 const BOOT = Date.now().toString(36);
 
-// A reload closes the tab and the new one reports its project a moment later: a pinned project waits for it.
+// A reload closes the tab and the new one reports its project a moment later: a pinned project, or any call within 10 s of a tab drop, waits for it.
 const PIN_WAIT_MS = Number(process.env.MELODUO_PIN_WAIT_MS ?? 5000);
-async function waitForPin(pick: string, signal: AbortSignal) {
+async function waitForTab(pick: string | undefined, signal: AbortSignal) {
+  if (!pick && Date.now() - tabLostAt > 10_000 && tabs.every((t) => t.ws.readyState === t.ws.OPEN)) return;
   for (let left = PIN_WAIT_MS; left > 0 && !tabFor(pick) && !signal.aborted; left -= 200) await new Promise((r) => setTimeout(r, 200));
 }
 
 async function callTab(tool: string, args: unknown, session: number, signal: AbortSignal, { pick, sid, client }: Agent): Promise<unknown> {
-  if (pick) await waitForPin(pick, signal);
+  await waitForTab(pick, signal);
+  if (signal.aborted) throw new Error('Cancelled by the client.');
   const ws = tabFor(pick)?.ws;
   if (!ws && pick) throw new Error(`No open tab has the project you picked (${pick}), even after a short wait. The tab may be reloading: retry in a few seconds, or call list_tabs and use_tab (use_tab with no projectId follows the latest tab).`);
-  if (!ws) throw new Error('No Meloduo tab is open. Ask the user to open Meloduo in the browser, then retry.');
+  if (!ws) throw new Error('No Meloduo tab is open. If it was open a moment ago it may be reloading: retry once in a few seconds. Otherwise ask the user to open Meloduo in the browser.');
   const id = nextCall++;
   return new Promise((resolve, reject) => {
     running++;
@@ -227,6 +230,7 @@ wss.on('connection', (ws, req) => {
     });
     ws.on('close', () => {
       const before = JSON.stringify(tabTools());
+      tabLostAt = Date.now();
       tabs.splice(tabs.indexOf(tab), 1);
       if (JSON.stringify(tabTools()) !== before) tellAgents();
       tellTabs();

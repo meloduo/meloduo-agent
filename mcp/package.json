@@ -1,6 +1,6 @@
 {
   "name": "@meloduo/mcp",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "mcpName": "io.github.meloduo/meloduo",
   "description": "MCP bridge for Meloduo, a free browser DAW you share with your AI agent. One click undoes its whole turn.",
   "keywords": [
